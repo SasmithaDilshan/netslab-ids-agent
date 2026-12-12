@@ -1,0 +1,61 @@
+{
+ "investigation_id": "INV-FE6947-48c1dc",
+ "case_id": "CASE-FE6947",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 5,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The connection state is SF, indicating normal establishment and termination.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The HTTP transaction depth is 103, which is within the typical range for benign traffic.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model predicts 'benign' with very high confidence.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The explanation supports the benign class with contributions from HTTP transaction depth and connection state.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The traffic does not show signs of being a DDoS or other attack.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,24 @@
+{
+ "query": "Probe and scan traffic is often benign-typical but the detector says attack (or vice versa).",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "RFC4987-2",
+   "source_title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (Eddy, 2007)",
+   "url": "https://www.rfc-editor.org/rfc/rfc4987",
+   "bm25_score": 6.139,
+   "text": "Countermeasures to SYN flooding include ingress filtering of spoofed sources, SYN caches, and SYN cookies (state encoded in the SYN-ACK sequence number), often enabled only under attack because of option-handling trade-offs; firewalls or proxies can also complete handshakes on the host's behalf.",
+   "evidence_id": "E10.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "CROSSLAYER-1",
+   "source_title": "Cross-Layer Intrusion Detection in 5G O-RAN: Gains and Limits of Fusing Radio Telemetry with Network Flow Records (arXiv:2606.22450)",
+   "url": "https://arxiv.org/abs/2606.22450",
+   "bm25_score": 5.943,
+   "text": "On NetsLab-5GORAN-IDD, row-level random splitting leaks almost all experiment runs across partitions; the study uses run-disjoint splits. Flow-only detectors frequently confuse DoS with benign traffic, and multiclass macro-F1 stays well below row-split results, indicating that optimistic scores largely reflect leakage.",
+   "evidence_id": "E10.2"
+  }
+ ],
+ "n_hits": 2
+}

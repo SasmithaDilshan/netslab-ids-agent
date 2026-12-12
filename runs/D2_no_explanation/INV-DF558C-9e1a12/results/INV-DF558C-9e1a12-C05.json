@@ -1,0 +1,33 @@
+{
+ "query": "UDP traffic with small packet sizes and short duration",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "NMAP-SCAN-1",
+   "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+   "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+   "bm25_score": 7.003,
+   "text": "In a TCP SYN (half-open) scan, a SYN-ACK reply marks a port open, a RST marks it closed and silence marks it filtered; the scanner does not complete the handshake. UDP scans infer closed ports from ICMP port-unreachable replies. Scans therefore leave many short flows with one or two packets and REJ/S0-like states across many destination ports.",
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-4",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 4.606,
+   "text": "The Zeek history field encodes packet events in order: s=SYN without ACK, h=SYN-ACK, a=pure ACK, d=payload data, f=FIN, r=RST, t=retransmitted payload, w=zero window, q=multi-flag packet, ^=direction flipped. Upper-case letters are originator events and lower-case are responder events.",
+   "evidence_id": "E5.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "CF-SLOWLORIS-1",
+   "source_title": "Cloudflare Learning Center: Slowloris DDoS attack",
+   "url": "https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/",
+   "bm25_score": 4.281,
+   "text": "Slowloris is a low-and-slow application-layer DoS: the attacker opens many HTTP connections, sends incomplete headers and periodically adds fragments so connections stay open, occupying server threads with little bandwidth. Indicators are long-lived HTTP connections with very few bytes. Mitigations include per-IP connection limits and timeouts.",
+   "evidence_id": "E5.3"
+  }
+ ],
+ "n_hits": 3
+}

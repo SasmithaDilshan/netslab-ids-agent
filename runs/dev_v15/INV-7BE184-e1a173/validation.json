@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-7BE184-e1a173",
+ "case_id": "DEV-7BE184",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The traffic shows a connection attempt with minimal packet exchange and short duration, targeting port 443.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model is highly confident that this is a 'dos' attack.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The connection attempt supports the Slowloris DDoS attack description.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The traffic aligns with the description of a TCP SYN (half-open) scan, which is a technique used in Slowloris attacks.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

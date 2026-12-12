@@ -1,0 +1,33 @@
+{
+ "query": "HTTP status error in web traffic, rare fields in Zeek flow records",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "CROSSLAYER-1",
+   "source_title": "Cross-Layer Intrusion Detection in 5G O-RAN: Gains and Limits of Fusing Radio Telemetry with Network Flow Records (arXiv:2606.22450)",
+   "url": "https://arxiv.org/abs/2606.22450",
+   "bm25_score": 7.463,
+   "text": "On NetsLab-5GORAN-IDD, row-level random splitting leaks almost all experiment runs across partitions; the study uses run-disjoint splits. Flow-only detectors frequently confuse DoS with benign traffic, and multiclass macro-F1 stays well below row-split results, indicating that optimistic scores largely reflect leakage.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1499.002-1",
+   "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood",
+   "url": "https://attack.mitre.org/techniques/T1499/002/",
+   "bm25_score": 4.71,
+   "text": "A service exhaustion flood targets a specific network service; an HTTP flood sends large numbers of HTTP requests to overwhelm a web server or application by sheer volume. Detection guidance highlights high-frequency repetitive requests from one or few sources, and excessive inbound HTTP connections causing worker exhaustion.",
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "OWASP-XSS-1",
+   "source_title": "OWASP Community: Cross Site Scripting (XSS)",
+   "url": "https://owasp.org/www-community/attacks/xss/",
+   "bm25_score": 4.648,
+   "text": "Cross-site scripting injects script into pages served by a trusted site. Reflected XSS carries the payload in a request parameter echoed in the response; stored XSS persists the payload server-side. Impacts include session cookie theft and content tampering.",
+   "evidence_id": "E4.3"
+  }
+ ],
+ "n_hits": 3
+}

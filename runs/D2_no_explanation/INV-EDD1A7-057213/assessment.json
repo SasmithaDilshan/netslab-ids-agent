@@ -1,0 +1,98 @@
+{
+ "investigation_id": "INV-EDD1A7-057213",
+ "case_id": "CASE-EDD1A7",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21336,
+  "completion_tokens": 1132,
+  "llm_wall_s": 61.54005079192575,
+  "tool_wall_s": 0.06633012497331947,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.237943999999999,
+  "eval_s": 46.621835,
+  "wall_s": 61.757
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows typical HTTP GET requests with a depth of 6, and the detector is very confident that this is benign activity. The low number of distinct source IPs and high duration are unusual, but the detector's confidence in the benign classification is very high.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical HTTP GET requests with a depth of 6.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector is very confident that this is benign activity.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The low number of distinct source IPs and high duration are unusual.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [
+   "Knowledge of single flow, no timestamps"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review if the patterns persist.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 62.017,
+  "cpu_seconds_harness_plus_ollama": 119.268,
+  "peak_rss_harness_mb": 153.5,
+  "peak_rss_ollama_mb": 5008.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 596.34,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

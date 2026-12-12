@@ -1,0 +1,116 @@
+{
+ "investigation_id": "INV-E590B8-5dca69",
+ "case_id": "CASE-E590B8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11413,
+  "completion_tokens": 818,
+  "llm_wall_s": 38.12223099905532,
+  "tool_wall_s": 0.12124245695304126,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 5.813705,
+  "eval_s": 32.102681,
+  "wall_s": 38.293
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a single UDP connection attempt to port 1900, which is typical of benign network service discovery or port scanning. However, the model's prediction is weak, and the traffic could also be part of a brute force attack.",
+  "key_findings": [
+   {
+    "claim": "Single UDP connection attempt to port 1900 with no replies.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Model predicts 'bruteforce' with a weak margin.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state S0 supports the model's prediction.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Traffic pattern consistent with network service discovery or port scanning.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1046-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign network service discovery or port scanning.",
+   "Brute force attack with weak evidence."
+  ],
+  "limitations": [
+   "Weak model confidence.",
+   "Single flow view.",
+   "No timestamps."
+  ],
+  "recommended_response": "Monitor the traffic and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 38.427,
+  "cpu_seconds_harness_plus_ollama": 90.473,
+  "peak_rss_harness_mb": 184.1,
+  "peak_rss_ollama_mb": 4947.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 452.36,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

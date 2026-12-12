@@ -1,0 +1,117 @@
+{
+ "investigation_id": "INV-20F2F7-ba103f",
+ "case_id": "CASE-20F2F7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15324,
+  "completion_tokens": 1277,
+  "llm_wall_s": 57.351973874960095,
+  "tool_wall_s": 0.10626975004561245,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.425503,
+  "eval_s": 50.652552,
+  "wall_s": 57.569
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The model predicts a DDoS attack based on long connection duration and high data transfer, but the traffic observations are consistent with benign behavior.",
+  "key_findings": [
+   {
+    "claim": "The traffic uses DNS queries with high data transfer and long duration.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'ddos' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation supports the 'ddos' class based on high data transfer and long duration.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "files_total_bytes",
+    "value": 3750.0,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "The traffic observations are consistent with benign behavior.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "Benign DNS query traffic",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "Conflicting model and traffic observations"
+  ],
+  "recommended_response": "Monitor the network for similar patterns and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 57.822,
+  "cpu_seconds_harness_plus_ollama": 139.778,
+  "peak_rss_harness_mb": 187.6,
+  "peak_rss_ollama_mb": 4922.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 698.89,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

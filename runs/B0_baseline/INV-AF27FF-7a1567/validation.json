@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-AF27FF-7a1567",
+ "case_id": "CASE-AF27FF",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The traffic involves FTP service on port 21 with connection state SF.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model predicts 'bruteforce' with high confidence.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model supports 'bruteforce' with strong contributions from 'service', 'dst_port', and 'conn_state'.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The traffic involves FTP service, port 21, connection state SF, and short duration, which are typical of brute-force attacks.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

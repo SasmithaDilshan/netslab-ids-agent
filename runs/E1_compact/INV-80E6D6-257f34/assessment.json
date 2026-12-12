@@ -1,0 +1,119 @@
+{
+ "investigation_id": "INV-80E6D6-257f34",
+ "case_id": "CASE-80E6D6",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11975,
+  "completion_tokens": 839,
+  "llm_wall_s": 41.11221445701085,
+  "tool_wall_s": 0.17690904205664992,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.353897,
+  "eval_s": 33.16845,
+  "wall_s": 41.393
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a rare FTP connection pattern with an uncommon destination port 21 and connection state 'SF', which the model predicts as 'bruteforce' with high confidence.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a rare FTP connection pattern with an uncommon destination port 21 and connection state 'SF'.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'bruteforce' class due to the FTP service, destination port 21, and connection state 'SF'.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "service",
+    "value": "ftp",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The traffic shows a rare FTP connection pattern with an uncommon destination port 21 and connection state 'SF', which the model predicts as 'bruteforce' with high confidence.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "T1110.001-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "benign FTP activity",
+   "legitimate brute force testing"
+  ],
+  "limitations": [
+   "single-flow view",
+   "no timestamps"
+  ],
+  "recommended_response": "Implement rate limiting and monitor for further suspicious activity",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 41.621,
+  "cpu_seconds_harness_plus_ollama": 90.506,
+  "peak_rss_harness_mb": 150.9,
+  "peak_rss_ollama_mb": 4977.1,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 452.53,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

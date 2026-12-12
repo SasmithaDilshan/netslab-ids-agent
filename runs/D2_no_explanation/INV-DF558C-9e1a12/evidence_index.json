@@ -1,0 +1,30 @@
+{
+ "E1.1": {
+  "call_id": "INV-DF558C-9e1a12-C01",
+  "tool": "inspect_traffic"
+ },
+ "E1.2": {
+  "call_id": "INV-DF558C-9e1a12-C01",
+  "tool": "inspect_traffic"
+ },
+ "E1.3": {
+  "call_id": "INV-DF558C-9e1a12-C01",
+  "tool": "inspect_traffic"
+ },
+ "E2.1": {
+  "call_id": "INV-DF558C-9e1a12-C02",
+  "tool": "run_detector"
+ },
+ "E5.1": {
+  "call_id": "INV-DF558C-9e1a12-C05",
+  "tool": "retrieve_knowledge"
+ },
+ "E5.2": {
+  "call_id": "INV-DF558C-9e1a12-C05",
+  "tool": "retrieve_knowledge"
+ },
+ "E5.3": {
+  "call_id": "INV-DF558C-9e1a12-C05",
+  "tool": "retrieve_knowledge"
+ }
+}

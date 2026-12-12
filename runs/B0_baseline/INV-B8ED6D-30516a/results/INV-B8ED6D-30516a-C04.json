@@ -1,0 +1,33 @@
+{
+ "query": "RSTRH connection state, low byte counts per packet, high packet rates, DDoS attack",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "CF-SLOWLORIS-1",
+   "source_title": "Cloudflare Learning Center: Slowloris DDoS attack",
+   "url": "https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/",
+   "bm25_score": 10.175,
+   "text": "Slowloris is a low-and-slow application-layer DoS: the attacker opens many HTTP connections, sends incomplete headers and periodically adds fragments so connections stay open, occupying server threads with little bandwidth. Indicators are long-lived HTTP connections with very few bytes. Mitigations include per-IP connection limits and timeouts.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-2",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 8.57,
+   "text": "conn_state SF denotes normal establishment and termination of a connection, with byte counts. S1 means established but not terminated. S2/S3 mean established with a close attempt from originator/responder that got no reply. RSTO and RSTR mean an established connection aborted by an originator or responder reset.",
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-4",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 7.994,
+   "text": "The Zeek history field encodes packet events in order: s=SYN without ACK, h=SYN-ACK, a=pure ACK, d=payload data, f=FIN, r=RST, t=retransmitted payload, w=zero window, q=multi-flag packet, ^=direction flipped. Upper-case letters are originator events and lower-case are responder events.",
+   "evidence_id": "E4.3"
+  }
+ ],
+ "n_hits": 3
+}

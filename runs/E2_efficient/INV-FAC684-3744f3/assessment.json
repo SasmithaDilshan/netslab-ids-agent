@@ -1,0 +1,139 @@
+{
+ "investigation_id": "INV-FAC684-3744f3",
+ "case_id": "CASE-FAC684",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 12,
+  "tool_calls": 10,
+  "prompt_tokens": 44249,
+  "completion_tokens": 1891,
+  "llm_wall_s": 26.72709395713173,
+  "tool_wall_s": 0.15580583503469825,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 3.93439,
+  "eval_s": 22.430492999000002,
+  "wall_s": 26.945
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The case is a DOS attack with a high confidence score, supported by the run_detector and TreeSHAP explanations. The peer context indicates a high likelihood of benign traffic, but the run_detector's prediction is based on a high confidence score.",
+  "key_findings": [
+   {
+    "claim": "The run_detector predicts the case as a DOS attack with a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1",
+     "E3.1"
+    ]
+   },
+   {
+    "claim": "The TreeSHAP explanation supports the DOS class with strong contributions.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ]
+   },
+   {
+    "claim": "The peer context indicates a high likelihood of benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ]
+   },
+   {
+    "claim": "The run_detector's prediction is based on a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ]
+   },
+   {
+    "claim": "The run_detector predicts the case as a DOS attack with a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ]
+   },
+   {
+    "claim": "The peer context indicates a high likelihood of benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ]
+   },
+   {
+    "claim": "The run_detector's prediction is based on a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ]
+   },
+   {
+    "claim": "The run_detector predicts the case as a DOS attack with a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ]
+   },
+   {
+    "claim": "The run_detector predicts the case as a DOS attack with a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ]
+   },
+   {
+    "claim": "The run_detector predicts the case as a DOS attack with a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The peer context indicates a high likelihood of benign traffic.",
+   "The run_detector's prediction is based on a high confidence score."
+  ],
+  "limitations": [
+   "The run_detector's prediction is based on a high confidence score.",
+   "The peer context indicates a high likelihood of benign traffic.",
+   "The run_detector's prediction is based on a high confidence score."
+  ],
+  "recommended_response": "The case is a DOS attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:1.5b-instruct",
+ "resources": {
+  "wall_s": 27.092,
+  "cpu_seconds_harness_plus_ollama": 123.277,
+  "peak_rss_harness_mb": 193.2,
+  "peak_rss_ollama_mb": 1461.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:1.5b-instruct",
+    "size_mb": 1231.2,
+    "size_vram_mb": 1231.2
+   }
+  ],
+  "energy_modelled_j": 616.38,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

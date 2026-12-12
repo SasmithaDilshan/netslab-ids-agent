@@ -1,0 +1,65 @@
+{
+ "investigation_id": "INV-DF558C-41f3a1",
+ "case_id": "CASE-DF558C",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 5,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 5,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 0.2,
+ "evidence_refs_cited": 10,
+ "evidence_refs_resolved": 10,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": true,
+  "cautious_outcome": true,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The traffic shows a typical benign connection with a short duration and typical benign values.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model predicts 'bruteforce' with a weak margin, supporting the 'benign' class.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The explanation supports the 'benign' class, with contributions from the destination port and connection state.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The explanation slightly opposes the 'benign' class, but the overall margin is weak.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The destination port 3478 is commonly used for signaling protocols, not typically associated with brute force attacks.",
+   "type": "knowledge",
+   "problems": [
+    "unverified_number:3478"
+   ],
+   "supported": false
+  }
+ ],
+ "valid": true
+}

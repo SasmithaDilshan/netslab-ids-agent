@@ -1,0 +1,46 @@
+{
+ "case_id": "CASE-FAC684",
+ "record_ids": [
+  "Rd7d8a069d1"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "Rd7d8a069d1",
+   "explained_class": "ddos",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -3.77643,
+   "class_margin": -5.43118,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "duration",
+     "value": 53.387306,
+     "contribution": -1.15784,
+     "direction": "opposes"
+    },
+    {
+     "feature": "pkts_per_sec",
+     "value": 0.374614,
+     "contribution": -0.7043,
+     "direction": "opposes"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 0.0,
+     "contribution": 0.66288,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state",
+     "value": "S0",
+     "contribution": -0.55625,
+     "direction": "opposes"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "evidence_id": "E5.1"
+  }
+ ]
+}

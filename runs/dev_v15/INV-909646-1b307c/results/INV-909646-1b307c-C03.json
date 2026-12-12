@@ -1,0 +1,72 @@
+{
+ "case_id": "DEV-909646",
+ "record_ids": [
+  "Rb69504d1bb"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "Rb69504d1bb",
+   "explained_class": "dos",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -3.68801,
+   "class_margin": 3.70664,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "conn_state",
+     "value": "REJ",
+     "contribution": 2.32534,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_port",
+     "value": 80.0,
+     "contribution": 2.18461,
+     "direction": "supports"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 0.0,
+     "contribution": 0.64868,
+     "direction": "supports"
+    },
+    {
+     "feature": "hist_resp_rst",
+     "value": 1,
+     "contribution": 0.33717,
+     "direction": "supports"
+    },
+    {
+     "feature": "byte_ratio_dst_src",
+     "value": 1.0,
+     "contribution": 0.33073,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 0.0,
+     "contribution": 0.17695,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_port_wellknown",
+     "value": 1,
+     "contribution": 0.14221,
+     "direction": "supports"
+    },
+    {
+     "feature": "hist_orig_fin",
+     "value": 0,
+     "contribution": 0.14168,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "sum_supporting": 7.57586,
+   "sum_opposing": -0.18121,
+   "evidence_id": "E3.1"
+  }
+ ]
+}

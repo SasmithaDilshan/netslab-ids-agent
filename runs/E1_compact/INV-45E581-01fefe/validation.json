@@ -1,0 +1,59 @@
+{
+ "investigation_id": "INV-45E581-01fefe",
+ "case_id": "CASE-45E581",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 0.25,
+ "evidence_refs_cited": 4,
+ "evidence_refs_resolved": 4,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": true,
+  "cautious_outcome": true,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "Single connection attempt to port 21114",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Model predicts 'benign' with low confidence",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection state S0 supports 'bruteforce'",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Destination port 21114 is used in brute force attacks",
+   "type": "knowledge",
+   "problems": [
+    "unverified_number:21114"
+   ],
+   "supported": false
+  }
+ ],
+ "valid": true
+}

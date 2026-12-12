@@ -1,0 +1,127 @@
+{
+ "investigation_id": "INV-45E581-11bede",
+ "case_id": "CASE-45E581",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11588,
+  "completion_tokens": 1084,
+  "llm_wall_s": 49.98877579101827,
+  "tool_wall_s": 0.0774825009284541,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 5.752148,
+  "eval_s": 42.786603,
+  "wall_s": 50.102
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a single connection attempt to port 21114 with 289 peer flows, which is unusual. The model suggests 'benign' but the evidence is weak.",
+  "key_findings": [
+   {
+    "claim": "Single connection attempt (S0) to port 21114",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "289 peer flows to the same destination",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": null,
+    "value": "289",
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Model predicts 'benign' with a score of 0.43",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": "0.43",
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Features support 'bruteforce' class",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": "21114.0",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Passages suggest network scan or direct network flood",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "T1498.001-3"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign activity with 289 peer flows",
+   "Network scan or direct network flood"
+  ],
+  "limitations": [
+   "Weak evidence (top score < 0.6, margin < 0.2)",
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Monitor the network for further activity and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 50.329,
+  "cpu_seconds_harness_plus_ollama": 118.406,
+  "peak_rss_harness_mb": 180.7,
+  "peak_rss_ollama_mb": 4921.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 592.03,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

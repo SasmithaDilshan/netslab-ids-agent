@@ -1,0 +1,128 @@
+{
+ "investigation_id": "INV-E590B8-6383a1",
+ "case_id": "CASE-E590B8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15326,
+  "completion_tokens": 1416,
+  "llm_wall_s": 63.09728487615939,
+  "tool_wall_s": 0.09695695794653147,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.563851,
+  "eval_s": 56.261348999999996,
+  "wall_s": 63.259
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows a single UDP connection attempt with no replies, typical of benign traffic. The detector's weak confidence and explanations suggest both benign and DDoS attack possibilities.",
+  "key_findings": [
+   {
+    "claim": "Single UDP connection attempt with no replies.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Detector predicts 'bruteforce' with a score of 32.58%.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "High packet rate and low byte ratio support 'ddos' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "pkts_per_sec",
+    "value": 3976.143066,
+    "direction": "supports",
+    "passage_ids": [
+     "T1498.001-3"
+    ]
+   },
+   {
+    "claim": "Connection state 'S0' suggests a benign connection attempt.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": "opposes",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "Connection attempt to port 1900 is typical of benign traffic.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign connection attempt with no replies.",
+   "DDoS attack with high packet rate and low byte ratio."
+  ],
+  "limitations": [
+   "Single-flow view",
+   "Weak confidence in detector prediction"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review if more data becomes available.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 63.428,
+  "cpu_seconds_harness_plus_ollama": 158.425,
+  "peak_rss_harness_mb": 184.0,
+  "peak_rss_ollama_mb": 4913.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 792.12,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

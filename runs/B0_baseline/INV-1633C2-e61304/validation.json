@@ -1,0 +1,63 @@
+{
+ "investigation_id": "INV-1633C2-e61304",
+ "case_id": "CASE-1633C2",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 5,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 5,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 9,
+ "evidence_refs_resolved": 9,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": true,
+  "cautious_outcome": true,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "ICMP traffic with low `src_bytes` and `dst_bytes`, rare `dst_port`, and `OTH` connection state",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Model predicts 'probe' with low confidence",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Explanation supports 'probe' with `dst_port` and `duration`",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Explanation opposes 'probe' with `src_ip_bytes`",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Knowledge supports 'probe' as a slowloris DDoS attack",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

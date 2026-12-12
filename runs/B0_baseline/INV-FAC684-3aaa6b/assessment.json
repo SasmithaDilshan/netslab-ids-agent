@@ -1,0 +1,116 @@
+{
+ "investigation_id": "INV-FAC684-3aaa6b",
+ "case_id": "CASE-FAC684",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21539,
+  "completion_tokens": 1095,
+  "llm_wall_s": 58.09676329197828,
+  "tool_wall_s": 0.12584916688501835,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.085656,
+  "eval_s": 44.680265999,
+  "wall_s": 58.301
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a DoS attack, with a connection attempt and short duration. The model is highly confident, and the explanation supports this.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a connection attempt with no reply.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-1"
+    ]
+   },
+   {
+    "claim": "The model is highly confident of a DoS attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The duration and packet counts support the DoS attack class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "duration",
+    "value": "53.387307",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could also be a TCP SYN scan, but the context of a DoS attack is more consistent with the observed traffic.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "TCP SYN scan",
+   "OS fingerprinting"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Implement rate limiting and monitor for further attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 58.374,
+  "cpu_seconds_harness_plus_ollama": 124.575,
+  "peak_rss_harness_mb": 184.5,
+  "peak_rss_ollama_mb": 5004.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 622.88,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

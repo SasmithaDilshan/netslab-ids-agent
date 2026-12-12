@@ -1,0 +1,118 @@
+{
+ "investigation_id": "INV-4C109E-f88264",
+ "case_id": "CASE-4C109E",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15514,
+  "completion_tokens": 1271,
+  "llm_wall_s": 57.50796387589071,
+  "tool_wall_s": 0.12185991602018476,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.7452689999999995,
+  "eval_s": 50.45258,
+  "wall_s": 57.71
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a Slowloris DDoS attack, supported by the model and knowledge retrieved.",
+  "key_findings": [
+   {
+    "claim": "Short-lived TCP connection with SYN and SYN-ACK exchanges.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "ZEEK-CONN-4"
+    ]
+   },
+   {
+    "claim": "High confidence from the model that this is a DDoS attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state supports DDoS class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Slowloris attack pattern confirmed by knowledge.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "ZEEK-CONN-4"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP request",
+   "Other low-bandwidth attack"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "Short-lived connection contradicts typical DDoS behavior"
+  ],
+  "recommended_response": "Implement DDoS mitigation measures",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 57.841,
+  "cpu_seconds_harness_plus_ollama": 141.109,
+  "peak_rss_harness_mb": 206.0,
+  "peak_rss_ollama_mb": 4927.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 705.54,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

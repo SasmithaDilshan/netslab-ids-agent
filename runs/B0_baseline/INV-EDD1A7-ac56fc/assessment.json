@@ -1,0 +1,116 @@
+{
+ "investigation_id": "INV-EDD1A7-ac56fc",
+ "case_id": "CASE-EDD1A7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 28465,
+  "completion_tokens": 1619,
+  "llm_wall_s": 83.00390041712672,
+  "tool_wall_s": 0.1842106661060825,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 15.750352999999999,
+  "eval_s": 66.918991,
+  "wall_s": 83.25
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows typical HTTP GET requests with a normal connection state (SF) and a moderate number of packets. The detector is very confident that this is benign activity, and the model strongly supports this classification. The unusual byte counts could indicate a web attack, but the overall evidence supports benign activity.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical HTTP GET requests with a normal connection state (SF) and a moderate number of packets.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector is very confident that this is benign activity.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model strongly supports the 'benign' class with features like HTTP transaction depth, connection state, and source bytes per packet.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E5.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be a Slowloris DDoS attack, given the long-lived HTTP connections and low byte counts.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1499.002-1",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP traffic",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "The unusual byte counts could indicate a web attack, but the overall evidence supports benign activity."
+  ],
+  "recommended_response": "Monitor the traffic and consider human review if the behavior persists or changes.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 83.308,
+  "cpu_seconds_harness_plus_ollama": 185.48,
+  "peak_rss_harness_mb": 129.6,
+  "peak_rss_ollama_mb": 4882.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 927.4,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

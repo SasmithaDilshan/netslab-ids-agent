@@ -1,0 +1,22 @@
+{
+ "E1.1": {
+  "call_id": "INV-3F7EF3-b01df8-C01",
+  "tool": "inspect_traffic"
+ },
+ "E1.2": {
+  "call_id": "INV-3F7EF3-b01df8-C01",
+  "tool": "inspect_traffic"
+ },
+ "E1.3": {
+  "call_id": "INV-3F7EF3-b01df8-C01",
+  "tool": "inspect_traffic"
+ },
+ "E2.1": {
+  "call_id": "INV-3F7EF3-b01df8-C02",
+  "tool": "run_detector"
+ },
+ "E3.1": {
+  "call_id": "INV-3F7EF3-b01df8-C03",
+  "tool": "explain_prediction"
+ }
+}

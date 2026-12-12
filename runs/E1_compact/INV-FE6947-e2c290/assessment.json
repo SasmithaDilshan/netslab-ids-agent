@@ -1,0 +1,115 @@
+{
+ "investigation_id": "INV-FE6947-e2c290",
+ "case_id": "CASE-FE6947",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15314,
+  "completion_tokens": 1056,
+  "llm_wall_s": 48.87768562580459,
+  "tool_wall_s": 0.10782324918545783,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.896647,
+  "eval_s": 41.691121999,
+  "wall_s": 49.019
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "benign",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows typical benign HTTP behavior with a high number of transactions, supported by the model and explanation.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical benign HTTP behavior with a high number of transactions.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'benign' with very high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation supports the benign class based on HTTP transaction depth, connection state, and byte ratio.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "http_trans_depth",
+    "value": 103.0,
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The traffic is consistent with benign HTTP activity as described in the Zeek documentation.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "High HTTP transaction depth could be due to legitimate web scraping or data collection."
+  ],
+  "limitations": [
+   "Single-flow view, no timestamps"
+  ],
+  "recommended_response": "Monitor the traffic for any unusual patterns or spikes in activity.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 49.281,
+  "cpu_seconds_harness_plus_ollama": 116.97,
+  "peak_rss_harness_mb": 150.6,
+  "peak_rss_ollama_mb": 4902.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 584.85,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

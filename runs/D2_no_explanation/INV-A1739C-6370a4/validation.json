@@ -1,0 +1,50 @@
+{
+ "investigation_id": "INV-A1739C-6370a4",
+ "case_id": "CASE-A1739C",
+ "status": "incomplete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": false,
+ "missing_required_tools": [
+  "explain_prediction"
+ ],
+ "n_tool_calls": 6,
+ "n_failed_tool_calls": 2,
+ "n_cached_tool_calls": 1,
+ "n_findings": 3,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 7,
+ "evidence_refs_resolved": 7,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The connection attempt shows a single UDP packet to port 10729 with no replies.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The detector is very confident that this is a probe attack.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The traffic is consistent with Nmap scanning and OS fingerprinting.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": false
+}

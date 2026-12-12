@@ -1,0 +1,127 @@
+{
+ "investigation_id": "INV-D392D8-0ff026",
+ "case_id": "CASE-D392D8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16808,
+  "completion_tokens": 862,
+  "llm_wall_s": 50.173016665969044,
+  "tool_wall_s": 0.11524187517352402,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.459694,
+  "eval_s": 34.976289,
+  "wall_s": 50.326
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic exhibits rare connection states and low byte counts, consistent with a Slowloris DDoS attack.",
+  "key_findings": [
+   {
+    "claim": "Connection state RSTRH is rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "Low byte counts and short duration support DDoS behavior.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "src_bytes",
+    "value": "0.0",
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'ddos' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state RSTRH and low byte counts support Slowloris behavior.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "Slowloris DDoS attack is consistent with the traffic pattern.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "TCP SYN scan",
+   "HTTP flood"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 50.587,
+  "cpu_seconds_harness_plus_ollama": 98.719,
+  "peak_rss_harness_mb": 149.7,
+  "peak_rss_ollama_mb": 5237.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 493.6,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "investigation_id": "INV-C2F106-ca5f2e",
+ "case_id": "CASE-C2F106",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21974,
+  "completion_tokens": 1202,
+  "llm_wall_s": 65.61304124898743,
+  "tool_wall_s": 0.16872737498488277,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.004192999999999,
+  "eval_s": 49.213308999999995,
+  "wall_s": 65.827
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows characteristics of a slowloris DDoS attack, but the model predicts 'web' with high confidence.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows long-lived HTTP connections with very few bytes, indicative of a slowloris DDoS attack.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "The model predicts 'web' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The low duration and packet counts support a probe or scan hypothesis.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The OWASP passages provide context on SQL injection and XSS, which are web-based attacks.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "OWASP-SQLI-1",
+     "OWASP-XSS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "probe or scan",
+   "web activity"
+  ],
+  "limitations": [
+   "single-flow view",
+   "low duration and packet counts could indicate multiple scenarios"
+  ],
+  "recommended_response": "Monitor the network for similar activities and consider implementing per-IP connection limits and timeouts as a precaution.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 65.946,
+  "cpu_seconds_harness_plus_ollama": 136.861,
+  "peak_rss_harness_mb": 146.4,
+  "peak_rss_ollama_mb": 5337.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 684.3,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

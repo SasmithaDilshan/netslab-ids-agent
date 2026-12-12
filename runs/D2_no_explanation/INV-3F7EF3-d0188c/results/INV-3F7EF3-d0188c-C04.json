@@ -1,0 +1,33 @@
+{
+ "query": "HTTP request with status error and rare fields, single source IP, mix of connection states",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "CF-SLOWLORIS-1",
+   "source_title": "Cloudflare Learning Center: Slowloris DDoS attack",
+   "url": "https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/",
+   "bm25_score": 6.474,
+   "text": "Slowloris is a low-and-slow application-layer DoS: the attacker opens many HTTP connections, sends incomplete headers and periodically adds fragments so connections stay open, occupying server threads with little bandwidth. Indicators are long-lived HTTP connections with very few bytes. Mitigations include per-IP connection limits and timeouts.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "OWASP-SQLI-1",
+   "source_title": "OWASP Community: SQL Injection",
+   "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+   "bm25_score": 5.667,
+   "text": "SQL injection inserts attacker-controlled SQL through client input (e.g. HTTP request parameters) into a dynamically built query, enabling data disclosure, authentication bypass, data modification and sometimes OS command execution.",
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1595.001-1",
+   "source_title": "MITRE ATT&CK T1595.001 Active Scanning: Scanning IP Blocks",
+   "url": "https://attack.mitre.org/techniques/T1595/001/",
+   "bm25_score": 5.016,
+   "text": "Active scanning of IP blocks ranges from simple ICMP pings to probes that elicit banners revealing host software; detection focuses on repeated connection attempts and probing across many addresses. Scanning usually precedes exploitation rather than causing direct impact.",
+   "evidence_id": "E4.3"
+  }
+ ],
+ "n_hits": 3
+}

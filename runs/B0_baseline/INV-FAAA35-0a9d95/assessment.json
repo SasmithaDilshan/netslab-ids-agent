@@ -1,0 +1,131 @@
+{
+ "investigation_id": "INV-FAAA35-0a9d95",
+ "case_id": "CASE-FAAA35",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 17015,
+  "completion_tokens": 1044,
+  "llm_wall_s": 55.5382685828954,
+  "tool_wall_s": 0.10251545801293105,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.55805,
+  "eval_s": 42.765930999999995,
+  "wall_s": 55.695
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows typical HTTP GET requests with a short duration and normal packet counts. The connection state is SF, which is normal. The number of distinct source IPs is low, which could be a red flag for DDoS, but the detector's prediction is weak, and the traffic does not clearly fit known attack patterns.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical HTTP GET requests with a short duration and normal packet counts.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection state is SF, which is normal.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "conn_state",
+    "value": "SF",
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The detector's prediction is weak, with a margin of 0.126568.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation supports 'bruteforce' but the overall margin is not strong.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be a low-and-slow DoS attack like Slowloris or a service exhaustion flood.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "T1499.002-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP traffic",
+   "Low-and-slow DoS attack",
+   "Service exhaustion flood"
+  ],
+  "limitations": [
+   "Weak detector confidence",
+   "Typical traffic pattern",
+   "Low number of distinct source IPs"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review if the number of distinct source IPs increases.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 55.874,
+  "cpu_seconds_harness_plus_ollama": 103.44,
+  "peak_rss_harness_mb": 128.8,
+  "peak_rss_ollama_mb": 4994.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 517.2,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

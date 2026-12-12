@@ -1,0 +1,46 @@
+{
+ "case_id": "CASE-FAC684",
+ "record_ids": [
+  "Rd7d8a069d1"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "Rd7d8a069d1",
+   "explained_class": "dos",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -3.68801,
+   "class_margin": 4.07463,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "duration",
+     "value": 53.387306,
+     "contribution": 1.31864,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state",
+     "value": "S0",
+     "contribution": 0.95883,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkts_per_sec",
+     "value": 0.374614,
+     "contribution": 0.86385,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkt_ratio_dst_src",
+     "value": 0.047619,
+     "contribution": 0.85026,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "evidence_id": "E3.1"
+  }
+ ]
+}

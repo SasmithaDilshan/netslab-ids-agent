@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-FAC684-650c91",
+ "case_id": "CASE-FAC684",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 6,
+ "n_failed_tool_calls": 1,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 0.25,
+ "evidence_refs_cited": 5,
+ "evidence_refs_resolved": 5,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "Connection attempt to port 80 with no replies.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "High confidence from the model.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection state S0 supports DoS attack.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection attempt to port 80 with no replies is consistent with DoS attack patterns.",
+   "type": "knowledge",
+   "problems": [
+    "unverified_number:80"
+   ],
+   "supported": false
+  }
+ ],
+ "valid": true
+}

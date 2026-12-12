@@ -1,0 +1,48 @@
+{
+ "investigation_id": "INV-AF27FF-e40632",
+ "case_id": "CASE-AF27FF",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 3,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 5,
+ "evidence_refs_resolved": 5,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The traffic shows an FTP connection with a short duration and unusual fields like 'service' and 'history'.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model predicts 'bruteforce' with high confidence, supported by contributions from 'service', 'dst_port', and 'conn_state'.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The traffic shows characteristics of a brute force attack, as supported by the MITRE ATT&CK T1110.001 Brute Force: Password Guessing passage.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

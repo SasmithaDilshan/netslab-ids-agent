@@ -1,0 +1,61 @@
+{
+ "investigation_id": "INV-3F7EF3-4232a9",
+ "case_id": "CASE-3F7EF3",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 5,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "HTTP request with error status code",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "High number of connections from different sources",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Model prediction: web attack",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Supports web attack: HTTP error status code, normal connection state",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection state 'SF' is normal establishment and termination",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

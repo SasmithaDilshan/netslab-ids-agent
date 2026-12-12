@@ -1,0 +1,119 @@
+{
+ "investigation_id": "INV-3F7EF3-fe0cb0",
+ "case_id": "CASE-3F7EF3",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22480,
+  "completion_tokens": 1513,
+  "llm_wall_s": 79.37444608309306,
+  "tool_wall_s": 0.20879104209598154,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.748209999999998,
+  "eval_s": 65.195697,
+  "wall_s": 79.669
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows typical HTTP request patterns, and the detector is confident with a high score of 0.999998 for the 'web' class.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical HTTP request patterns with a single source IP and a mix of connection states.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'web' with very high confidence, with a score of 0.999998.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation for 'ddos' shows opposing contributions, opposing the 'ddos' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The knowledge suggests a possible slowloris attack, but the evidence is not strong enough to rule out benign activity.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-LOG-1",
+     "CF-SLOWLORIS-1",
+     "NIST-61-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP request",
+   "Slowloris attack"
+  ],
+  "limitations": [
+   "Traffic shows typical HTTP request patterns",
+   "Knowledge suggests possible slowloris attack, but evidence is not strong enough"
+  ],
+  "recommended_response": "Monitor the traffic and take appropriate security measures to mitigate potential web-based attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 79.812,
+  "cpu_seconds_harness_plus_ollama": 152.335,
+  "peak_rss_harness_mb": 149.3,
+  "peak_rss_ollama_mb": 4988.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 761.68,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

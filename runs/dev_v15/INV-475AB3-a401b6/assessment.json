@@ -1,0 +1,125 @@
+{
+ "investigation_id": "INV-475AB3-a401b6",
+ "case_id": "DEV-475AB3",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 21999,
+  "completion_tokens": 1201,
+  "llm_wall_s": 69.05077358393464,
+  "tool_wall_s": 0.3805044151376933,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 14.956946999,
+  "eval_s": 53.670531999999994,
+  "wall_s": 69.633
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows characteristics of both a slowloris DDoS attack and a benign network scan, but the model predictions and explanations are weak, making it difficult to determine the true nature of the traffic.",
+  "key_findings": [
+   {
+    "claim": "Connection established with 2 source packets and 6 destination packets, destination port 443, no HTTP transaction depth, low number of packets, files_total_bytes 0.0",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-LOG-1",
+     "CF-SLOWLORIS-1",
+     "NMAP-SCAN-1"
+    ]
+   },
+   {
+    "claim": "Model predicts 'dos' with a score of 0.52 and a margin of 0.21, which is weak.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The 'dos' class is supported by features like 'dst_port', 'files_total_bytes', and 'pkts_per_sec', while the 'ddos' class is supported by 'conn_state' and 'files_total_bytes'.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1",
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be a slowloris DDoS attack or a benign network scan, as indicated by the Zeek documentation, Cloudflare, and Nmap references.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.1",
+     "E5.2",
+     "E5.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-LOG-1",
+     "CF-SLOWLORIS-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign network scan (Nmap)",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "Weak model predictions",
+   "Conflicting explanations",
+   "Insufficient evidence"
+  ],
+  "recommended_response": "Human review is recommended to determine the true nature of the traffic.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 70.029,
+  "cpu_seconds_harness_plus_ollama": 133.683,
+  "peak_rss_harness_mb": 127.3,
+  "peak_rss_ollama_mb": 675.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 668.42,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

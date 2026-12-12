@@ -1,0 +1,33 @@
+{
+ "query": "Single connection attempt rejected (REJ) with very short duration and minimal packet exchange, dst_port 6943, src_ip_bytes 60, src_bytes_per_pkt 30, pkts_per_sec 1838, byte_ratio_dst_src 0.67, files_total_bytes 0.0, http_status_error 0.0",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-LOG-1",
+   "source_title": "Zeek documentation: conn.log",
+   "url": "https://docs.zeek.org/en/master/logs/conn.html",
+   "bm25_score": 28.957,
+   "text": "In conn.log, orig_bytes counts application-layer payload bytes sent by the originator, whereas orig_ip_bytes counts all IP-level bytes including headers; a flow can therefore have orig_bytes of 0 yet non-zero orig_ip_bytes when only control packets (e.g. SYN or ACK) were sent.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "CF-SLOWLORIS-1",
+   "source_title": "Cloudflare Learning Center: Slowloris DDoS attack",
+   "url": "https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/",
+   "bm25_score": 26.43,
+   "text": "Slowloris is a low-and-slow application-layer DoS: the attacker opens many HTTP connections, sends incomplete headers and periodically adds fragments so connections stay open, occupying server threads with little bandwidth. Indicators are long-lived HTTP connections with very few bytes. Mitigations include per-IP connection limits and timeouts.",
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "NIST-61-1",
+   "source_title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025)",
+   "url": "https://doi.org/10.6028/NIST.SP.800-61r3",
+   "bm25_score": 14.057,
+   "text": "NIST SP 800-61 Rev. 3 frames incident response within cybersecurity risk management as a CSF 2.0 community profile; incident handling depends on analysing signs of incidents, documenting evidence, and prioritising response proportionately rather than acting on a single uncorroborated alert.",
+   "evidence_id": "E4.3"
+  }
+ ],
+ "n_hits": 3
+}

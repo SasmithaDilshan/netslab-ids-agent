@@ -1,0 +1,137 @@
+{
+ "investigation_id": "INV-17BD59-d79b31",
+ "case_id": "CASE-17BD59",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22200,
+  "completion_tokens": 1380,
+  "llm_wall_s": 73.70913374912925,
+  "tool_wall_s": 0.30956362502183765,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.612074999999999,
+  "eval_s": 59.635262,
+  "wall_s": 74.098
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic exhibits characteristics of a DDoS attack, specifically an ACK flood, with high byte counts and a rare connection state RSTRH.",
+  "key_findings": [
+   {
+    "claim": "Connection state RSTRH is rare in benign flows.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "High byte counts and duration are outside the typical range.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "src_bytes",
+    "value": "1239609915.0",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts DDoS with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection state RSTRH supports the DDoS prediction.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "High byte counts and duration support the DDoS prediction.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "src_bytes",
+    "value": "1239609915.0",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic is consistent with an ACK flood DDoS attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-ACK-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probe or scan activity",
+   "Normal network traffic"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Implement rate limiting and anomaly detection to mitigate potential DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 74.349,
+  "cpu_seconds_harness_plus_ollama": 134.849,
+  "peak_rss_harness_mb": 147.7,
+  "peak_rss_ollama_mb": 4812.1,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 674.24,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

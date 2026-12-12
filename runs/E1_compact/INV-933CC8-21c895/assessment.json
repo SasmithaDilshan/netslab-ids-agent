@@ -1,0 +1,122 @@
+{
+ "investigation_id": "INV-933CC8-21c895",
+ "case_id": "CASE-933CC8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11498,
+  "completion_tokens": 785,
+  "llm_wall_s": 37.15451329096686,
+  "tool_wall_s": 0.09658254112582654,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.021881,
+  "eval_s": 30.927332999999997,
+  "wall_s": 37.293
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows signs of a brute-force attack, including a connection attempt rejected state and a rare history pattern. The model and explanations strongly support this.",
+  "key_findings": [
+   {
+    "claim": "Connection attempt rejected (REJ) state",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "conn_state",
+    "value": "REJ",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Rare history pattern 'Sr'",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "High confidence in 'bruteforce' class",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Significant contributions from destination port, source IP bytes, and packet rate",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Port scanning techniques can explain the traffic",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "opposes",
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Port scanning activity"
+  ],
+  "limitations": [],
+  "recommended_response": "Implement rate limiting and monitor for further brute-force attempts.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 37.489,
+  "cpu_seconds_harness_plus_ollama": 86.311,
+  "peak_rss_harness_mb": 145.0,
+  "peak_rss_ollama_mb": 4924.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 431.55,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

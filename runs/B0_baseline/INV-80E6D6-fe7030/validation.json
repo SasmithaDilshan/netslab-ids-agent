@@ -1,0 +1,69 @@
+{
+ "investigation_id": "INV-80E6D6-fe7030",
+ "case_id": "CASE-80E6D6",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 5,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 6,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 0.16666666666666666,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The 'service' field (ftp) and 'dst_port' field (21) are the most significant contributors to the 'bruteforce' class.",
+   "type": "model",
+   "problems": [
+    "value_mismatch:service=ftp",
+    "unverified_number:21"
+   ],
+   "supported": false
+  },
+  {
+   "claim": "The 'history' field shows a pattern that is unusual and rare in benign traffic.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model predicts 'bruteforce' with a high margin of 0.999794.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The 'distinct_src_ips' being 3 supports the 'bruteforce' class.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The 'dst_port' field (21) and 'hist_len' field support the 'probe' class.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The 'service' field (ftp) and 'dst_port' field (21) are the most significant contributors to the 'bruteforce' class.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

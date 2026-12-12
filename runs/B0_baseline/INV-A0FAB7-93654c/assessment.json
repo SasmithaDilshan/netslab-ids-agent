@@ -1,0 +1,113 @@
+{
+ "investigation_id": "INV-A0FAB7-93654c",
+ "case_id": "CASE-A0FAB7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16392,
+  "completion_tokens": 730,
+  "llm_wall_s": 42.37896891601849,
+  "tool_wall_s": 0.12027112499345094,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.222582000000001,
+  "eval_s": 29.954279,
+  "wall_s": 42.564
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a DoS attack, with a high duration and specific connection states. The model and explanations strongly support this, and the knowledge retrieved aligns with DoS attack patterns.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a high duration and specific connection states (S0).",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model is very confident that this is a DoS attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The duration and packet ratio contribute significantly to the model's prediction.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "pkt_ratio_dst_src",
+    "value": 0.02439,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic aligns with the description of a TCP SYN (half-open) scan and a direct network flood.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "T1498.001-3",
+     "ZEEK-CONN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement DoS mitigation strategies, such as filtering and blocking suspicious source addresses.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 42.774,
+  "cpu_seconds_harness_plus_ollama": 72.786,
+  "peak_rss_harness_mb": 182.0,
+  "peak_rss_ollama_mb": 4890.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 363.93,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

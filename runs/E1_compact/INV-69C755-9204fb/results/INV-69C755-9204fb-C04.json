@@ -1,0 +1,24 @@
+{
+ "query": "rare connection state RSTRH, unusual history Ar, low byte count per packet",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "CF-SLOWLORIS-1",
+   "source_title": "Cloudflare Learning Center: Slowloris DDoS attack",
+   "url": "https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/",
+   "bm25_score": 7.458,
+   "text": "Slowloris is a low-and-slow application-layer DoS: the attacker opens many HTTP connections, sends incomplete headers and periodically adds fragments so connections stay open, occupying server threads with little bandwidth. Indicators are long-lived HTTP connections with very few bytes. Mitigations include per-IP connection limits and timeouts.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-4",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 7.217,
+   "text": "The Zeek history field encodes packet events in order: s=SYN without ACK, h=SYN-ACK, a=pure ACK, d=payload data, f=FIN, r=RST, t=retransmitted payload, w=zero window, q=multi-flag packet, ^=direction flipped. Upper-case letters are originator events and lower-case are responder events.",
+   "evidence_id": "E4.2"
+  }
+ ],
+ "n_hits": 2
+}

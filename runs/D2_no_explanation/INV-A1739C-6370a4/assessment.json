@@ -1,0 +1,110 @@
+{
+ "investigation_id": "INV-A1739C-6370a4",
+ "case_id": "CASE-A1739C",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 6,
+  "prompt_tokens": 30429,
+  "completion_tokens": 1252,
+  "llm_wall_s": 67.02568833483383,
+  "tool_wall_s": 0.08811991615220904,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 14.309095000000001,
+  "eval_s": 50.945764999999994,
+  "wall_s": 67.306
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "probe",
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a single UDP connection attempt to port 10729 with no replies, which is rare in benign traffic but consistent with Nmap scanning and OS fingerprinting. The detector is very confident, but the traffic looks typical of benign activities.",
+  "key_findings": [
+   {
+    "claim": "The connection attempt shows a single UDP packet to port 10729 with no replies.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector is very confident that this is a probe attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic is consistent with Nmap scanning and OS fingerprinting.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1",
+     "NMAP-OS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Nmap port scanning",
+   "Nmap OS fingerprinting"
+  ],
+  "limitations": [
+   "explanation unavailable",
+   "single-flow view",
+   "detector confident but traffic looks benign-typical"
+  ],
+  "recommended_response": "Monitor the network for further suspicious activity and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 67.418,
+  "cpu_seconds_harness_plus_ollama": 144.352,
+  "peak_rss_harness_mb": 144.8,
+  "peak_rss_ollama_mb": 4979.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 721.76,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "query": "probe activity",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1190-1",
+   "source_title": "MITRE ATT&CK T1190 Exploit Public-Facing Application",
+   "url": "https://attack.mitre.org/techniques/T1190/",
+   "bm25_score": 2.951,
+   "text": "Exploitation of public-facing applications, including web applications and databases, is an initial-access technique; SQL injection is a common method. Detection correlates suspicious requests with spikes of HTTP 4xx/5xx errors or WAF blocks, followed by abnormal process or egress activity.",
+   "evidence_id": "E6.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1595.001-1",
+   "source_title": "MITRE ATT&CK T1595.001 Active Scanning: Scanning IP Blocks",
+   "url": "https://attack.mitre.org/techniques/T1595/001/",
+   "bm25_score": 2.06,
+   "text": "Active scanning of IP blocks ranges from simple ICMP pings to probes that elicit banners revealing host software; detection focuses on repeated connection attempts and probing across many addresses. Scanning usually precedes exploitation rather than causing direct impact.",
+   "evidence_id": "E6.2"
+  }
+ ],
+ "n_hits": 2
+}

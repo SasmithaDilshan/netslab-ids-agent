@@ -1,0 +1,135 @@
+{
+ "investigation_id": "INV-AF27FF-16d403",
+ "case_id": "CASE-AF27FF",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 16137,
+  "completion_tokens": 1516,
+  "llm_wall_s": 69.41315529088024,
+  "tool_wall_s": 0.161378167103976,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.193179000000001,
+  "eval_s": 60.628716000000004,
+  "wall_s": 69.667
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a brute force attack, including the use of FTP service, port 21, and connection state SF. The model and detector are highly confident in this classification.",
+  "key_findings": [
+   {
+    "claim": "The service is FTP, which is commonly used in brute force attacks.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "service",
+    "value": "ftp",
+    "direction": "supports",
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   },
+   {
+    "claim": "The destination port 21 is used for FTP, a common target in brute force attacks.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "dst_port",
+    "value": 21,
+    "direction": "supports",
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   },
+   {
+    "claim": "The connection state SF indicates normal establishment and termination, consistent with benign behavior but also with attack patterns.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": "conn_state",
+    "value": "SF",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'bruteforce' class based on the service, destination port, and connection state.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The MITRE ATT&CK T1110.001 technique describes password guessing attacks using FTP and port 21.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement rate limiting and multi-factor authentication to mitigate the attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 69.913,
+  "cpu_seconds_harness_plus_ollama": 169.149,
+  "peak_rss_harness_mb": 151.5,
+  "peak_rss_ollama_mb": 4975.3,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 845.75,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

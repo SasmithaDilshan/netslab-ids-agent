@@ -1,0 +1,108 @@
+{
+ "investigation_id": "INV-DF558C-9e1a12",
+ "case_id": "CASE-DF558C",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 19812,
+  "completion_tokens": 888,
+  "llm_wall_s": 49.363332957960665,
+  "tool_wall_s": 0.08175241691060364,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.019696,
+  "eval_s": 35.809842,
+  "wall_s": 49.552
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows typical benign behavior, but the detector's prediction of 'bruteforce' is weakly supported. Benign explanations like port scanning and slowloris attacks are consistent with the traffic pattern.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical UDP traffic with small packet sizes and short durations.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'bruteforce' with a score of 0.429, but the margin to the second highest score is only 0.053754.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic pattern is consistent with benign scenarios like port scanning and slowloris attacks.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.1",
+     "E5.2",
+     "E5.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "ZEEK-CONN-4",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Port scanning",
+   "Slowloris attack"
+  ],
+  "limitations": [
+   "Explain_prediction tool unavailable",
+   "Weak confidence in detector's prediction"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review for further analysis.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 49.825,
+  "cpu_seconds_harness_plus_ollama": 101.475,
+  "peak_rss_harness_mb": 157.4,
+  "peak_rss_ollama_mb": 5006.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 507.37,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

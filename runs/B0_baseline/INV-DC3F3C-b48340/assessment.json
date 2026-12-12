@@ -1,0 +1,117 @@
+{
+ "investigation_id": "INV-DC3F3C-b48340",
+ "case_id": "CASE-DC3F3C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16914,
+  "completion_tokens": 935,
+  "llm_wall_s": 53.62352479097899,
+  "tool_wall_s": 0.25218762608710676,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.528821,
+  "eval_s": 39.23943,
+  "wall_s": 53.946
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a DoS attack, targeting port 443 with unusual packet rates and file sizes, supported by the model and knowledge.",
+  "key_findings": [
+   {
+    "claim": "Connection established but not terminated with unusual duration.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "High confidence in 'dos' class from the detector.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Supporting contributions from model include destination port, file size, packet rate, and response data length.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Network denial of service techniques and service discovery align with observed traffic.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-OS-1",
+     "T1498.001-3",
+     "T1046-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probing or scanning for vulnerabilities on port 443.",
+   "Network service discovery by an attacker."
+  ],
+  "limitations": [
+   "Single-flow view, no timestamps, no additional context."
+  ],
+  "recommended_response": "Implement filtering and blocking mechanisms to mitigate the DoS attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 54.166,
+  "cpu_seconds_harness_plus_ollama": 104.13,
+  "peak_rss_harness_mb": 171.7,
+  "peak_rss_ollama_mb": 5014.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 520.65,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

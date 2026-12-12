@@ -1,0 +1,127 @@
+{
+ "investigation_id": "INV-DF558C-61faed",
+ "case_id": "CASE-DF558C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 6,
+  "prompt_tokens": 35420,
+  "completion_tokens": 1479,
+  "llm_wall_s": 102.64508074906189,
+  "tool_wall_s": 0.20237079297658056,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 1,
+  "prompt_eval_s": 39.931957999999995,
+  "eval_s": 62.152382,
+  "wall_s": 102.893
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows characteristics of a slowloris DDoS attack or a port scan, but the model's confidence is low, making it difficult to determine if this is an attack or benign activity.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical characteristics of a slowloris DDoS attack or a port scan.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3",
+     "E5.1",
+     "E5.2",
+     "E5.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "CF-SLOWLORIS-1",
+     "NMAP-SCAN-1"
+    ]
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with low confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1",
+     "E6.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'bruteforce' class with several features, but the overall margin is not strong.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic shows characteristics of a slowloris DDoS attack or a port scan, as described in the Zeek documentation, Cloudflare, and Nmap.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "CF-SLOWLORIS-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "benign port scan",
+   "slowloris DDoS attack"
+  ],
+  "limitations": [
+   "single-flow view",
+   "low model confidence"
+  ],
+  "recommended_response": "Monitor the network for similar activities and consider human review if more data becomes available.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 103.044,
+  "cpu_seconds_harness_plus_ollama": 171.739,
+  "peak_rss_harness_mb": 156.9,
+  "peak_rss_ollama_mb": 5018.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 858.7,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

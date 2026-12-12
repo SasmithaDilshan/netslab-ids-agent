@@ -1,0 +1,130 @@
+{
+ "investigation_id": "INV-AF27FF-2e7de3",
+ "case_id": "CASE-AF27FF",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22222,
+  "completion_tokens": 1430,
+  "llm_wall_s": 72.61469845799729,
+  "tool_wall_s": 0.1168655421352014,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.359983999999999,
+  "eval_s": 58.948189,
+  "wall_s": 72.815
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows characteristics of a slowloris DDoS attack, with long-lived HTTP connections and few bytes, supported by the model's prediction. However, the traffic does not exhibit typical brute-force behavior.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows long-lived HTTP connections with very few bytes.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic does not show typical brute-force behavior.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'bruteforce' class with strong margin.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be a slowloris DDoS attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign FTP connection with unusual behavior.",
+   "The traffic could be a slowloris DDoS attack."
+  ],
+  "limitations": [
+   "The traffic does not show typical brute-force behavior.",
+   "The model's prediction is not strongly supported by the traffic."
+  ],
+  "recommended_response": "Monitor the traffic and consider further investigation to confirm the nature of the attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 73.049,
+  "cpu_seconds_harness_plus_ollama": 164.128,
+  "peak_rss_harness_mb": 130.0,
+  "peak_rss_ollama_mb": 4864.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 820.64,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

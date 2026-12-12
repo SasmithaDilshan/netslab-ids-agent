@@ -1,0 +1,50 @@
+{
+ "investigation_id": "INV-3F7EF3-d0188c",
+ "case_id": "CASE-3F7EF3",
+ "status": "incomplete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": false,
+ "missing_required_tools": [
+  "explain_prediction"
+ ],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 1,
+ "n_cached_tool_calls": 0,
+ "n_findings": 3,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 7,
+ "evidence_refs_resolved": 7,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The traffic shows typical HTTP request patterns with a single source IP and a mix of connection states.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The detector predicts 'web' with a very high confidence score of 0.999998.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The knowledge passages suggest that this could be a benign HTTP request or an attack like SQL injection or slowloris DDoS.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": false
+}

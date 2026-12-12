@@ -1,0 +1,120 @@
+{
+ "investigation_id": "INV-2D3C9F-f32d1d",
+ "case_id": "CASE-2D3C9F",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15487,
+  "completion_tokens": 1170,
+  "llm_wall_s": 54.583144916105084,
+  "tool_wall_s": 0.07310500019229949,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.871286,
+  "eval_s": 46.320966999999996,
+  "wall_s": 54.764
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows signs of a probe attack, including a rare destination port and connection rejection, which aligns with port scanning techniques.",
+  "key_findings": [
+   {
+    "claim": "Connection attempt rejected (REJ) with rare destination port (30789)",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": "dst_port",
+    "value": 30789,
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1"
+    ]
+   },
+   {
+    "claim": "High confidence in 'probe' class from model",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Model supports 'probe' class due to rare destination port and connection rejection",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 30789,
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1"
+    ]
+   },
+   {
+    "claim": "Traffic pattern consistent with port scanning techniques",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign network activity",
+   "Other types of probes"
+  ],
+  "limitations": [],
+  "recommended_response": "Monitor and log the activity, but no immediate action required.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 55.038,
+  "cpu_seconds_harness_plus_ollama": 131.194,
+  "peak_rss_harness_mb": 144.5,
+  "peak_rss_ollama_mb": 4958.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 655.97,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

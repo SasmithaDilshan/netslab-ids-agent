@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-AF27FF-ac79d9",
+ "case_id": "CASE-AF27FF",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 24857,
+  "completion_tokens": 1151,
+  "llm_wall_s": 61.83067404082976,
+  "tool_wall_s": 0.06698979309294373,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.1908,
+  "eval_s": 46.915747,
+  "wall_s": 61.946
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a brute force attack, supported by the high confidence of the model prediction and the knowledge of FTP password guessing techniques.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows an FTP connection with a short duration and unusual fields like 'service' and 'history'.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic pattern is consistent with FTP password guessing, as described in the MITRE ATT&CK T1110.001.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement measures to mitigate brute force attacks, such as lockout thresholds and MFA.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 62.132,
+  "cpu_seconds_harness_plus_ollama": 130.9,
+  "peak_rss_harness_mb": 151.1,
+  "peak_rss_ollama_mb": 5007.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 654.5,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

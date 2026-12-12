@@ -1,0 +1,67 @@
+{
+ "case_id": "CASE-933CC8",
+ "record_ids": [
+  "Re11303b6e8"
+ ],
+ "evidence": [
+  {
+   "kind": "observation",
+   "record_id": "Re11303b6e8",
+   "values": {
+    "proto": "tcp",
+    "service": "-",
+    "conn_state": "REJ",
+    "history": "Sr",
+    "duration": 8.8e-05,
+    "src_bytes": 0.0,
+    "dst_bytes": 0.0,
+    "src_pkts": 1,
+    "dst_pkts": 1,
+    "src_ip_bytes": 60,
+    "dst_ip_bytes": 40,
+    "dst_port": 6943,
+    "http_trans_depth": 0,
+    "is_GET_mthd": 0,
+    "http_status_error": 0,
+    "files_total_bytes": 0.0
+   },
+   "conn_state_meaning": "connection attempt rejected",
+   "history_decoded": "originator SYN; responder RST",
+   "semantics_source": "Zeek Conn::Info documentation",
+   "evidence_id": "E1.1"
+  },
+  {
+   "kind": "benign_comparison",
+   "record_id": "Re11303b6e8",
+   "reference": "train-split benign flows (n=119924)",
+   "comparisons": [
+    {
+     "field": "conn_state",
+     "value": "REJ",
+     "benign_frequency": 0.0001,
+     "rare_in_benign": true
+    },
+    {
+     "field": "history",
+     "value": "Sr",
+     "benign_frequency": 0.0,
+     "rare_in_benign": true
+    }
+   ],
+   "evidence_id": "E1.2"
+  },
+  {
+   "kind": "peer_context",
+   "record_id": "Re11303b6e8",
+   "window": "held-out flows with same dst_ip, dst_port, proto (no timestamps in dataset)",
+   "n_peer_flows": 2,
+   "distinct_src_ips": 1,
+   "same_src_ip_share": 1.0,
+   "top_conn_states": {
+    "REJ": 1.0
+   },
+   "median_src_pkts": 1.0,
+   "evidence_id": "E1.3"
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "investigation_id": "INV-3F7EF3-ae387a",
+ "case_id": "CASE-3F7EF3",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11702,
+  "completion_tokens": 681,
+  "llm_wall_s": 33.075145334005356,
+  "tool_wall_s": 0.13565295794978738,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.148097999,
+  "eval_s": 26.693134,
+  "wall_s": 33.291
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows HTTP requests with errors and file transfers, which are typical of web attacks. The model and explanations confirm this behavior.",
+  "key_findings": [
+   {
+    "claim": "HTTP requests with errors and file transfers",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "High confidence in 'web' class",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Supports HTTP status errors and file transfers",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "http_status_error",
+    "value": 1.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Exploitation of public-facing applications",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1190-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Dos or DDoS attacks could also explain the HTTP errors and file transfers, but the model and observations strongly suggest a web attack."
+  ],
+  "limitations": [],
+  "recommended_response": "Implement rate limiting and web application firewall (WAF) to mitigate potential web attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 33.37,
+  "cpu_seconds_harness_plus_ollama": 75.238,
+  "peak_rss_harness_mb": 205.5,
+  "peak_rss_ollama_mb": 4958.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 376.19,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "investigation_id": "INV-69C755-9204fb",
+ "case_id": "CASE-69C755",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15767,
+  "completion_tokens": 1432,
+  "llm_wall_s": 64.48832299909554,
+  "tool_wall_s": 0.19308912509586662,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.1872609999999995,
+  "eval_s": 57.019178,
+  "wall_s": 64.743
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "ddos",
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows rare connection states and low byte counts per packet, which are consistent with a Slowloris DDoS attack. However, the unusual connection history 'Ar' is a conflict, making the decision uncertain.",
+  "key_findings": [
+   {
+    "claim": "Rare connection state 'RSTRH' and low byte count per packet",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "ZEEK-CONN-4"
+    ]
+   },
+   {
+    "claim": "High margin supports 'ddos' class",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection history 'Ar' is unusual",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state 'RSTRH' supports 'ddos' class",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection history 'Ar' is indicative of Slowloris DDoS attack",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "ZEEK-CONN-4"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "benign activity with rare connection states",
+   "other types of DDoS attacks"
+  ],
+  "limitations": [
+   "unusual connection history 'Ar' is a conflict",
+   "single-flow view",
+   "no timestamps in dataset"
+  ],
+  "recommended_response": "Monitor the network for similar patterns and consider human review",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 64.811,
+  "cpu_seconds_harness_plus_ollama": 160.251,
+  "peak_rss_harness_mb": 205.0,
+  "peak_rss_ollama_mb": 4909.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 801.26,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

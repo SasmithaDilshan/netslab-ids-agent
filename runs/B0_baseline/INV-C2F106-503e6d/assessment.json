@@ -1,0 +1,117 @@
+{
+ "investigation_id": "INV-C2F106-503e6d",
+ "case_id": "CASE-C2F106",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16871,
+  "completion_tokens": 867,
+  "llm_wall_s": 48.07316799997352,
+  "tool_wall_s": 0.1906763749429956,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.577931999999999,
+  "eval_s": 35.136523999999994,
+  "wall_s": 48.364
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows typical HTTP request patterns with a rare HTTP status error, suggesting a potential web attack, likely a slowloris DDoS.",
+  "key_findings": [
+   {
+    "claim": "The HTTP status error is rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "http_status_error",
+    "value": 1,
+    "direction": "opposes",
+    "passage_ids": [
+     "OWASP-SQLI-1"
+    ]
+   },
+   {
+    "claim": "The model is very confident in the 'web' class.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The HTTP status error and low packet counts support a web attack.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "http_status_error",
+    "value": 1.0,
+    "direction": "supports",
+    "passage_ids": [
+     "OWASP-SQLI-1"
+    ]
+   },
+   {
+    "claim": "The connection state is normal, which is unusual for a DDoS attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP request with a rare error.",
+   "A specific type of web attack that mimics benign traffic."
+  ],
+  "limitations": [
+   "Single-flow view",
+   "The connection state is normal, which is unusual for a DDoS attack."
+  ],
+  "recommended_response": "Monitor the traffic and consider rate limiting or connection limits to mitigate potential DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 48.637,
+  "cpu_seconds_harness_plus_ollama": 98.041,
+  "peak_rss_harness_mb": 149.6,
+  "peak_rss_ollama_mb": 4888.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 490.21,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

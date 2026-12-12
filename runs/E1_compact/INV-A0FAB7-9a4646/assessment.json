@@ -1,0 +1,109 @@
+{
+ "investigation_id": "INV-A0FAB7-9a4646",
+ "case_id": "CASE-A0FAB7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 14864,
+  "completion_tokens": 1061,
+  "llm_wall_s": 50.86932195909321,
+  "tool_wall_s": 0.2770025010686368,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.213217998999999,
+  "eval_s": 41.932014,
+  "wall_s": 51.209
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a connection attempt with no reply, consistent with a DoS attack. The detector is very confident, and the model supports this with contributions from packet ratio, duration, and connection state.",
+  "key_findings": [
+   {
+    "claim": "Connection attempt with no reply",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Very high confidence from the detector",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Support from model on packet ratio, duration, and connection state",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "pkt_ratio_dst_src",
+    "value": 0.02439,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state S0 means a connection attempt with no reply",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement rate limiting and monitor for further attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 51.44,
+  "cpu_seconds_harness_plus_ollama": 117.196,
+  "peak_rss_harness_mb": 182.5,
+  "peak_rss_ollama_mb": 5197.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 585.98,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

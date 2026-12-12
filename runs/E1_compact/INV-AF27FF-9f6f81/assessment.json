@@ -1,0 +1,143 @@
+{
+ "investigation_id": "INV-AF27FF-9f6f81",
+ "case_id": "CASE-AF27FF",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 16194,
+  "completion_tokens": 1486,
+  "llm_wall_s": 68.67547533498146,
+  "tool_wall_s": 0.13809854188002646,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.288837,
+  "eval_s": 59.986449,
+  "wall_s": 68.856
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows signs of a brute-force login attempt, including unusual service (ftp), destination port 21, and connection state SF. The model and explanation confirm this behavior.",
+  "key_findings": [
+   {
+    "claim": "Unusual service (ftp)",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "service",
+    "value": "ftp",
+    "direction": "supports",
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   },
+   {
+    "claim": "Destination port 21",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "dst_port",
+    "value": 21,
+    "direction": "supports",
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   },
+   {
+    "claim": "Connection state SF",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": "conn_state",
+    "value": "SF",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "High confidence in 'bruteforce' class",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "value": 0.999886,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Significant contributions from 'service', 'dst_port', and 'conn_state'",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "value": 6.8388,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Password guessing systematically tries common passwords against accounts",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probes and scans",
+   "OS fingerprinting"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Implement lockout thresholds, MFA, and conditional access to mitigate brute-force attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 69.121,
+  "cpu_seconds_harness_plus_ollama": 167.867,
+  "peak_rss_harness_mb": 152.5,
+  "peak_rss_ollama_mb": 4944.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 839.34,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

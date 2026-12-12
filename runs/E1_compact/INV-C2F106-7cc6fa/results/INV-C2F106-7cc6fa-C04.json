@@ -1,0 +1,24 @@
+{
+ "query": "HTTP requests with errors and file transfers, typical of web attacks",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1190-1",
+   "source_title": "MITRE ATT&CK T1190 Exploit Public-Facing Application",
+   "url": "https://attack.mitre.org/techniques/T1190/",
+   "bm25_score": 12.783,
+   "text": "Exploitation of public-facing applications, including web applications and databases, is an initial-access technique; SQL injection is a common method. Detection correlates suspicious requests with spikes of HTTP 4xx/5xx errors or WAF blocks, followed by abnormal process or egress activity.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1499.002-1",
+   "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood",
+   "url": "https://attack.mitre.org/techniques/T1499/002/",
+   "bm25_score": 9.938,
+   "text": "A service exhaustion flood targets a specific network service; an HTTP flood sends large numbers of HTTP requests to overwhelm a web server or application by sheer volume. Detection guidance highlights high-frequency repetitive requests from one or few sources, and excessive inbound HTTP connections causing worker exhaustion.",
+   "evidence_id": "E4.2"
+  }
+ ],
+ "n_hits": 2
+}

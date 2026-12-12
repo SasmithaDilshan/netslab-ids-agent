@@ -1,0 +1,24 @@
+{
+ "query": "UDP port 10729 probing activity",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "NMAP-SCAN-1",
+   "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+   "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+   "bm25_score": 4.676,
+   "text": "In a TCP SYN (half-open) scan, a SYN-ACK reply marks a port open, a RST marks it closed and silence marks it filtered; the scanner does not complete the handshake. UDP scans infer closed ports from ICMP port-unreachable replies. Scans therefore leave many short flows with one or two packets and REJ/S0-like states across many destination ports.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "NMAP-OS-1",
+   "source_title": "Nmap Reference Guide: OS Detection",
+   "url": "https://nmap.org/book/man-os-detection.html",
+   "bm25_score": 3.279,
+   "text": "Nmap OS fingerprinting sends crafted TCP and UDP probes and compares details of the replies (initial sequence numbers, TCP options and ordering, IP ID behaviour, window size) to a database of thousands of fingerprints; it works best when at least one open and one closed TCP port are found.",
+   "evidence_id": "E4.2"
+  }
+ ],
+ "n_hits": 2
+}

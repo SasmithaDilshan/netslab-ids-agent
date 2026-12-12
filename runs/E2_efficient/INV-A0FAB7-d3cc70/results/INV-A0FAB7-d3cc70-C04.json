@@ -1,0 +1,24 @@
+{
+ "query": "DOS vs DDOS: Connection Attempts vs Fingerprinting",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "NMAP-OS-1",
+   "source_title": "Nmap Reference Guide: OS Detection",
+   "url": "https://nmap.org/book/man-os-detection.html",
+   "bm25_score": 4.101,
+   "text": "Nmap OS fingerprinting sends crafted TCP and UDP probes and compares details of the replies (initial sequence numbers, TCP options and ordering, IP ID behaviour, window size) to a database of thousands of fingerprints; it works best when at least one open and one closed TCP port are found.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1046-1",
+   "source_title": "MITRE ATT&CK T1046 Network Service Discovery",
+   "url": "https://attack.mitre.org/techniques/T1046/",
+   "bm25_score": 3.513,
+   "text": "Network service discovery is reconnaissance in which an adversary enumerates services on remote hosts, typically with port scanners such as Nmap or masscan, sometimes only checking whether a TCP connection can be established. Detection looks for rapid connection attempts to many ports or hosts from one source within a time window.",
+   "evidence_id": "E4.2"
+  }
+ ],
+ "n_hits": 2
+}

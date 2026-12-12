@@ -1,0 +1,111 @@
+{
+ "investigation_id": "INV-3F7EF3-d0188c",
+ "case_id": "CASE-3F7EF3",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21050,
+  "completion_tokens": 1238,
+  "llm_wall_s": 64.8105875410838,
+  "tool_wall_s": 0.19586079113651067,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.687169999999998,
+  "eval_s": 50.315009,
+  "wall_s": 65.063
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows typical HTTP request patterns, and the detector predicts 'web' with very high confidence. The knowledge passages suggest that this could be a benign HTTP request or an attack like SQL injection or slowloris DDoS.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical HTTP request patterns with a single source IP and a mix of connection states.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'web' with a very high confidence score of 0.999998.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The knowledge passages suggest that this could be a benign HTTP request or an attack like SQL injection or slowloris DDoS.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "OWASP-SQLI-1",
+     "T1595.001-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "HTTP request with status error and rare fields could be benign activity.",
+   "The mix of connection states and single source IP could indicate a slowloris DDoS attack.",
+   "Active scanning of IP blocks could be the cause of the traffic."
+  ],
+  "limitations": [
+   "The detector's prediction is weak with a margin of 0.999998.",
+   "Knowledge passages suggest various attack techniques, making it difficult to determine the exact class.",
+   "Further investigation is needed to resolve the conflict."
+  ],
+  "recommended_response": "Monitor the traffic and perform a manual review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 65.173,
+  "cpu_seconds_harness_plus_ollama": 143.049,
+  "peak_rss_harness_mb": 200.5,
+  "peak_rss_ollama_mb": 4991.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 715.24,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

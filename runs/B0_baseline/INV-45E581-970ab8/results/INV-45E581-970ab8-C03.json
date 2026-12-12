@@ -1,0 +1,72 @@
+{
+ "case_id": "CASE-45E581",
+ "record_ids": [
+  "Rf0626c765a"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "Rf0626c765a",
+   "explained_class": "benign",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -5.25559,
+   "class_margin": -0.8803,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "dst_port",
+     "value": 21114.0,
+     "contribution": 1.37983,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state",
+     "value": "S0",
+     "contribution": 0.99041,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes_per_pkt",
+     "value": 50.0,
+     "contribution": 0.67788,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkts_per_sec",
+     "value": 1.222869,
+     "contribution": 0.51498,
+     "direction": "supports"
+    },
+    {
+     "feature": "http_trans_depth",
+     "value": 0.0,
+     "contribution": -0.49311,
+     "direction": "opposes"
+    },
+    {
+     "feature": "http_status_error",
+     "value": 0.0,
+     "contribution": 0.41667,
+     "direction": "supports"
+    },
+    {
+     "feature": "hist_resp_rst",
+     "value": 0,
+     "contribution": 0.35851,
+     "direction": "supports"
+    },
+    {
+     "feature": "duration",
+     "value": 4.087746,
+     "contribution": 0.30605,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "sum_supporting": 5.60176,
+   "sum_opposing": -1.22648,
+   "evidence_id": "E3.1"
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "E1.1": {
+  "call_id": "INV-FE6947-0ff5ee-C01",
+  "tool": "inspect_traffic"
+ },
+ "E1.2": {
+  "call_id": "INV-FE6947-0ff5ee-C01",
+  "tool": "inspect_traffic"
+ },
+ "E1.3": {
+  "call_id": "INV-FE6947-0ff5ee-C01",
+  "tool": "inspect_traffic"
+ },
+ "E2.1": {
+  "call_id": "INV-FE6947-0ff5ee-C02",
+  "tool": "run_detector"
+ },
+ "E3.1": {
+  "call_id": "INV-FE6947-0ff5ee-C03",
+  "tool": "explain_prediction"
+ }
+}

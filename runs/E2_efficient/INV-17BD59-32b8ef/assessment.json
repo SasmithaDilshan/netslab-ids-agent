@@ -1,0 +1,76 @@
+{
+ "investigation_id": "INV-17BD59-32b8ef",
+ "case_id": "CASE-17BD59",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 6,
+  "prompt_tokens": 26881,
+  "completion_tokens": 1562,
+  "llm_wall_s": 20.793175626080483,
+  "tool_wall_s": 0.12956116604618728,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 2.693112,
+  "eval_s": 17.870363999,
+  "wall_s": 20.991
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The flow record shows high transfer of bytes from the destination and low transfer from the source, indicating a typical DDoS attack pattern. The run_detector tool predicts the case as 'ddos' with a high margin, but the explanation claim is identical to the previous one.",
+  "key_findings": [
+   {
+    "claim": "The flow record shows high transfer of bytes from the destination and low transfer from the source.",
+    "type": "observation",
+    "evidence_ids": [],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "The flow record shows high transfer of bytes from the destination and low transfer from the source, indicating a typical DDoS attack pattern.",
+   "The run_detector tool predicts the case as 'ddos' with a high margin, but the explanation claim is identical to the previous one."
+  ],
+  "limitations": [
+   "The flow record shows high transfer of bytes from the destination and low transfer from the source, indicating a typical DDoS attack pattern.",
+   "The run_detector tool predicts the case as 'ddos' with a high margin, but the explanation claim is identical to the previous one."
+  ],
+  "recommended_response": "Further investigation is needed to confirm the actual cause of the traffic.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:1.5b-instruct",
+ "resources": {
+  "wall_s": 21.222,
+  "cpu_seconds_harness_plus_ollama": 101.553,
+  "peak_rss_harness_mb": 229.6,
+  "peak_rss_ollama_mb": 1491.1,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:1.5b-instruct",
+    "size_mb": 1231.2,
+    "size_vram_mb": 1231.2
+   }
+  ],
+  "energy_modelled_j": 507.77,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

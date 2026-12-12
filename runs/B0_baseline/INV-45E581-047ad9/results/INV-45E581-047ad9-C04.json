@@ -1,0 +1,33 @@
+{
+ "query": "connection state S0, destination port 21114, low number of packets, rare in benign traffic",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "NMAP-SCAN-1",
+   "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+   "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+   "bm25_score": 8.779,
+   "text": "In a TCP SYN (half-open) scan, a SYN-ACK reply marks a port open, a RST marks it closed and silence marks it filtered; the scanner does not complete the handshake. UDP scans infer closed ports from ICMP port-unreachable replies. Scans therefore leave many short flows with one or two packets and REJ/S0-like states across many destination ports.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-1",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 7.376,
+   "text": "conn_state S0 means Zeek saw a connection attempt (an originator SYN) but no reply at all from the responder. REJ means the attempt was rejected (the responder answered with a reset). OTH means no SYN was observed, only midstream packets.",
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "RFC4987-1",
+   "source_title": "RFC 4987: TCP SYN Flooding Attacks and Common Mitigations (Eddy, 2007)",
+   "url": "https://www.rfc-editor.org/rfc/rfc4987",
+   "bm25_score": 5.801,
+   "text": "In a TCP SYN flood the attacker sends bursts of SYNs from spoofed or unresponsive addresses; the server allocates state, replies with SYN-ACK and waits in SYN-RECEIVED for an ACK that never arrives, so half-open entries fill the backlog and legitimate clients are refused. The attack targets one listening port.",
+   "evidence_id": "E4.3"
+  }
+ ],
+ "n_hits": 3
+}

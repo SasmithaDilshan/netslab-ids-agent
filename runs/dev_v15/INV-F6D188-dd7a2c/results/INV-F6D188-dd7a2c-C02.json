@@ -1,0 +1,26 @@
+{
+ "case_id": "DEV-F6D188",
+ "record_ids": [
+  "Rc44b5c0307"
+ ],
+ "evidence": [
+  {
+   "kind": "prediction",
+   "record_id": "Rc44b5c0307",
+   "predicted_class": "probe",
+   "class_scores": {
+    "benign": 0.0,
+    "dos": 1e-06,
+    "ddos": 1e-06,
+    "probe": 0.999998,
+    "web": 0.0,
+    "bruteforce": 0.0
+   },
+   "margin_top2": 0.999997,
+   "runner_up": "dos",
+   "score_type": "softmax probability (uncalibrated)",
+   "model_id": "lgbm-oran-idd-v1@a823fdc85a428596",
+   "evidence_id": "E2.1"
+  }
+ ]
+}

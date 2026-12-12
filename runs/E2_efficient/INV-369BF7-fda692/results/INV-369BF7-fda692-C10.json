@@ -1,0 +1,26 @@
+{
+ "case_id": "CASE-369BF7",
+ "record_ids": [
+  "Rf1436facdd"
+ ],
+ "evidence": [
+  {
+   "kind": "prediction",
+   "record_id": "Rf1436facdd",
+   "predicted_class": "benign",
+   "class_scores": {
+    "benign": 0.431504,
+    "dos": 0.036534,
+    "ddos": 0.373931,
+    "probe": 0.003171,
+    "web": 0.100138,
+    "bruteforce": 0.054721
+   },
+   "margin_top2": 0.057573,
+   "runner_up": "ddos",
+   "score_type": "softmax probability (uncalibrated)",
+   "model_id": "lgbm-oran-idd-v1@a823fdc85a428596",
+   "evidence_id": "E10.1"
+  }
+ ]
+}

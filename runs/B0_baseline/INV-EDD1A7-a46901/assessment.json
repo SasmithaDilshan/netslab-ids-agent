@@ -1,0 +1,115 @@
+{
+ "investigation_id": "INV-EDD1A7-a46901",
+ "case_id": "CASE-EDD1A7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 17000,
+  "completion_tokens": 947,
+  "llm_wall_s": 52.84355354204308,
+  "tool_wall_s": 0.09904799901414663,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.664884999999998,
+  "eval_s": 38.535053,
+  "wall_s": 53.022
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows unusual HTTP GET requests with a high transaction depth and a low number of distinct source IPs, which could indicate a DoS attack. However, the detector is very confident this is benign activity.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical HTTP GET requests with a depth of 6, which is rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "http_trans_depth",
+    "value": 6,
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector is very confident that this is benign activity with a top score of 0.999188.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'web' class with features like HTTP status error, connection state, and packet ratio.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could indicate a DoS attack, such as an HTTP flood or Slowloris attack, based on the unusual patterns.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1499.002-1",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "HTTP flood attack",
+   "Slowloris attack"
+  ],
+  "limitations": [
+   "The detector is very confident that this is benign activity, but the traffic shows unusual patterns.",
+   "The traffic is a single flow, which may not fully represent the overall behavior."
+  ],
+  "recommended_response": "Monitor the network for any unusual activity and consider human review of the case.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 53.276,
+  "cpu_seconds_harness_plus_ollama": 108.812,
+  "peak_rss_harness_mb": 154.2,
+  "peak_rss_ollama_mb": 5061.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 544.06,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

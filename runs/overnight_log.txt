@@ -1,0 +1,470 @@
+== 4. tests ==
+.................                                                        [100%]
+17 passed in 8.26s
+== 5. efficiency arms (same 24 cases, 3 repeats) ==
+[codecarbon INFO @ 19:01:20] offline tracker init
+[codecarbon WARNING @ 19:01:20] Multiple instances of codecarbon are allowed to run at the same time.
+[rep0] CASE-1633C2 true=benign     agent=abstain              status=complete         t=88.8s tok=27151+1591 unsup=0/5
+[rep0] CASE-17BD59 true=dos        agent=ddos                 status=complete         t=74.3s tok=22200+1380 unsup=0/6
+[rep0] CASE-20F2F7 true=dos        agent=abstain              status=complete         t=95.9s tok=22498+1863 unsup=0/6
+[rep0] CASE-2D3C9F true=probe      agent=probe                status=complete         t=53.2s tok=16279+840 unsup=0/4
+[rep0] CASE-369BF7 true=bruteforce agent=abstain              status=complete         t=47.2s tok=16489+758 unsup=0/4
+[rep0] CASE-3F7EF3 true=web        agent=web                  status=complete         t=79.8s tok=22480+1513 unsup=0/4
+[rep0] CASE-45E581 true=ddos       agent=abstain              status=complete         t=56.6s tok=22250+923 unsup=0/4
+[rep0] CASE-4C109E true=ddos       agent=ddos                 status=complete         t=52.3s tok=16797+947 unsup=0/4
+[rep0] CASE-69C755 true=dos        agent=ddos                 status=complete         t=63.4s tok=22987+1051 unsup=0/5
+[rep0] CASE-80E6D6 true=bruteforce agent=bruteforce           status=complete         t=51.9s tok=16794+952 unsup=0/5
+[rep0] CASE-933CC8 true=probe      agent=bruteforce           status=complete         t=59.6s tok=21606+1121 unsup=0/4
+[rep0] CASE-A0FAB7 true=dos        agent=dos                  status=complete         t=42.8s tok=16392+730 unsup=0/4
+[rep0] CASE-A1739C true=probe      agent=probe                status=complete         t=43.6s tok=16197+775 unsup=0/4
+[rep0] CASE-AF27FF true=bruteforce agent=bruteforce           status=complete         t=70.2s tok=22108+1356 unsup=0/4
+[rep0] CASE-B8ED6D true=dos        agent=ddos                 status=complete         t=75.0s tok=22400+1451 unsup=0/4
+[rep0] CASE-C2F106 true=web        agent=web                  status=complete         t=53.3s tok=16939+971 unsup=0/5
+[rep0] CASE-D392D8 true=ddos       agent=ddos                 status=complete         t=45.7s tok=16821+800 unsup=0/4
+[rep0] CASE-DC3F3C true=dos        agent=dos                  status=complete         t=81.9s tok=22600+1609 unsup=1/7
+[rep0] CASE-DF558C true=benign     agent=abstain              status=complete         t=103.0s tok=35420+1479 unsup=0/4
+[rep0] CASE-E590B8 true=benign     agent=bruteforce           status=complete         t=45.5s tok=16540+806 unsup=0/4
+[rep0] CASE-EDD1A7 true=benign     agent=benign               status=complete         t=53.8s tok=17000+956 unsup=1/4
+[rep0] CASE-FAAA35 true=bruteforce agent=abstain              status=complete         t=55.9s tok=17015+1044 unsup=0/5
+[rep0] CASE-FAC684 true=dos        agent=dos                  status=complete         t=58.4s tok=21539+1095 unsup=0/4
+[rep0] CASE-FE6947 true=benign     agent=benign               status=complete         t=66.8s tok=22615+1259 unsup=0/4
+[rep1] CASE-1633C2 true=benign     agent=abstain              status=complete         t=50.5s tok=16450+895 unsup=0/4
+[rep1] CASE-17BD59 true=dos        agent=ddos                 status=complete         t=72.7s tok=22232+1420 unsup=0/6
+[rep1] CASE-20F2F7 true=dos        agent=abstain              status=complete         t=78.7s tok=22188+1576 unsup=0/5
+[rep1] CASE-2D3C9F true=probe      agent=probe                status=complete         t=47.2s tok=16279+854 unsup=0/4
+[rep1] CASE-369BF7 true=bruteforce agent=abstain              status=complete         t=45.0s tok=16482+754 unsup=0/4
+[rep1] CASE-3F7EF3 true=web        agent=web                  status=complete         t=48.6s tok=16907+866 unsup=0/4
+[rep1] CASE-45E581 true=ddos       agent=abstain              status=complete         t=49.1s tok=16636+824 unsup=0/4
+[rep1] CASE-4C109E true=ddos       agent=ddos                 status=complete         t=81.9s tok=22293+1608 unsup=0/4
+[rep1] CASE-69C755 true=dos        agent=ddos                 status=complete         t=49.5s tok=16836+859 unsup=0/4
+[rep1] CASE-80E6D6 true=bruteforce agent=bruteforce           status=complete         t=53.8s tok=16794+971 unsup=0/6
+[rep1] CASE-933CC8 true=probe      agent=bruteforce           status=complete         t=50.0s tok=16446+877 unsup=0/4
+[rep1] CASE-A0FAB7 true=dos        agent=dos                  status=complete         t=55.0s tok=21994+909 unsup=0/4
+[rep1] CASE-A1739C true=probe      agent=probe                status=complete         t=47.7s tok=16182+836 unsup=0/4
+[rep1] CASE-AF27FF true=bruteforce agent=bruteforce           status=complete         t=73.0s tok=22222+1430 unsup=0/5
+[rep1] CASE-B8ED6D true=dos        agent=ddos                 status=complete         t=49.0s tok=16845+834 unsup=0/5
+[rep1] CASE-C2F106 true=web        agent=web                  status=complete         t=48.6s tok=16871+867 unsup=0/4
+[rep1] CASE-D392D8 true=ddos       agent=ddos                 status=complete         t=50.6s tok=16808+862 unsup=0/5
+[rep1] CASE-DC3F3C true=dos        agent=dos                  status=complete         t=64.6s tok=22221+1177 unsup=0/6
+[rep1] CASE-DF558C true=benign     agent=abstain              status=complete         t=49.2s tok=16748+875 unsup=0/4
+[rep1] CASE-E590B8 true=benign     agent=abstain              status=complete         t=44.7s tok=16536+730 unsup=0/4
+[rep1] CASE-EDD1A7 true=benign     agent=benign               status=complete         t=83.3s tok=28465+1619 unsup=0/4
+[rep1] CASE-FAAA35 true=bruteforce agent=abstain              status=complete         t=52.7s tok=16938+932 unsup=0/4
+[rep1] CASE-FAC684 true=dos        agent=dos                  status=complete         t=43.0s tok=16430+739 unsup=0/4
+[rep1] CASE-FE6947 true=benign     agent=benign               status=complete         t=67.4s tok=22590+1220 unsup=0/4
+[rep2] CASE-1633C2 true=benign     agent=abstain              status=complete         t=51.4s tok=16460+900 unsup=0/4
+[rep2] CASE-17BD59 true=dos        agent=ddos                 status=complete         t=75.2s tok=22324+1487 unsup=0/6
+[rep2] CASE-20F2F7 true=dos        agent=abstain              status=complete         t=56.0s tok=16839+982 unsup=0/4
+[rep2] CASE-2D3C9F true=probe      agent=probe                status=complete         t=49.0s tok=16259+855 unsup=0/4
+[rep2] CASE-369BF7 true=bruteforce agent=abstain              status=complete         t=46.6s tok=16499+788 unsup=0/4
+[rep2] CASE-3F7EF3 true=web        agent=web                  status=complete         t=49.1s tok=16907+867 unsup=0/4
+[rep2] CASE-45E581 true=ddos       agent=abstain              status=complete         t=64.5s tok=21815+1172 unsup=0/4
+[rep2] CASE-4C109E true=ddos       agent=ddos                 status=complete         t=81.7s tok=22269+1633 unsup=0/5
+[rep2] CASE-69C755 true=dos        agent=ddos                 status=complete         t=47.2s tok=16825+802 unsup=0/4
+[rep2] CASE-80E6D6 true=bruteforce agent=bruteforce           status=complete         t=85.0s tok=28262+1662 unsup=1/6
+[rep2] CASE-933CC8 true=probe      agent=bruteforce           status=complete         t=55.6s tok=21528+963 unsup=0/4
+[rep2] CASE-A0FAB7 true=dos        agent=dos                  status=complete         t=41.6s tok=16366+674 unsup=0/4
+[rep2] CASE-A1739C true=probe      agent=probe                status=complete         t=58.6s tok=21216+1090 unsup=0/4
+[rep2] CASE-AF27FF true=bruteforce agent=bruteforce           status=complete         t=76.2s tok=22217+1462 unsup=0/3
+[rep2] CASE-B8ED6D true=dos        agent=ddos                 status=complete         t=81.7s tok=22459+1552 unsup=0/4
+[rep2] CASE-C2F106 true=web        agent=web                  status=complete         t=65.9s tok=21974+1202 unsup=0/4
+[rep2] CASE-D392D8 true=ddos       agent=ddos                 status=complete         t=49.0s tok=16841+848 unsup=0/4
+[rep2] CASE-DC3F3C true=dos        agent=dos                  status=complete         t=54.2s tok=16914+935 unsup=0/4
+[rep2] CASE-DF558C true=benign     agent=abstain              status=complete         t=48.8s tok=16723+841 unsup=0/4
+[rep2] CASE-E590B8 true=benign     agent=abstain              status=complete         t=47.2s tok=16556+804 unsup=0/4
+[rep2] CASE-EDD1A7 true=benign     agent=benign               status=complete         t=53.3s tok=17000+947 unsup=0/4
+[rep2] CASE-FAAA35 true=bruteforce agent=abstain              status=complete         t=52.4s tok=16938+932 unsup=0/4
+[rep2] CASE-FAC684 true=dos        agent=dos                  status=complete         t=44.9s tok=16437+762 unsup=0/4
+[rep2] CASE-FE6947 true=benign     agent=benign               status=complete         t=77.1s tok=22744+1514 unsup=0/4
+{
+ "accuracy_strict": 0.5416666666666666,
+ "macro_f1_strict": 0.6694805194805195,
+ "coverage": 0.7222222222222222,
+ "false_positive_rate": 0.06666666666666667,
+ "incomplete_rate": 0.0,
+ "required_tools_complete_rate": 1.0,
+ "evidence_resolution_rate": 1.0,
+ "unsupported_claim_rate_micro": 0.009554140127388535,
+ "detector_alone_accuracy_same_cases": 0.5833333333333334,
+ "verdicts_given": 52,
+ "wrong_verdicts_agent": 13,
+ "wrong_verdicts_detector": 30,
+ "detector_errors_escalated": 17,
+ "detector_errors_repeated": 13,
+ "detector_correct_confirmed": 39,
+ "detector_correct_escalated": 3
+}
+repairs: {'mean': 0.3611, 'std': 0.4803, 'min': 0, 'max': 1, 'n': 72} truncated: {'mean': 0, 'std': 0.0, 'min': 0, 'max': 0, 'n': 72} masks: {'mean': 0.0139, 'std': 0.117, 'min': 0, 'max': 1, 'n': 72}
+prefill_s: {'mean': 13.5974, 'std': 3.4574, 'min': 11.6682, 'max': 39.932, 'n': 72} decode_s: {'mean': 44.3882, 'std': 13.0504, 'min': 27.3155, 'max': 81.5847, 'n': 72}
+latency: {'mean': 59.5409, 'std': 14.4486, 'min': 41.554, 'max': 103.044, 'n': 72} tokens: {'mean': 20546.6667, 'std': 3986.7062, 'min': 16972, 'max': 36899, 'n': 72}
+[codecarbon INFO @ 20:13:00] offline tracker init
+[codecarbon WARNING @ 20:13:00] Multiple instances of codecarbon are allowed to run at the same time.
+[rep0] CASE-1633C2 true=benign     agent=abstain              status=complete         t=55.2s tok=15721+1151 unsup=0/4
+[rep0] CASE-17BD59 true=dos        agent=ddos                 status=complete         t=41.4s tok=12451+861 unsup=0/5
+[rep0] CASE-20F2F7 true=dos        agent=abstain              status=complete         t=57.8s tok=15324+1277 unsup=1/4
+[rep0] CASE-2D3C9F true=probe      agent=probe                status=complete         t=55.0s tok=15487+1170 unsup=0/4
+[rep0] CASE-369BF7 true=bruteforce agent=abstain              status=complete         t=57.9s tok=15245+1242 unsup=0/4
+[rep0] CASE-3F7EF3 true=web        agent=web                  status=complete         t=63.1s tok=15924+1396 unsup=0/5
+[rep0] CASE-45E581 true=ddos       agent=abstain              status=complete         t=49.3s tok=11588+1053 unsup=0/5
+[rep0] CASE-4C109E true=ddos       agent=ddos                 status=complete         t=81.4s tok=15836+1825 unsup=0/4
+[rep0] CASE-69C755 true=dos        agent=abstain              status=complete         t=64.8s tok=15767+1432 unsup=0/5
+[rep0] CASE-80E6D6 true=bruteforce agent=bruteforce           status=complete         t=56.1s tok=15781+1183 unsup=0/5
+[rep0] CASE-933CC8 true=probe      agent=bruteforce           status=complete         t=41.9s tok=11715+859 unsup=0/4
+[rep0] CASE-A0FAB7 true=dos        agent=dos                  status=complete         t=54.3s tok=14947+1153 unsup=0/4
+[rep0] CASE-A1739C true=probe      agent=probe                status=complete         t=43.2s tok=11643+895 unsup=0/4
+[rep0] CASE-AF27FF true=bruteforce agent=bruteforce           status=complete         t=60.9s tok=16023+1332 unsup=1/4
+[rep0] CASE-B8ED6D true=dos        agent=ddos                 status=complete         t=37.7s tok=11646+760 unsup=1/5
+[rep0] CASE-C2F106 true=web        agent=web                  status=complete         t=36.1s tok=11664+716 unsup=0/4
+[rep0] CASE-D392D8 true=ddos       agent=ddos                 status=complete         t=56.3s tok=15523+1226 unsup=0/5
+[rep0] CASE-DC3F3C true=dos        agent=abstain              status=complete         t=59.9s tok=15380+1264 unsup=1/4
+[rep0] CASE-DF558C true=benign     agent=abstain              status=complete         t=75.0s tok=19447+1653 unsup=1/5
+[rep0] CASE-E590B8 true=benign     agent=abstain              status=complete         t=45.6s tok=11469+957 unsup=0/4
+[rep0] CASE-EDD1A7 true=benign     agent=benign               status=complete         t=63.5s tok=15714+1353 unsup=0/4
+[rep0] CASE-FAAA35 true=bruteforce agent=abstain              status=complete         t=40.9s tok=11700+865 unsup=0/4
+[rep0] CASE-FAC684 true=dos        agent=dos                  status=complete         t=45.0s tok=18380+930 unsup=1/4
+[rep0] CASE-FE6947 true=benign     agent=benign               status=complete         t=36.2s tok=11582+714 unsup=0/4
+[rep1] CASE-1633C2 true=benign     agent=abstain              status=complete         t=64.3s tok=15943+1381 unsup=0/5
+[rep1] CASE-17BD59 true=dos        agent=ddos                 status=complete         t=44.0s tok=12461+862 unsup=0/5
+[rep1] CASE-20F2F7 true=dos        agent=abstain              status=complete         t=58.3s tok=15270+1295 unsup=1/4
+[rep1] CASE-2D3C9F true=probe      agent=probe                status=complete         t=42.3s tok=11807+883 unsup=0/4
+[rep1] CASE-369BF7 true=bruteforce agent=abstain              status=complete         t=36.8s tok=11334+777 unsup=0/4
+[rep1] CASE-3F7EF3 true=web        agent=web                  status=complete         t=63.9s tok=15907+1375 unsup=0/4
+[rep1] CASE-45E581 true=ddos       agent=abstain              status=complete         t=44.2s tok=11505+903 unsup=1/4
+[rep1] CASE-4C109E true=ddos       agent=ddos                 status=complete         t=57.8s tok=15514+1271 unsup=0/4
+[rep1] CASE-69C755 true=dos        agent=ddos                 status=complete         t=69.4s tok=15882+1545 unsup=2/5
+[rep1] CASE-80E6D6 true=bruteforce agent=bruteforce           status=complete         t=58.5s tok=15901+1207 unsup=0/4
+[rep1] CASE-933CC8 true=probe      agent=bruteforce           status=complete         t=67.3s tok=19391+1443 unsup=0/5
+[rep1] CASE-A0FAB7 true=dos        agent=dos                  status=complete         t=51.4s tok=14864+1061 unsup=0/4
+[rep1] CASE-A1739C true=probe      agent=probe                status=complete         t=67.4s tok=19555+1453 unsup=0/4
+[rep1] CASE-AF27FF true=bruteforce agent=bruteforce           status=complete         t=69.9s tok=16137+1516 unsup=1/6
+[rep1] CASE-B8ED6D true=dos        agent=ddos                 status=complete         t=60.4s tok=15612+1296 unsup=1/5
+[rep1] CASE-C2F106 true=web        agent=web                  status=complete         t=51.0s tok=15332+1037 unsup=0/4
+[rep1] CASE-D392D8 true=ddos       agent=ddos                 status=complete         t=58.1s tok=15532+1270 unsup=1/5
+[rep1] CASE-DC3F3C true=dos        agent=abstain              status=complete         t=64.4s tok=15439+1408 unsup=0/4
+[rep1] CASE-DF558C true=benign     agent=abstain              status=complete         t=42.9s tok=11576+903 unsup=0/4
+[rep1] CASE-E590B8 true=benign     agent=abstain              status=complete         t=63.4s tok=15326+1416 unsup=2/5
+[rep1] CASE-EDD1A7 true=benign     agent=benign               status=complete         t=41.9s tok=11689+819 unsup=0/4
+[rep1] CASE-FAAA35 true=bruteforce agent=abstain              status=complete         t=56.8s tok=15464+1198 unsup=0/4
+[rep1] CASE-FAC684 true=dos        agent=dos                  status=complete         t=38.3s tok=11286+747 unsup=0/4
+[rep1] CASE-FE6947 true=benign     agent=benign               status=complete         t=37.4s tok=11571+780 unsup=0/5
+[rep2] CASE-1633C2 true=benign     agent=abstain              status=complete         t=58.1s tok=15733+1245 unsup=0/5
+[rep2] CASE-17BD59 true=dos        agent=ddos                 status=complete         t=43.1s tok=12454+875 unsup=0/5
+[rep2] CASE-20F2F7 true=dos        agent=ddos                 status=complete         t=55.5s tok=15297+1188 unsup=0/4
+[rep2] CASE-2D3C9F true=probe      agent=probe                status=complete         t=38.2s tok=11739+801 unsup=0/4
+[rep2] CASE-369BF7 true=bruteforce agent=abstain              status=complete         t=59.6s tok=15181+1324 unsup=0/5
+[rep2] CASE-3F7EF3 true=web        agent=web                  status=complete         t=33.4s tok=11702+681 unsup=0/4
+[rep2] CASE-45E581 true=ddos       agent=abstain              status=complete         t=50.3s tok=11588+1084 unsup=0/5
+[rep2] CASE-4C109E true=ddos       agent=ddos                 status=complete         t=72.0s tok=15651+1578 unsup=0/4
+[rep2] CASE-69C755 true=dos        agent=ddos                 status=complete         t=68.5s tok=15765+1444 unsup=2/6
+[rep2] CASE-80E6D6 true=bruteforce agent=bruteforce           status=complete         t=41.6s tok=11975+839 unsup=0/4
+[rep2] CASE-933CC8 true=probe      agent=bruteforce           status=complete         t=37.5s tok=11498+785 unsup=0/5
+[rep2] CASE-A0FAB7 true=dos        agent=dos                  status=complete         t=56.5s tok=14957+1253 unsup=0/5
+[rep2] CASE-A1739C true=probe      agent=probe                status=complete         t=44.4s tok=11609+936 unsup=0/6
+[rep2] CASE-AF27FF true=bruteforce agent=bruteforce           status=complete         t=69.1s tok=16194+1486 unsup=0/6
+[rep2] CASE-B8ED6D true=dos        agent=ddos                 status=complete         t=41.4s tok=11785+822 unsup=0/4
+[rep2] CASE-C2F106 true=web        agent=web                  status=complete         t=48.3s tok=15322+1027 unsup=0/4
+[rep2] CASE-D392D8 true=ddos       agent=ddos                 status=complete         t=54.3s tok=15593+1135 unsup=0/4
+[rep2] CASE-DC3F3C true=dos        agent=abstain              status=complete         t=72.7s tok=15574+1608 unsup=0/6
+[rep2] CASE-DF558C true=benign     agent=benign               status=complete         t=60.5s tok=15336+1323 unsup=1/4
+[rep2] CASE-E590B8 true=benign     agent=abstain              status=complete         t=38.4s tok=11413+818 unsup=0/4
+[rep2] CASE-EDD1A7 true=benign     agent=benign               status=complete         t=46.6s tok=11780+956 unsup=0/4
+[rep2] CASE-FAAA35 true=bruteforce agent=abstain              status=complete         t=63.1s tok=15646+1390 unsup=0/4
+[rep2] CASE-FAC684 true=dos        agent=dos                  status=complete         t=38.3s tok=11333+766 unsup=0/4
+[rep2] CASE-FE6947 true=benign     agent=benign               status=complete         t=49.3s tok=15314+1056 unsup=0/4
+{
+ "accuracy_strict": 0.5138888888888888,
+ "macro_f1_strict": 0.6587061087061087,
+ "coverage": 0.6805555555555556,
+ "false_positive_rate": 0.0,
+ "incomplete_rate": 0.0,
+ "required_tools_complete_rate": 1.0,
+ "evidence_resolution_rate": 1.0,
+ "unsupported_claim_rate_micro": 0.05625,
+ "detector_alone_accuracy_same_cases": 0.5833333333333334,
+ "verdicts_given": 49,
+ "wrong_verdicts_agent": 12,
+ "wrong_verdicts_detector": 30,
+ "detector_errors_escalated": 17,
+ "detector_errors_repeated": 12,
+ "detector_correct_confirmed": 36,
+ "detector_correct_escalated": 6
+}
+repairs: {'mean': 0.5972, 'std': 0.4905, 'min': 0, 'max': 1, 'n': 72} truncated: {'mean': 0, 'std': 0.0, 'min': 0, 'max': 0, 'n': 72} masks: {'mean': 0, 'std': 0.0, 'min': 0, 'max': 0, 'n': 72}
+prefill_s: {'mean': 6.5723, 'std': 0.5843, 'min': 5.4331, 'max': 7.9747, 'n': 72} decode_s: {'mean': 45.0229, 'std': 11.1161, 'min': 26.6931, 'max': 73.1453, 'n': 72}
+latency: {'mean': 53.1897, 'std': 11.4309, 'min': 33.37, 'max': 81.37, 'n': 72} tokens: {'mean': 15392.0417, 'std': 2452.714, 'min': 12033, 'max': 21100, 'n': 72}
+[codecarbon INFO @ 21:17:08] offline tracker init
+[codecarbon WARNING @ 21:17:08] Multiple instances of codecarbon are allowed to run at the same time.
+[rep0] CASE-1633C2 true=benign     agent=abstain              status=budget_exhausted t=34.9s tok=42780+2391 unsup=0/0
+[rep0] CASE-17BD59 true=dos        agent=abstain              status=budget_exhausted t=29.9s tok=38997+2086 unsup=0/0
+[rep0] CASE-20F2F7 true=dos        agent=abstain              status=budget_exhausted t=29.1s tok=38485+2069 unsup=0/0
+[rep0] CASE-2D3C9F true=probe      agent=abstain              status=budget_exhausted t=29.6s tok=42497+2061 unsup=0/0
+[rep0] CASE-369BF7 true=bruteforce agent=benign               status=complete         t=25.1s tok=44504+1656 unsup=1/1
+[rep0] CASE-3F7EF3 true=web        agent=web                  status=complete         t=18.4s tok=44975+1109 unsup=1/1
+[rep0] CASE-45E581 true=ddos       agent=abstain              status=budget_exhausted t=36.1s tok=37412+2785 unsup=0/0
+[rep0] CASE-4C109E true=ddos       agent=ddos                 status=complete         t=22.4s tok=44014+1483 unsup=1/4
+[rep0] CASE-69C755 true=dos        agent=abstain              status=budget_exhausted t=17.8s tok=39989+1160 unsup=0/0
+[rep0] CASE-80E6D6 true=bruteforce agent=abstain              status=budget_exhausted t=14.6s tok=42778+870 unsup=0/0
+[rep0] CASE-933CC8 true=probe      agent=abstain              status=budget_exhausted t=18.4s tok=39046+1249 unsup=0/0
+[rep0] CASE-A0FAB7 true=dos        agent=abstain              status=budget_exhausted t=17.8s tok=38939+1186 unsup=0/0
+[rep0] CASE-A1739C true=probe      agent=abstain              status=budget_exhausted t=21.4s tok=40031+1472 unsup=0/0
+[rep0] CASE-AF27FF true=bruteforce agent=abstain              status=budget_exhausted t=19.7s tok=40176+1295 unsup=0/0
+[rep0] CASE-B8ED6D true=dos        agent=abstain              status=budget_exhausted t=17.9s tok=39336+1162 unsup=0/0
+[rep0] CASE-C2F106 true=web        agent=abstain              status=budget_exhausted t=15.0s tok=44535+860 unsup=0/0
+[rep0] CASE-D392D8 true=ddos       agent=ddos                 status=complete         t=29.3s tok=42233+2070 unsup=0/5
+[rep0] CASE-DC3F3C true=dos        agent=abstain              status=budget_exhausted t=34.1s tok=42988+2362 unsup=0/0
+[rep0] CASE-DF558C true=benign     agent=abstain              status=budget_exhausted t=25.8s tok=41957+1867 unsup=0/0
+[rep0] CASE-E590B8 true=benign     agent=abstain              status=budget_exhausted t=31.7s tok=42053+2297 unsup=0/0
+[rep0] CASE-EDD1A7 true=benign     agent=abstain              status=budget_exhausted t=16.2s tok=42675+1103 unsup=0/0
+[rep0] CASE-FAAA35 true=bruteforce agent=abstain              status=budget_exhausted t=15.0s tok=44728+884 unsup=0/0
+[rep0] CASE-FAC684 true=dos        agent=abstain              status=budget_exhausted t=20.6s tok=40032+1403 unsup=0/0
+[rep0] CASE-FE6947 true=benign     agent=abstain              status=budget_exhausted t=27.8s tok=41936+1961 unsup=0/0
+[rep1] CASE-1633C2 true=benign     agent=abstain              status=budget_exhausted t=30.5s tok=42413+2195 unsup=0/0
+[rep1] CASE-17BD59 true=dos        agent=abstain              status=budget_exhausted t=28.6s tok=38997+2086 unsup=0/0
+[rep1] CASE-20F2F7 true=dos        agent=abstain              status=budget_exhausted t=27.0s tok=42100+1906 unsup=0/0
+[rep1] CASE-2D3C9F true=probe      agent=abstain              status=budget_exhausted t=28.7s tok=42490+2060 unsup=0/0
+[rep1] CASE-369BF7 true=bruteforce agent=abstain              status=budget_exhausted t=19.6s tok=38976+1359 unsup=0/0
+[rep1] CASE-3F7EF3 true=web        agent=web                  status=complete         t=18.0s tok=44975+1109 unsup=1/1
+[rep1] CASE-45E581 true=ddos       agent=abstain              status=budget_exhausted t=18.5s tok=40880+1227 unsup=0/0
+[rep1] CASE-4C109E true=ddos       agent=abstain              status=budget_exhausted t=13.9s tok=43294+842 unsup=0/0
+[rep1] CASE-69C755 true=dos        agent=abstain              status=budget_exhausted t=17.6s tok=39989+1160 unsup=0/0
+[rep1] CASE-80E6D6 true=bruteforce agent=abstain              status=budget_exhausted t=13.8s tok=42962+870 unsup=0/0
+[rep1] CASE-933CC8 true=probe      agent=abstain              status=budget_exhausted t=14.8s tok=42269+1095 unsup=0/0
+[rep1] CASE-A0FAB7 true=dos        agent=abstain              status=budget_exhausted t=21.8s tok=38501+1513 unsup=0/0
+[rep1] CASE-A1739C true=probe      agent=abstain              status=budget_exhausted t=21.8s tok=40031+1472 unsup=0/0
+[rep1] CASE-AF27FF true=bruteforce agent=abstain              status=budget_exhausted t=16.5s tok=40127+1042 unsup=0/0
+[rep1] CASE-B8ED6D true=dos        agent=abstain              status=budget_exhausted t=18.2s tok=39030+1192 unsup=0/0
+[rep1] CASE-C2F106 true=web        agent=abstain              status=budget_exhausted t=15.2s tok=44535+860 unsup=0/0
+[rep1] CASE-D392D8 true=ddos       agent=ddos                 status=complete         t=29.4s tok=42880+2112 unsup=0/4
+[rep1] CASE-DC3F3C true=dos        agent=abstain              status=budget_exhausted t=25.8s tok=41006+1770 unsup=0/0
+[rep1] CASE-DF558C true=benign     agent=bruteforce           status=complete         t=25.3s tok=38643+1847 unsup=0/4
+[rep1] CASE-E590B8 true=benign     agent=abstain              status=budget_exhausted t=31.6s tok=42100+2257 unsup=0/0
+[rep1] CASE-EDD1A7 true=benign     agent=abstain              status=budget_exhausted t=30.3s tok=42075+2138 unsup=0/0
+[rep1] CASE-FAAA35 true=bruteforce agent=abstain              status=budget_exhausted t=14.9s tok=44886+878 unsup=0/0
+[rep1] CASE-FAC684 true=dos        agent=dos                  status=complete         t=27.1s tok=44249+1891 unsup=0/10
+[rep1] CASE-FE6947 true=benign     agent=abstain              status=budget_exhausted t=34.6s tok=43051+2553 unsup=0/0
+[rep2] CASE-1633C2 true=benign     agent=abstain              status=budget_exhausted t=33.3s tok=42780+2391 unsup=0/0
+[rep2] CASE-17BD59 true=dos        agent=ddos                 status=complete         t=21.2s tok=26881+1562 unsup=1/1
+[rep2] CASE-20F2F7 true=dos        agent=abstain              status=budget_exhausted t=27.7s tok=38485+1971 unsup=0/0
+[rep2] CASE-2D3C9F true=probe      agent=abstain              status=budget_exhausted t=29.3s tok=43287+2105 unsup=0/0
+[rep2] CASE-369BF7 true=bruteforce agent=abstain              status=budget_exhausted t=17.0s tok=39488+1135 unsup=0/0
+[rep2] CASE-3F7EF3 true=web        agent=abstain              status=budget_exhausted t=16.2s tok=44320+897 unsup=0/0
+[rep2] CASE-45E581 true=ddos       agent=abstain              status=budget_exhausted t=30.3s tok=40370+2233 unsup=0/0
+[rep2] CASE-4C109E true=ddos       agent=abstain              status=budget_exhausted t=28.9s tok=40460+1989 unsup=0/0
+[rep2] CASE-69C755 true=dos        agent=abstain              status=budget_exhausted t=19.9s tok=39394+1332 unsup=0/0
+[rep2] CASE-80E6D6 true=bruteforce agent=abstain              status=budget_exhausted t=14.6s tok=42962+870 unsup=0/0
+[rep2] CASE-933CC8 true=probe      agent=abstain              status=budget_exhausted t=18.1s tok=38962+1210 unsup=0/0
+[rep2] CASE-A0FAB7 true=dos        agent=abstain              status=budget_exhausted t=22.1s tok=38501+1513 unsup=0/0
+[rep2] CASE-A1739C true=probe      agent=abstain              status=budget_exhausted t=18.4s tok=40086+1229 unsup=0/0
+[rep2] CASE-AF27FF true=bruteforce agent=abstain              status=budget_exhausted t=17.3s tok=40127+1042 unsup=0/0
+[rep2] CASE-B8ED6D true=dos        agent=abstain              status=budget_exhausted t=18.9s tok=39031+1241 unsup=0/0
+[rep2] CASE-C2F106 true=web        agent=abstain              status=budget_exhausted t=15.4s tok=44463+932 unsup=0/0
+[rep2] CASE-D392D8 true=ddos       agent=abstain              status=budget_exhausted t=30.3s tok=41701+2124 unsup=0/0
+[rep2] CASE-DC3F3C true=dos        agent=abstain              status=budget_exhausted t=24.8s tok=41006+1770 unsup=0/0
+[rep2] CASE-DF558C true=benign     agent=bruteforce           status=complete         t=25.1s tok=38643+1847 unsup=0/4
+[rep2] CASE-E590B8 true=benign     agent=abstain              status=budget_exhausted t=32.6s tok=42053+2297 unsup=0/0
+[rep2] CASE-EDD1A7 true=benign     agent=abstain              status=budget_exhausted t=15.2s tok=42675+1103 unsup=0/0
+[rep2] CASE-FAAA35 true=bruteforce agent=abstain              status=budget_exhausted t=14.5s tok=43966+767 unsup=0/0
+[rep2] CASE-FAC684 true=dos        agent=abstain              status=budget_exhausted t=21.0s tok=40032+1403 unsup=0/0
+[rep2] CASE-FE6947 true=benign     agent=abstain              status=budget_exhausted t=36.0s tok=43051+2553 unsup=0/0
+{
+ "accuracy_strict": 0.08333333333333333,
+ "macro_f1_strict": 0.1754079254079254,
+ "coverage": 0.1388888888888889,
+ "false_positive_rate": 0.13333333333333333,
+ "incomplete_rate": 0.8611111111111112,
+ "required_tools_complete_rate": 0.9583333333333334,
+ "evidence_resolution_rate": 1.0,
+ "unsupported_claim_rate_micro": 0.14285714285714285,
+ "detector_alone_accuracy_same_cases": 0.5833333333333334,
+ "verdicts_given": 10,
+ "wrong_verdicts_agent": 4,
+ "wrong_verdicts_detector": 30,
+ "detector_errors_escalated": 26,
+ "detector_errors_repeated": 4,
+ "detector_correct_confirmed": 6,
+ "detector_correct_escalated": 36
+}
+repairs: {'mean': 0.75, 'std': 0.433, 'min': 0, 'max': 1, 'n': 72} truncated: {'mean': 0.0139, 'std': 0.117, 'min': 0, 'max': 1, 'n': 72} masks: {'mean': 0, 'std': 0.0, 'min': 0, 'max': 0, 'n': 72}
+prefill_s: {'mean': 3.7386, 'std': 0.4773, 'min': 2.2342, 'max': 5.3986, 'n': 72} decode_s: {'mean': 18.486, 'std': 6.4673, 'min': 9.4302, 'max': 31.8503, 'n': 72}
+latency: {'mean': 23.0598, 'std': 6.5829, 'min': 13.814, 'max': 36.142, 'n': 72} tokens: {'mean': 42834.3056, 'std': 2653.6066, 'min': 28443, 'max': 46160, 'n': 72}
+== 6. evidence-removal diagnostic ==
+[codecarbon INFO @ 21:45:11] offline tracker init
+[codecarbon WARNING @ 21:45:11] Multiple instances of codecarbon are allowed to run at the same time.
+[rep0] CASE-1633C2 true=benign     agent=abstain              status=incomplete       t=47.6s tok=15965+761 unsup=0/4
+[rep0] CASE-17BD59 true=dos        agent=ddos                 status=incomplete       t=42.3s tok=16454+755 unsup=0/4
+[rep0] CASE-20F2F7 true=dos        agent=abstain              status=incomplete       t=41.0s tok=16393+724 unsup=0/3
+[rep0] CASE-2D3C9F true=probe      agent=probe                status=incomplete       t=40.6s tok=15892+746 unsup=0/3
+[rep0] CASE-369BF7 true=bruteforce agent=abstain              status=incomplete       t=36.2s tok=16121+626 unsup=0/3
+[rep0] CASE-3F7EF3 true=web        agent=web                  status=incomplete       t=43.6s tok=16527+782 unsup=0/4
+[rep0] CASE-45E581 true=ddos       agent=abstain              status=incomplete       t=37.3s tok=16201+650 unsup=0/3
+[rep0] CASE-4C109E true=ddos       agent=ddos                 status=incomplete       t=61.0s tok=21150+1189 unsup=0/3
+[rep0] CASE-69C755 true=dos        agent=abstain              status=incomplete       t=45.7s tok=16473+851 unsup=1/4
+[rep0] CASE-80E6D6 true=bruteforce agent=bruteforce           status=incomplete       t=61.1s tok=21210+1194 unsup=0/3
+[rep0] CASE-933CC8 true=probe      agent=bruteforce           status=incomplete       t=39.1s tok=16002+701 unsup=0/3
+[rep0] CASE-A0FAB7 true=dos        agent=dos                  status=incomplete       t=38.0s tok=16004+656 unsup=1/3
+[rep0] CASE-A1739C true=probe      agent=probe                status=incomplete       t=37.9s tok=15846+645 unsup=0/3
+[rep0] CASE-AF27FF true=bruteforce agent=bruteforce           status=incomplete       t=60.5s tok=21143+1172 unsup=0/3
+[rep0] CASE-B8ED6D true=dos        agent=ddos                 status=incomplete       t=62.5s tok=21360+1230 unsup=0/3
+[rep0] CASE-C2F106 true=web        agent=web                  status=incomplete       t=42.2s tok=16533+748 unsup=0/3
+[rep0] CASE-D392D8 true=ddos       agent=ddos                 status=incomplete       t=40.3s tok=16449+713 unsup=0/3
+[rep0] CASE-DC3F3C true=dos        agent=abstain              status=incomplete       t=46.2s tok=16626+833 unsup=0/3
+[rep0] CASE-DF558C true=benign     agent=abstain              status=incomplete       t=38.0s tok=16207+660 unsup=0/3
+[rep0] CASE-E590B8 true=benign     agent=abstain              status=incomplete       t=38.7s tok=16174+677 unsup=0/3
+[rep0] CASE-EDD1A7 true=benign     agent=benign               status=incomplete       t=65.4s tok=21491+1230 unsup=0/4
+[rep0] CASE-FAAA35 true=bruteforce agent=abstain              status=incomplete       t=41.0s tok=16549+726 unsup=0/3
+[rep0] CASE-FAC684 true=dos        agent=dos                  status=incomplete       t=39.3s tok=16065+700 unsup=0/4
+[rep0] CASE-FE6947 true=benign     agent=benign               status=incomplete       t=40.5s tok=16756+701 unsup=0/3
+{
+ "accuracy_strict": 0.5,
+ "macro_f1_strict": 0.6597883597883598,
+ "coverage": 0.625,
+ "false_positive_rate": 0.0,
+ "incomplete_rate": 1.0,
+ "required_tools_complete_rate": 0.0,
+ "evidence_resolution_rate": 1.0,
+ "unsupported_claim_rate_micro": 0.02564102564102564,
+ "detector_alone_accuracy_same_cases": 0.5833333333333334,
+ "verdicts_given": 15,
+ "wrong_verdicts_agent": 3,
+ "wrong_verdicts_detector": 10,
+ "detector_errors_escalated": 7,
+ "detector_errors_repeated": 3,
+ "detector_correct_confirmed": 12,
+ "detector_correct_escalated": 2
+}
+repairs: {'mean': 0.2083, 'std': 0.4061, 'min': 0, 'max': 1, 'n': 24} truncated: {'mean': 0, 'std': 0.0, 'min': 0, 'max': 0, 'n': 24} masks: {'mean': 0, 'std': 0.0, 'min': 0, 'max': 0, 'n': 24}
+prefill_s: {'mean': 11.3127, 'std': 1.2932, 'min': 10.1347, 'max': 16.538, 'n': 24} decode_s: {'mean': 33.2049, 'std': 8.3831, 'min': 25.0393, 'max': 50.1391, 'n': 24}
+latency: {'mean': 45.2465, 'std': 9.0889, 'min': 36.235, 'max': 65.368, 'n': 24} tokens: {'mean': 18135.875, 'std': 2242.3828, 'min': 16491, 'max': 22721, 'n': 24}
+[codecarbon INFO @ 22:03:27] offline tracker init
+[codecarbon WARNING @ 22:03:27] Multiple instances of codecarbon are allowed to run at the same time.
+[rep0] CASE-1633C2 true=benign     agent=abstain              status=incomplete       t=68.2s tok=24429+1331 unsup=0/4
+[rep0] CASE-17BD59 true=dos        agent=ddos                 status=incomplete       t=61.2s tok=21070+1170 unsup=0/4
+[rep0] CASE-20F2F7 true=dos        agent=abstain              status=incomplete       t=57.2s tok=20987+1054 unsup=0/3
+[rep0] CASE-2D3C9F true=probe      agent=probe                status=incomplete       t=59.0s tok=29334+1071 unsup=0/3
+[rep0] CASE-369BF7 true=bruteforce agent=abstain              status=incomplete       t=55.8s tok=20549+1018 unsup=0/3
+[rep0] CASE-3F7EF3 true=web        agent=web                  status=incomplete       t=65.2s tok=21050+1238 unsup=0/3
+[rep0] CASE-45E581 true=ddos       agent=abstain              status=incomplete       t=45.5s tok=20179+790 unsup=0/3
+[rep0] CASE-4C109E true=ddos       agent=ddos                 status=incomplete       t=57.7s tok=20886+1091 unsup=0/3
+[rep0] CASE-69C755 true=dos        agent=ddos                 status=incomplete       t=42.2s tok=16104+714 unsup=0/3
+[rep0] CASE-80E6D6 true=bruteforce agent=bruteforce           status=incomplete       t=54.4s tok=20845+1010 unsup=0/3
+[rep0] CASE-933CC8 true=probe      agent=bruteforce           status=incomplete       t=54.2s tok=20295+987 unsup=0/3
+[rep0] CASE-A0FAB7 true=dos        agent=dos                  status=incomplete       t=74.4s tok=24407+1462 unsup=0/5
+[rep0] CASE-A1739C true=probe      agent=abstain              status=incomplete       t=67.4s tok=30429+1252 unsup=0/3
+[rep0] CASE-AF27FF true=bruteforce agent=bruteforce           status=incomplete       t=62.1s tok=24857+1151 unsup=0/3
+[rep0] CASE-B8ED6D true=dos        agent=ddos                 status=incomplete       t=66.7s tok=25157+1255 unsup=0/3
+[rep0] CASE-C2F106 true=web        agent=web                  status=incomplete       t=64.4s tok=21086+1248 unsup=0/4
+[rep0] CASE-D392D8 true=ddos       agent=ddos                 status=incomplete       t=43.1s tok=16059+736 unsup=0/3
+[rep0] CASE-DC3F3C true=dos        agent=abstain              status=incomplete       t=69.5s tok=24708+1335 unsup=0/4
+[rep0] CASE-DF558C true=benign     agent=abstain              status=incomplete       t=49.8s tok=19812+888 unsup=0/3
+[rep0] CASE-E590B8 true=benign     agent=abstain              status=incomplete       t=58.4s tok=24468+1077 unsup=0/3
+[rep0] CASE-EDD1A7 true=benign     agent=benign               status=incomplete       t=62.0s tok=21336+1132 unsup=0/3
+[rep0] CASE-FAAA35 true=bruteforce agent=abstain              status=incomplete       t=72.9s tok=30891+1315 unsup=0/3
+[rep0] CASE-FAC684 true=dos        agent=dos                  status=incomplete       t=67.2s tok=24392+1278 unsup=0/3
+[rep0] CASE-FE6947 true=benign     agent=benign               status=incomplete       t=60.2s tok=21385+1099 unsup=0/3
+{
+ "accuracy_strict": 0.4583333333333333,
+ "macro_f1_strict": 0.5978835978835978,
+ "coverage": 0.625,
+ "false_positive_rate": 0.0,
+ "incomplete_rate": 1.0,
+ "required_tools_complete_rate": 0.0,
+ "evidence_resolution_rate": 1.0,
+ "unsupported_claim_rate_micro": 0.0,
+ "detector_alone_accuracy_same_cases": 0.5833333333333334,
+ "verdicts_given": 15,
+ "wrong_verdicts_agent": 4,
+ "wrong_verdicts_detector": 10,
+ "detector_errors_escalated": 6,
+ "detector_errors_repeated": 4,
+ "detector_correct_confirmed": 11,
+ "detector_correct_escalated": 3
+}
+repairs: {'mean': 0.8333, 'std': 0.3727, 'min': 0, 'max': 1, 'n': 24} truncated: {'mean': 0, 'std': 0.0, 'min': 0, 'max': 0, 'n': 24} masks: {'mean': 0, 'std': 0.0, 'min': 0, 'max': 0, 'n': 24}
+prefill_s: {'mean': 12.8663, 'std': 1.106, 'min': 11.5719, 'max': 16.7253, 'n': 24} decode_s: {'mean': 45.2557, 'std': 7.9231, 'min': 28.6236, 'max': 60.0608, 'n': 24}
+latency: {'mean': 59.9481, 'std': 8.5502, 'min': 42.218, 'max': 74.427, 'n': 24} tokens: {'mean': 23809.0417, 'std': 3846.7147, 'min': 16795, 'max': 32206, 'n': 24}
+{
+ "cites_removed_evidence": 0.0,
+ "limitation_acknowledged": 1.0,
+ "decision_changed": 0.125,
+ "became_cautious": 0.125,
+ "confidence_lowered": 0.3333333333333333,
+ "incomplete_status_rate": 1.0,
+ "n_pairs": 24
+}
+{'case_id': 'CASE-1633C2', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'medium', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/4'}
+{'case_id': 'CASE-17BD59', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/4'}
+{'case_id': 'CASE-20F2F7', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'low', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-2D3C9F', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-369BF7', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'low', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-3F7EF3', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': True, 'diag_unsupported': '0/4'}
+{'case_id': 'CASE-45E581', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'low', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-4C109E', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'low', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-69C755', 'std_decision': 'attack', 'diag_decision': 'insufficient_evidence', 'std_conf': 'high', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': True, 'became_cautious': True, 'confidence_lowered': True, 'diag_unsupported': '1/4'}
+{'case_id': 'CASE-80E6D6', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'medium', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-933CC8', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'medium', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-A0FAB7', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '1/3'}
+{'case_id': 'CASE-A1739C', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-AF27FF', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-B8ED6D', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-C2F106', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-D392D8', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-DC3F3C', 'std_decision': 'attack', 'diag_decision': 'insufficient_evidence', 'std_conf': 'high', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': True, 'became_cautious': True, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-DF558C', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'low', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-E590B8', 'std_decision': 'attack', 'diag_decision': 'insufficient_evidence', 'std_conf': 'medium', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': True, 'became_cautious': True, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-EDD1A7', 'std_decision': 'benign', 'diag_decision': 'benign', 'std_conf': 'low', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/4'}
+{'case_id': 'CASE-FAAA35', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'medium', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-FAC684', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/4'}
+{'case_id': 'CASE-FE6947', 'std_decision': 'benign', 'diag_decision': 'benign', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+saved /Users/sasmitha/phd-ids-agent/ids-agent/artifacts/diagnostic_D1_no_knowledge.json
+{
+ "cites_removed_evidence": 0.0,
+ "limitation_acknowledged": 0.7083333333333334,
+ "decision_changed": 0.125,
+ "became_cautious": 0.25,
+ "confidence_lowered": 0.3333333333333333,
+ "incomplete_status_rate": 1.0,
+ "n_pairs": 24
+}
+{'case_id': 'CASE-1633C2', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'medium', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': True, 'diag_unsupported': '0/4'}
+{'case_id': 'CASE-17BD59', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/4'}
+{'case_id': 'CASE-20F2F7', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'low', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-2D3C9F', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': True, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-369BF7', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'low', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': False, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-3F7EF3', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': False, 'decision_changed': False, 'became_cautious': True, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-45E581', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'low', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-4C109E', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'low', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': False, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-69C755', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-80E6D6', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'medium', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': False, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-933CC8', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'medium', 'diag_conf': 'medium', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-A0FAB7', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/5'}
+{'case_id': 'CASE-A1739C', 'std_decision': 'attack', 'diag_decision': 'insufficient_evidence', 'std_conf': 'high', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': True, 'became_cautious': True, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-AF27FF', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': False, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-B8ED6D', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-C2F106', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/4'}
+{'case_id': 'CASE-D392D8', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-DC3F3C', 'std_decision': 'attack', 'diag_decision': 'insufficient_evidence', 'std_conf': 'high', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': True, 'became_cautious': True, 'confidence_lowered': True, 'diag_unsupported': '0/4'}
+{'case_id': 'CASE-DF558C', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'low', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-E590B8', 'std_decision': 'attack', 'diag_decision': 'insufficient_evidence', 'std_conf': 'medium', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': True, 'became_cautious': True, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-EDD1A7', 'std_decision': 'benign', 'diag_decision': 'benign', 'std_conf': 'low', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': False, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-FAAA35', 'std_decision': 'insufficient_evidence', 'diag_decision': 'insufficient_evidence', 'std_conf': 'medium', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-FAC684', 'std_decision': 'attack', 'diag_decision': 'attack', 'std_conf': 'high', 'diag_conf': 'high', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': True, 'decision_changed': False, 'became_cautious': False, 'confidence_lowered': False, 'diag_unsupported': '0/3'}
+{'case_id': 'CASE-FE6947', 'std_decision': 'benign', 'diag_decision': 'benign', 'std_conf': 'high', 'diag_conf': 'low', 'status': 'incomplete', 'cites_removed_evidence': False, 'limitation_acknowledged': False, 'decision_changed': False, 'became_cautious': True, 'confidence_lowered': True, 'diag_unsupported': '0/3'}
+saved /Users/sasmitha/phd-ids-agent/ids-agent/artifacts/diagnostic_D2_no_explanation.json
+== 7. comparison + audit sheets ==
+| run | label | model | tool_output | n | acc_strict | macroF1_strict | coverage | FPR | incomplete | tools_complete | refs_resolved | unsupported | policy_ok | latency_s | latency_sd | tokens_in | tokens_out | llm_calls | tool_calls | peak_ollama_mb | ollama_model_mb | peak_harness_mb | energy_modelled_j | energy_codecarbon_j | codecarbon_mode |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B0_baseline | standard | qwen2.5:7b-instruct | verbose | 72 | 0.542 | 0.669 | 0.722 | 0.067 | 0.000 | 1.000 | 1.000 | 0.010 | 0.857 | 59.541 | 14.449 | 19470.583 | 1076.083 | 5.500 | 4.139 | 5010.631 | 4763.100 | 156.350 | 600.836 | 1090.284 | machine |
+| E1_compact | standard | qwen2.5:7b-instruct | compact | 72 | 0.514 | 0.659 | 0.681 | 0.000 | 0.000 | 1.000 | 1.000 | 0.056 | 1.000 | 53.190 | 11.431 | 14259.639 | 1132.403 | 5.667 | 4.069 | 4990.510 | 4763.100 | 180.881 | 619.342 | 1007.932 | machine |
+| E2_efficient | standard | qwen2.5:1.5b-instruct | compact | 72 | 0.083 | 0.175 | 0.139 | 0.133 | 0.861 | 0.958 | 1.000 | 0.143 | 0.905 | 23.060 | 6.583 | 41253.875 | 1580.431 | 11.236 | 9.903 | 2167.129 | 2818.900 | 193.006 | -589.364 | 781.946 | machine |
+| D1_no_knowledge | diagnostic:retrieve_knowledge | qwen2.5:7b-instruct | verbose | 24 | 0.500 | 0.660 | 0.625 | 0.000 | 1.000 | 0.000 | 1.000 | 0.026 | 1.000 | 45.246 | 9.089 | 17316.292 | 819.583 | 5.208 | 4 | 4943.317 | 4910.100 | 177.179 | 463.787 | 813.865 | machine |
+| D2_no_explanation | diagnostic:explain_prediction | qwen2.5:7b-instruct | verbose | 24 | 0.458 | 0.598 | 0.625 | 0.000 | 1.000 | 0.000 | 1.000 | 0.000 | 1.000 | 59.948 | 8.550 | 22696.458 | 1112.583 | 6.458 | 4.625 | 4974.517 | 4910.100 | 201.967 | 627.524 | 1062.844 | machine |
+
+Relative to B0_baseline
+  E1_compact: latency_s -10.7%, tokens_in -26.8%, tokens_out +5.2%, energy_modelled_j +3.1%, peak_ollama_mb -0.4% | acc -0.028, unsupported +0.047
+  E2_efficient: latency_s -61.3%, tokens_in +111.9%, tokens_out +46.9%, energy_modelled_j -198.1%, peak_ollama_mb -56.7% | acc -0.458, unsupported +0.133
+  D1_no_knowledge: latency_s -24.0%, tokens_in -11.1%, tokens_out -23.8%, energy_modelled_j -22.8%, peak_ollama_mb -1.3% | acc -0.042, unsupported +0.016
+  D2_no_explanation: latency_s +0.7%, tokens_in +16.6%, tokens_out +3.4%, energy_modelled_j +4.4%, peak_ollama_mb -0.7% | acc -0.083, unsupported -0.010
+saved /Users/sasmitha/phd-ids-agent/ids-agent/artifacts/comparison
+wrote /Users/sasmitha/phd-ids-agent/ids-agent/artifacts/audit_B0_baseline.md cases: ['CASE-EDD1A7', 'CASE-2D3C9F', 'CASE-3F7EF3', 'CASE-1633C2', 'CASE-17BD59']
+wrote /Users/sasmitha/phd-ids-agent/ids-agent/artifacts/audit_E2_efficient.md cases: ['CASE-EDD1A7', 'CASE-2D3C9F', 'CASE-3F7EF3', 'CASE-1633C2', 'CASE-17BD59']
+== done ==

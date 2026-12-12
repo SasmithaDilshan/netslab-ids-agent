@@ -1,0 +1,107 @@
+{
+ "investigation_id": "INV-B8ED6D-f2931a",
+ "case_id": "CASE-B8ED6D",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 25157,
+  "completion_tokens": 1255,
+  "llm_wall_s": 66.42963629297446,
+  "tool_wall_s": 0.11049083189573139,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.15433,
+  "eval_s": 51.060053999000004,
+  "wall_s": 66.622
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a rare RSTRH connection state and minimal packet count, consistent with a DDoS attack. The detector is very confident in this prediction.",
+  "key_findings": [
+   {
+    "claim": "The connection state RSTRH is rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "opposes",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The detector is very confident that this is a DDoS attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The RSTRH connection state is consistent with a DDoS attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1499.002-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP traffic with rare connection states."
+  ],
+  "limitations": [
+   "Explain_prediction tool unavailable",
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Implement mitigation strategies for DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 66.731,
+  "cpu_seconds_harness_plus_ollama": 141.633,
+  "peak_rss_harness_mb": 197.6,
+  "peak_rss_ollama_mb": 5011.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 708.17,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

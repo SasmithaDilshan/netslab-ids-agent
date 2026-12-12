@@ -1,0 +1,72 @@
+{
+ "case_id": "CASE-933CC8",
+ "record_ids": [
+  "Re11303b6e8"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "Re11303b6e8",
+   "explained_class": "bruteforce",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -8.24438,
+   "class_margin": 3.61497,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "dst_port",
+     "value": 6943.0,
+     "contribution": 5.26001,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_ip_bytes",
+     "value": 60.0,
+     "contribution": 1.83539,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes_per_pkt",
+     "value": 30.0,
+     "contribution": 1.49281,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkts_per_sec",
+     "value": 1838.235352,
+     "contribution": 0.65822,
+     "direction": "supports"
+    },
+    {
+     "feature": "byte_ratio_dst_src",
+     "value": 0.672131,
+     "contribution": 0.42727,
+     "direction": "supports"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 0.0,
+     "contribution": 0.35072,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_ip_bytes",
+     "value": 40.0,
+     "contribution": 0.31054,
+     "direction": "supports"
+    },
+    {
+     "feature": "http_status_error",
+     "value": 0.0,
+     "contribution": 0.3051,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "sum_supporting": 12.09289,
+   "sum_opposing": -0.23353,
+   "evidence_id": "E3.1"
+  }
+ ]
+}

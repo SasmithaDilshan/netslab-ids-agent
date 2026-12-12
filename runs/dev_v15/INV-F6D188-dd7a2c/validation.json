@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-F6D188-dd7a2c",
+ "case_id": "DEV-F6D188",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "Connection attempt rejected (REJ) with minimal packet exchange and a specific destination port (18191)",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Detector predicted 'probe' with high confidence",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Model supports 'probe' class with 'dst_port' and 'src_bytes_per_pkt'",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Port scanning techniques leave many short flows with one or two packets and REJ/S0-like states across many destination ports",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

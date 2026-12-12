@@ -1,0 +1,24 @@
+{
+ "query": "bruteforce attempt on port 21114",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1110.001-1",
+   "source_title": "MITRE ATT&CK T1110.001 Brute Force: Password Guessing",
+   "url": "https://attack.mitre.org/techniques/T1110/001/",
+   "bm25_score": 3.705,
+   "text": "Password guessing systematically tries common passwords against accounts on remotely accessible services such as SSH (22/tcp) and FTP (21/tcp). It appears as repeated authentication attempts and failures from one or a few sources over time; mitigations include lockout thresholds, MFA and conditional access.",
+   "evidence_id": "E6.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-1",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 3.338,
+   "text": "conn_state S0 means Zeek saw a connection attempt (an originator SYN) but no reply at all from the responder. REJ means the attempt was rejected (the responder answered with a reset). OTH means no SYN was observed, only midstream packets.",
+   "evidence_id": "E6.2"
+  }
+ ],
+ "n_hits": 2
+}

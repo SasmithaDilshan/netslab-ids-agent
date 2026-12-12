@@ -1,0 +1,127 @@
+{
+ "investigation_id": "INV-933CC8-e6ec8b",
+ "case_id": "CASE-933CC8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 19391,
+  "completion_tokens": 1443,
+  "llm_wall_s": 66.79653000074904,
+  "tool_wall_s": 0.1166757500031963,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.974722,
+  "eval_s": 58.443073999999996,
+  "wall_s": 67.052
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a connection attempt rejected state and a destination port commonly used in probing activities, supported by the model's high confidence in 'bruteforce'.",
+  "key_findings": [
+   {
+    "claim": "Connection attempt rejected (REJ) state",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "REJ",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "High confidence in 'bruteforce' class",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Support from destination port 6943",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 6943.0,
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-1"
+    ]
+   },
+   {
+    "claim": "Weak support for 'probe' class",
+    "type": "explanation",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": "src_bytes_per_pkt",
+    "value": 30.0,
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "TCP SYN (half-open) scan technique",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.1",
+     "E5.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "probe"
+  ],
+  "limitations": [
+   "single-flow view"
+  ],
+  "recommended_response": "Monitor the target IP and port for further activity.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 67.289,
+  "cpu_seconds_harness_plus_ollama": 142.849,
+  "peak_rss_harness_mb": 144.5,
+  "peak_rss_ollama_mb": 4956.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 714.25,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

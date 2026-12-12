@@ -1,0 +1,121 @@
+{
+ "investigation_id": "INV-17BD59-2d767d",
+ "case_id": "CASE-17BD59",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 12461,
+  "completion_tokens": 862,
+  "llm_wall_s": 43.438427499029785,
+  "tool_wall_s": 0.20916274993214756,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.689174,
+  "eval_s": 34.034929,
+  "wall_s": 43.722
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a connection state of RSTRH and high byte counts, consistent with a DDoS attack, specifically an ACK flood. The model and knowledge confirm this behavior.",
+  "key_findings": [
+   {
+    "claim": "Connection state RSTRH is rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "High byte counts are outside the benign range.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "src_bytes",
+    "value": "1239609915.0",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Model predicts 'ddos' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation supports 'ddos' class with connection state and byte counts.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Knowledge confirms DDoS behavior as ACK flood.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "CF-ACK-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement DDoS mitigation strategies such as rate limiting and IP blacklisting.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 43.976,
+  "cpu_seconds_harness_plus_ollama": 96.115,
+  "peak_rss_harness_mb": 201.8,
+  "peak_rss_ollama_mb": 5179.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 480.57,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

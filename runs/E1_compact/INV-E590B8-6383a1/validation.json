@@ -1,0 +1,67 @@
+{
+ "investigation_id": "INV-E590B8-6383a1",
+ "case_id": "CASE-E590B8",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 5,
+ "n_unsupported_findings": 2,
+ "unsupported_claim_rate": 0.4,
+ "evidence_refs_cited": 5,
+ "evidence_refs_resolved": 5,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": true,
+  "cautious_outcome": true,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "Single UDP connection attempt with no replies.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Detector predicts 'bruteforce' with a score of 32.58%.",
+   "type": "model",
+   "problems": [
+    "unverified_number:32.58"
+   ],
+   "supported": false
+  },
+  {
+   "claim": "High packet rate and low byte ratio support 'ddos' class.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection state 'S0' suggests a benign connection attempt.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection attempt to port 1900 is typical of benign traffic.",
+   "type": "knowledge",
+   "problems": [
+    "unverified_number:1900"
+   ],
+   "supported": false
+  }
+ ],
+ "valid": true
+}

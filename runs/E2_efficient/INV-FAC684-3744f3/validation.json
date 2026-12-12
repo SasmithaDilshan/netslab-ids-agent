@@ -1,0 +1,90 @@
+{
+ "investigation_id": "INV-FAC684-3744f3",
+ "case_id": "CASE-FAC684",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 10,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 10,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 11,
+ "evidence_refs_resolved": 11,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The run_detector predicts the case as a DOS attack with a high confidence score.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The TreeSHAP explanation supports the DOS class with strong contributions.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The peer context indicates a high likelihood of benign traffic.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The run_detector's prediction is based on a high confidence score.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The run_detector predicts the case as a DOS attack with a high confidence score.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The peer context indicates a high likelihood of benign traffic.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The run_detector's prediction is based on a high confidence score.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The run_detector predicts the case as a DOS attack with a high confidence score.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The run_detector predicts the case as a DOS attack with a high confidence score.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The run_detector predicts the case as a DOS attack with a high confidence score.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

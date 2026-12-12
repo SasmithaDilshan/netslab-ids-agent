@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-933CC8-e5106b",
+ "case_id": "CASE-933CC8",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16002,
+  "completion_tokens": 701,
+  "llm_wall_s": 38.755893665831536,
+  "tool_wall_s": 0.1244628339773044,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 10.383985000000001,
+  "eval_s": 28.126898,
+  "wall_s": 38.944
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a single connection attempt rejected with minimal packet exchange, consistent with a brute-force attack pattern.",
+  "key_findings": [
+   {
+    "claim": "Single connection attempt rejected (REJ) with minimal packet exchange.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "High confidence in 'bruteforce' class from the model.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Strong contributions from 'dst_port', 'src_ip_bytes', and 'src_bytes_per_pkt' support 'bruteforce' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 6943.0,
+    "direction": "supports",
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [
+   "Knowledge retrieval tool unavailable"
+  ],
+  "recommended_response": "Monitor the source IP for further brute-force attempts and consider rate limiting or blocking the IP if necessary.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 39.08,
+  "cpu_seconds_harness_plus_ollama": 79.875,
+  "peak_rss_harness_mb": 132.3,
+  "peak_rss_ollama_mb": 4985.1,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 399.38,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

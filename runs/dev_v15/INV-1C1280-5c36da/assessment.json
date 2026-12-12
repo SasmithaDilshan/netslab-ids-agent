@@ -1,0 +1,119 @@
+{
+ "investigation_id": "INV-1C1280-5c36da",
+ "case_id": "DEV-1C1280",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16761,
+  "completion_tokens": 904,
+  "llm_wall_s": 55.97672520787455,
+  "tool_wall_s": 0.20974933402612805,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 18.358090999999998,
+  "eval_s": 37.318948,
+  "wall_s": 56.26
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows typical benign behavior, but the detector's prediction is weak. The knowledge suggests possible scanning or slowloris attack indicators, but the traffic does not clearly match these patterns.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical benign behavior with small packet sizes and short durations.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'benign' with low confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation supports the 'benign' class, but the margin is very small.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic does not clearly match the patterns of scanning or slowloris attacks.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "ZEEK-CONN-2",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Scanning or slowloris attack",
+   "Benign UDP traffic"
+  ],
+  "limitations": [
+   "Weak evidence from the detector",
+   "Traffic does not clearly match attack patterns"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review if it continues.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 56.565,
+  "cpu_seconds_harness_plus_ollama": 99.592,
+  "peak_rss_harness_mb": 138.6,
+  "peak_rss_ollama_mb": 430.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 497.96,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "query": "A UDP connection attempt with high source IP bytes and a high number of packets from the source IP is a potential probe or scan.",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-LOG-1",
+   "source_title": "Zeek documentation: conn.log",
+   "url": "https://docs.zeek.org/en/master/logs/conn.html",
+   "bm25_score": 15.329,
+   "text": "In conn.log, orig_bytes counts application-layer payload bytes sent by the originator, whereas orig_ip_bytes counts all IP-level bytes including headers; a flow can therefore have orig_bytes of 0 yet non-zero orig_ip_bytes when only control packets (e.g. SYN or ACK) were sent.",
+   "evidence_id": "E6.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1498.001-1",
+   "source_title": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood",
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "bm25_score": 13.271,
+   "text": "Direct network flooding is a volumetric denial-of-service technique: one or more systems send a high volume of packets directly at a target network or service to exhaust its capacity, rather than exploiting a vulnerability. Stateless UDP and ICMP are common carriers, but TCP can also be used.",
+   "evidence_id": "E6.2"
+  }
+ ],
+ "n_hits": 2
+}

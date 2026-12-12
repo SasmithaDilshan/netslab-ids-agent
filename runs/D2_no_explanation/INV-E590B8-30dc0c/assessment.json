@@ -1,0 +1,109 @@
+{
+ "investigation_id": "INV-E590B8-30dc0c",
+ "case_id": "CASE-E590B8",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 24468,
+  "completion_tokens": 1077,
+  "llm_wall_s": 58.006853792932816,
+  "tool_wall_s": 0.10592595918569714,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.748179,
+  "eval_s": 43.638827,
+  "wall_s": 58.168
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows characteristics of both a Slowloris DDoS attack and a network scan, but the model's prediction is not strongly supported.",
+  "key_findings": [
+   {
+    "claim": "Short-lived UDP connection with low byte counts",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Model predicts 'bruteforce' with moderate confidence",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Traffic pattern consistent with Slowloris DDoS attack or network scan",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.1",
+     "E5.2",
+     "E5.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "CF-SLOWLORIS-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Slowloris DDoS attack",
+   "Network scan"
+  ],
+  "limitations": [
+   "Explain_prediction tool unavailable",
+   "Insufficient model confidence"
+  ],
+  "recommended_response": "Monitor the network for further suspicious activity and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 58.389,
+  "cpu_seconds_harness_plus_ollama": 124.268,
+  "peak_rss_harness_mb": 184.1,
+  "peak_rss_ollama_mb": 4974.3,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 621.34,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

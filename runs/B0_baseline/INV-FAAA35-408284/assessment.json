@@ -1,0 +1,120 @@
+{
+ "investigation_id": "INV-FAAA35-408284",
+ "case_id": "CASE-FAAA35",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16938,
+  "completion_tokens": 932,
+  "llm_wall_s": 52.0927685839124,
+  "tool_wall_s": 0.11507337575312704,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.664569,
+  "eval_s": 37.772393999,
+  "wall_s": 52.245
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows typical HTTP GET requests with low HTTP status errors and high byte ratio, which could indicate a brute-force attack. However, the model's confidence is moderate, and the traffic also shows benign behavior. The knowledge suggests that HTTP flood and slowloris attacks are common, but the evidence is not conclusive.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical HTTP GET requests with low HTTP status errors and high byte ratio.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with a moderate score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation supports the 'bruteforce' class with features like high byte ratio, low HTTP status errors, and specific connection states.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "src_bytes_per_pkt",
+    "value": 78.153847,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The knowledge suggests that HTTP flood and slowloris attacks are common.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1190-1",
+     "T1499.002-1",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP requests",
+   "HTTP flood attack",
+   "Slowloris attack"
+  ],
+  "limitations": [
+   "The model's confidence is moderate.",
+   "The traffic shows typical benign behavior."
+  ],
+  "recommended_response": "Monitor the traffic and consider additional context.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 52.448,
+  "cpu_seconds_harness_plus_ollama": 108.23,
+  "peak_rss_harness_mb": 150.7,
+  "peak_rss_ollama_mb": 5149.1,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 541.15,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

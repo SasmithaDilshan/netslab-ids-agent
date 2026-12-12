@@ -1,0 +1,110 @@
+{
+ "investigation_id": "INV-B8ED6D-3e0d32",
+ "case_id": "CASE-B8ED6D",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11785,
+  "completion_tokens": 822,
+  "llm_wall_s": 41.211493624025024,
+  "tool_wall_s": 0.10405762388836592,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.080155,
+  "eval_s": 32.450022,
+  "wall_s": 41.361
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows rare connection states and low file sizes, which are characteristic of a DDoS attack, supported by the model and knowledge.",
+  "key_findings": [
+   {
+    "claim": "Rare connection states (RSTRH) and low file sizes observed.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "High score and large margin from the model predict 'ddos'.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation supports 'ddos' with significant contributions from rare connection states and low file sizes.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Knowledge confirms slowloris and ACK flood attacks involve unusual connection states and low file sizes.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "CF-ACK-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate the DDoS attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 41.415,
+  "cpu_seconds_harness_plus_ollama": 92.433,
+  "peak_rss_harness_mb": 226.9,
+  "peak_rss_ollama_mb": 5244.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 462.17,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

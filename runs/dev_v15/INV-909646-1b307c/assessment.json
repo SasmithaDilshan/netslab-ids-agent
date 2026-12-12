@@ -1,0 +1,114 @@
+{
+ "investigation_id": "INV-909646-1b307c",
+ "case_id": "DEV-909646",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 29128,
+  "completion_tokens": 1299,
+  "llm_wall_s": 74.06643458269536,
+  "tool_wall_s": 0.3319796660216525,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 19.100977,
+  "eval_s": 54.575509999,
+  "wall_s": 74.476
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a connection attempt rejected (REJ) state, which is rare in benign flows, and the detector is very confident in a DoS attack.",
+  "key_findings": [
+   {
+    "claim": "Connection attempt rejected (REJ) state is rare in benign flows.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "REJ",
+    "direction": "opposes",
+    "passage_ids": [
+     "ZEEK-CONN-1"
+    ]
+   },
+   {
+    "claim": "Detector is very confident in a DoS attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "REJ state supports a DoS attack.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "REJ",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-1"
+    ]
+   },
+   {
+    "claim": "TCP SYN scan can result in REJ states.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "TCP SYN scan"
+  ],
+  "limitations": [],
+  "recommended_response": "Monitor and log the traffic, but no immediate action is required.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 74.76,
+  "cpu_seconds_harness_plus_ollama": 144.036,
+  "peak_rss_harness_mb": 145.5,
+  "peak_rss_ollama_mb": 801.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 720.18,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

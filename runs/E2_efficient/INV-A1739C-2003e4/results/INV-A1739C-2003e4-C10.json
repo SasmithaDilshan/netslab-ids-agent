@@ -1,0 +1,24 @@
+{
+ "query": "This case shows a probe-like behavior with a small amount of data transferred and a high duration, which is consistent with a probe attack.",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "CF-ACK-1",
+   "source_title": "Cloudflare Learning Center: What is an ACK flood DDoS attack?",
+   "url": "https://www.cloudflare.com/learning/ddos/what-is-an-ack-flood/",
+   "bm25_score": 12.693,
+   "text": "A TCP ACK flood sends large volumes of TCP packets with only the ACK flag set and no payload; each must be processed by stateful devices such as firewalls and servers. Because forged ACKs look like legitimate ones, filtering is needed. It is a layer-4 attack distinct from a SYN flood, which abuses connection-opening SYNs.",
+   "evidence_id": "E10.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1046-1",
+   "source_title": "MITRE ATT&CK T1046 Network Service Discovery",
+   "url": "https://attack.mitre.org/techniques/T1046/",
+   "bm25_score": 10.708,
+   "text": "Network service discovery is reconnaissance in which an adversary enumerates services on remote hosts, typically with port scanners such as Nmap or masscan, sometimes only checking whether a TCP connection can be established. Detection looks for rapid connection attempts to many ports or hosts from one source within a time window.",
+   "evidence_id": "E10.2"
+  }
+ ],
+ "n_hits": 2
+}

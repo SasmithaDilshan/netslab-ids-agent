@@ -1,0 +1,134 @@
+{
+ "investigation_id": "INV-80E6D6-fe7030",
+ "case_id": "CASE-80E6D6",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 28262,
+  "completion_tokens": 1662,
+  "llm_wall_s": 84.7289394167019,
+  "tool_wall_s": 0.1658935829764232,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 15.626565000000001,
+  "eval_s": 68.727372,
+  "wall_s": 84.947
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows unusual fields like 'service' and 'history', which are rare in benign traffic. The model predicts 'bruteforce' with high confidence, and the 'distinct_src_ips' being 3 supports this class.",
+  "key_findings": [
+   {
+    "claim": "The 'service' field (ftp) and 'dst_port' field (21) are the most significant contributors to the 'bruteforce' class.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": "service",
+    "value": "ftp",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The 'history' field shows a pattern that is unusual and rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-4"
+    ]
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with a high margin of 0.999794.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The 'distinct_src_ips' being 3 supports the 'bruteforce' class.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The 'dst_port' field (21) and 'hist_len' field support the 'probe' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E5.1"
+    ],
+    "feature": "dst_port",
+    "value": 21.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The 'service' field (ftp) and 'dst_port' field (21) are the most significant contributors to the 'bruteforce' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "service",
+    "value": "ftp",
+    "direction": "supports",
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "dos",
+   "ddos"
+  ],
+  "limitations": [
+   "dos/ddos uncertainty"
+  ],
+  "recommended_response": "Implement filtering and blocking of attacking source addresses, targeted ports or abused protocols.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 85.024,
+  "cpu_seconds_harness_plus_ollama": 191.693,
+  "peak_rss_harness_mb": 149.7,
+  "peak_rss_ollama_mb": 5011.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 958.46,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

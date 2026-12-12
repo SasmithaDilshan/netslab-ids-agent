@@ -1,0 +1,100 @@
+{
+ "investigation_id": "INV-69C755-59af48",
+ "case_id": "CASE-69C755",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16104,
+  "completion_tokens": 714,
+  "llm_wall_s": 41.71650854090694,
+  "tool_wall_s": 0.2059542080387473,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.778132000000001,
+  "eval_s": 28.623644,
+  "wall_s": 41.992
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows rare connection states and packet patterns typical of a DDoS attack, supported by the detector's high confidence prediction.",
+  "key_findings": [
+   {
+    "claim": "Connection state RSTRH and history Ar are rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Detector predicts 'ddos' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state RSTRH and history Ar are characteristic of DDoS attacks.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-ACK-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [
+   "explanation from model unavailable"
+  ],
+  "recommended_response": "Implement rate limiting and packet filtering to mitigate potential DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 42.218,
+  "cpu_seconds_harness_plus_ollama": 81.728,
+  "peak_rss_harness_mb": 213.9,
+  "peak_rss_ollama_mb": 5025.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 408.64,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

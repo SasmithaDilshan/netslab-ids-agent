@@ -1,0 +1,78 @@
+{
+ "E1.1": {
+  "call_id": "INV-A1739C-174eb4-C01",
+  "tool": "inspect_traffic"
+ },
+ "E1.2": {
+  "call_id": "INV-A1739C-174eb4-C01",
+  "tool": "inspect_traffic"
+ },
+ "E1.3": {
+  "call_id": "INV-A1739C-174eb4-C01",
+  "tool": "inspect_traffic"
+ },
+ "E2.1": {
+  "call_id": "INV-A1739C-174eb4-C02",
+  "tool": "run_detector"
+ },
+ "E3.1": {
+  "call_id": "INV-A1739C-174eb4-C03",
+  "tool": "explain_prediction"
+ },
+ "E4.1": {
+  "call_id": "INV-A1739C-174eb4-C04",
+  "tool": "retrieve_knowledge"
+ },
+ "E4.2": {
+  "call_id": "INV-A1739C-174eb4-C04",
+  "tool": "retrieve_knowledge"
+ },
+ "E5.1": {
+  "call_id": "INV-A1739C-174eb4-C05",
+  "tool": "retrieve_knowledge"
+ },
+ "E5.2": {
+  "call_id": "INV-A1739C-174eb4-C05",
+  "tool": "retrieve_knowledge"
+ },
+ "E6.1": {
+  "call_id": "INV-A1739C-174eb4-C06",
+  "tool": "retrieve_knowledge"
+ },
+ "E6.2": {
+  "call_id": "INV-A1739C-174eb4-C06",
+  "tool": "retrieve_knowledge"
+ },
+ "E7.1": {
+  "call_id": "INV-A1739C-174eb4-C07",
+  "tool": "retrieve_knowledge"
+ },
+ "E7.2": {
+  "call_id": "INV-A1739C-174eb4-C07",
+  "tool": "retrieve_knowledge"
+ },
+ "E8.1": {
+  "call_id": "INV-A1739C-174eb4-C08",
+  "tool": "retrieve_knowledge"
+ },
+ "E8.2": {
+  "call_id": "INV-A1739C-174eb4-C08",
+  "tool": "retrieve_knowledge"
+ },
+ "E9.1": {
+  "call_id": "INV-A1739C-174eb4-C09",
+  "tool": "retrieve_knowledge"
+ },
+ "E9.2": {
+  "call_id": "INV-A1739C-174eb4-C09",
+  "tool": "retrieve_knowledge"
+ },
+ "E10.1": {
+  "call_id": "INV-A1739C-174eb4-C10",
+  "tool": "retrieve_knowledge"
+ },
+ "E10.2": {
+  "call_id": "INV-A1739C-174eb4-C10",
+  "tool": "retrieve_knowledge"
+ }
+}

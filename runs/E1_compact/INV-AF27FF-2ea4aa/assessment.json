@@ -1,0 +1,114 @@
+{
+ "investigation_id": "INV-AF27FF-2ea4aa",
+ "case_id": "CASE-AF27FF",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 16023,
+  "completion_tokens": 1332,
+  "llm_wall_s": 60.72204362601042,
+  "tool_wall_s": 0.10514175007119775,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.3887,
+  "eval_s": 53.117076,
+  "wall_s": 60.868
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows a rare FTP connection pattern and uncommon destination port, which aligns with a brute force attack. The model predicts 'bruteforce' with high confidence.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a rare FTP connection pattern and uncommon destination port.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic pattern supports the model's prediction of a brute force attack.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "service",
+    "value": "ftp",
+    "direction": "supports",
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   },
+   {
+    "claim": "The peer context indicates a high share of similar connections, which could suggest a scan or probe.",
+    "type": "knowledge",
+    "evidence_ids": [],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1110.001-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A scan or probe with many short flows and REJ/S0-like states."
+  ],
+  "limitations": [
+   "Peer context suggests a scan or probe, conflicting with the model's prediction"
+  ],
+  "recommended_response": "Implement rate limiting and monitor for further signs of malicious activity.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 60.94,
+  "cpu_seconds_harness_plus_ollama": 149.303,
+  "peak_rss_harness_mb": 150.9,
+  "peak_rss_ollama_mb": 4911.3,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 746.52,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

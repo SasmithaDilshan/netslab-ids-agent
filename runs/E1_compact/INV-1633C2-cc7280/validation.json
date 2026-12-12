@@ -1,0 +1,63 @@
+{
+ "investigation_id": "INV-1633C2-cc7280",
+ "case_id": "CASE-1633C2",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 5,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 8,
+ "evidence_refs_resolved": 8,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": false,
+  "cautious_outcome": true,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "ICMP traffic with uncommon destination port and 'OTH' connection state",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Detector predicts 'probe' with low confidence",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Explanation supports 'probe' class",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Explanation opposes 'probe' class",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Passages suggest port scanning techniques",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

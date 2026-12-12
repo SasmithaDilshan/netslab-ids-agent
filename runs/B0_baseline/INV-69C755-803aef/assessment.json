@@ -1,0 +1,118 @@
+{
+ "investigation_id": "INV-69C755-803aef",
+ "case_id": "CASE-69C755",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16836,
+  "completion_tokens": 859,
+  "llm_wall_s": 49.059297958156094,
+  "tool_wall_s": 0.2695804169634357,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.425632,
+  "eval_s": 34.789994,
+  "wall_s": 49.396
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows rare connection states and low byte counts, consistent with a DDoS attack, specifically a Slowloris variant.",
+  "key_findings": [
+   {
+    "claim": "Connection state RSTRH is rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Low byte counts and absence of file transfers or HTTP transactions support DDoS attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'ddos' class with significant contributions from rare connection states and low byte counts.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic pattern matches Slowloris DDoS attack characteristics.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "CF-SLOWLORIS-1",
+     "ZEEK-LOG-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probes and scans",
+   "OS fingerprinting"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 49.469,
+  "cpu_seconds_harness_plus_ollama": 97.517,
+  "peak_rss_harness_mb": 199.4,
+  "peak_rss_ollama_mb": 5050.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 487.59,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

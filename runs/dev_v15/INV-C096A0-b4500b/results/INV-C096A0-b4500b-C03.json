@@ -1,0 +1,72 @@
+{
+ "case_id": "DEV-C096A0",
+ "record_ids": [
+  "R949180a18e"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "R949180a18e",
+   "explained_class": "web",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -6.30212,
+   "class_margin": 7.45475,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "http_status_error",
+     "value": 1.0,
+     "contribution": 5.60136,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state",
+     "value": "SF",
+     "contribution": 1.22755,
+     "direction": "supports"
+    },
+    {
+     "feature": "hist_resp_rst",
+     "value": 0,
+     "contribution": 1.16224,
+     "direction": "supports"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 459.0,
+     "contribution": 1.12341,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes_per_pkt",
+     "value": 65.428574,
+     "contribution": 0.73514,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkt_ratio_dst_src",
+     "value": 0.857143,
+     "contribution": 0.48492,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkts_per_sec",
+     "value": 68.389244,
+     "contribution": 0.47083,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 138.0,
+     "contribution": 0.44242,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "sum_supporting": 13.90404,
+   "sum_opposing": -0.14717,
+   "evidence_id": "E3.1"
+  }
+ ]
+}

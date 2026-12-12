@@ -1,0 +1,118 @@
+{
+ "investigation_id": "INV-45E581-970ab8",
+ "case_id": "CASE-45E581",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 22250,
+  "completion_tokens": 923,
+  "llm_wall_s": 56.08404970809352,
+  "tool_wall_s": 0.28598574886564165,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 16.980676999999996,
+  "eval_s": 38.708507,
+  "wall_s": 56.482
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a connection attempt with a short duration and low packet count, which is rare in benign flows. However, the detector's low confidence and the conflicting evidence make this a case of insufficient evidence.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a connection attempt with a short duration and low packet count.",
+    "type": "observation",
+    "evidence_ids": [
+     "E5.1",
+     "E5.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'benign' with a low top score and a small margin.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'benign' class with several features, such as the destination port, connection state, and packet size.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be benign or part of a slowloris DDoS attack, given the long-lived connections and low packet counts.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "NMAP-SCAN-1",
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign activity",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "Detector's low confidence"
+  ],
+  "recommended_response": "Monitor the network for further suspicious activity",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 56.594,
+  "cpu_seconds_harness_plus_ollama": 97.79,
+  "peak_rss_harness_mb": 129.4,
+  "peak_rss_ollama_mb": 4946.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 488.95,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "query": "http traffic with high http_status_error and low files_total_bytes",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "CF-SLOWLORIS-1",
+   "source_title": "Cloudflare Learning Center: Slowloris DDoS attack",
+   "url": "https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/",
+   "bm25_score": 13.284,
+   "text": "Slowloris is a low-and-slow application-layer DoS: the attacker opens many HTTP connections, sends incomplete headers and periodically adds fragments so connections stay open, occupying server threads with little bandwidth. Indicators are long-lived HTTP connections with very few bytes. Mitigations include per-IP connection limits and timeouts.",
+   "evidence_id": "E7.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1499.002-1",
+   "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood",
+   "url": "https://attack.mitre.org/techniques/T1499/002/",
+   "bm25_score": 7.365,
+   "text": "A service exhaustion flood targets a specific network service; an HTTP flood sends large numbers of HTTP requests to overwhelm a web server or application by sheer volume. Detection guidance highlights high-frequency repetitive requests from one or few sources, and excessive inbound HTTP connections causing worker exhaustion.",
+   "evidence_id": "E7.2"
+  }
+ ],
+ "n_hits": 2
+}

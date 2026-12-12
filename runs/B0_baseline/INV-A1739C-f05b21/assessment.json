@@ -1,0 +1,122 @@
+{
+ "investigation_id": "INV-A1739C-f05b21",
+ "case_id": "CASE-A1739C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16182,
+  "completion_tokens": 836,
+  "llm_wall_s": 47.353576249908656,
+  "tool_wall_s": 0.10241554107051343,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.668219999999998,
+  "eval_s": 33.879746,
+  "wall_s": 47.496
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a probe attack, including a single UDP connection attempt to an uncommon port with no replies. The model and explanations strongly support this, and the knowledge retrieved confirms this pattern is consistent with both port scanning and OS fingerprinting techniques.",
+  "key_findings": [
+   {
+    "claim": "Single UDP connection attempt to port 10729 with no replies",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1",
+     "NMAP-OS-1"
+    ]
+   },
+   {
+    "claim": "Detector predicted 'probe' with high confidence",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Model supports 'probe' class with strong evidence",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Traffic consistent with port scanning and OS fingerprinting",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1",
+     "NMAP-OS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign network scan or probe"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "Potential for benign explanations"
+  ],
+  "recommended_response": "Monitor the network for similar activity and consider human review if necessary.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 47.688,
+  "cpu_seconds_harness_plus_ollama": 95.739,
+  "peak_rss_harness_mb": 143.6,
+  "peak_rss_ollama_mb": 4975.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 478.69,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

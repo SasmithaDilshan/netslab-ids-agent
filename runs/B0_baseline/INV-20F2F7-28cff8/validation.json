@@ -1,0 +1,67 @@
+{
+ "investigation_id": "INV-20F2F7-28cff8",
+ "case_id": "CASE-20F2F7",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 6,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 7,
+ "evidence_refs_resolved": 7,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The 'files_total_bytes' and 'duration' values are high, consistent with a Slowloris DDoS attack.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The 'duration' is 7.977945 seconds, which is typical of a Slowloris attack.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The 'conn_state' and 'pkt_ratio_dst_src' features oppose the 'ddos' class, suggesting normal DNS behavior.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model predicts 'ddos' with a high confidence score of 0.667.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The 'files_total_bytes' and 'duration' features support the 'ddos' class, while 'conn_state' and 'pkt_ratio_dst_src' oppose it.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The Zeek documentation states that 'conn_state SF' denotes normal establishment and termination of a connection, which is consistent with the traffic.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

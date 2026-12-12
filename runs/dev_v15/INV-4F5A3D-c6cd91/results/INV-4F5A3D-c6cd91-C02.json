@@ -1,0 +1,26 @@
+{
+ "case_id": "DEV-4F5A3D",
+ "record_ids": [
+  "R43fa03edff"
+ ],
+ "evidence": [
+  {
+   "kind": "prediction",
+   "record_id": "R43fa03edff",
+   "predicted_class": "ddos",
+   "class_scores": {
+    "benign": 0.187412,
+    "dos": 0.163896,
+    "ddos": 0.296494,
+    "probe": 0.030149,
+    "web": 0.051914,
+    "bruteforce": 0.270134
+   },
+   "margin_top2": 0.02636,
+   "runner_up": "bruteforce",
+   "score_type": "softmax probability (uncalibrated)",
+   "model_id": "lgbm-oran-idd-v1@a823fdc85a428596",
+   "evidence_id": "E2.1"
+  }
+ ]
+}

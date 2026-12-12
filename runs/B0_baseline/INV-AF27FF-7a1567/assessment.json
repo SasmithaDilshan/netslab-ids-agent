@@ -1,0 +1,111 @@
+{
+ "investigation_id": "INV-AF27FF-7a1567",
+ "case_id": "CASE-AF27FF",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22108,
+  "completion_tokens": 1356,
+  "llm_wall_s": 69.67405537702143,
+  "tool_wall_s": 0.11440512596163899,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.522102000000002,
+  "eval_s": 55.82194,
+  "wall_s": 69.912
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a brute-force attack, supported by the model's high confidence prediction of 'bruteforce'.",
+  "key_findings": [
+   {
+    "claim": "The traffic involves FTP service on port 21 with connection state SF.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": "service",
+    "value": "ftp",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports 'bruteforce' with strong contributions from 'service', 'dst_port', and 'conn_state'.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic involves FTP service, port 21, connection state SF, and short duration, which are typical of brute-force attacks.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement rate limiting and monitor the traffic for further signs of brute-force activity.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 70.201,
+  "cpu_seconds_harness_plus_ollama": 152.251,
+  "peak_rss_harness_mb": 137.0,
+  "peak_rss_ollama_mb": 4995.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 761.26,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

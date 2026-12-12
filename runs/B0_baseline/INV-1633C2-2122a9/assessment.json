@@ -1,0 +1,123 @@
+{
+ "investigation_id": "INV-1633C2-2122a9",
+ "case_id": "CASE-1633C2",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16460,
+  "completion_tokens": 900,
+  "llm_wall_s": 50.92664741608314,
+  "tool_wall_s": 0.15218796022236347,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.137894,
+  "eval_s": 36.800812,
+  "wall_s": 51.115
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows characteristics of a network scan, but the model's prediction and explanation are uncertain due to low confidence.",
+  "key_findings": [
+   {
+    "claim": "ICMP traffic with unusual `dst_port` and short `duration`",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "CF-SLOWLORIS-1",
+     "T1498.001-3"
+    ]
+   },
+   {
+    "claim": "Model predicts 'probe' with low confidence",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation supports 'probe' due to `dst_port` and `duration`",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 3.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Traffic aligns with network scan characteristics",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "CF-SLOWLORIS-1",
+     "T1498.001-3"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "benign network scan",
+   "low-and-slow DoS attack",
+   "direct network flood"
+  ],
+  "limitations": [
+   "low confidence in model prediction",
+   "insufficient evidence for a definitive decision"
+  ],
+  "recommended_response": "Monitor the network for further suspicious activity and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 51.373,
+  "cpu_seconds_harness_plus_ollama": 101.709,
+  "peak_rss_harness_mb": 130.1,
+  "peak_rss_ollama_mb": 5032.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 508.54,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

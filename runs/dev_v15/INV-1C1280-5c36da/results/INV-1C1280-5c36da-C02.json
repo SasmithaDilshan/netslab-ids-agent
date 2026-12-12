@@ -1,0 +1,26 @@
+{
+ "case_id": "DEV-1C1280",
+ "record_ids": [
+  "R224436c872"
+ ],
+ "evidence": [
+  {
+   "kind": "prediction",
+   "record_id": "R224436c872",
+   "predicted_class": "benign",
+   "class_scores": {
+    "benign": 0.351981,
+    "dos": 0.063273,
+    "ddos": 0.141366,
+    "probe": 0.075095,
+    "web": 0.041985,
+    "bruteforce": 0.326299
+   },
+   "margin_top2": 0.025682,
+   "runner_up": "bruteforce",
+   "score_type": "softmax probability (uncalibrated)",
+   "model_id": "lgbm-oran-idd-v1@a823fdc85a428596",
+   "evidence_id": "E2.1"
+  }
+ ]
+}

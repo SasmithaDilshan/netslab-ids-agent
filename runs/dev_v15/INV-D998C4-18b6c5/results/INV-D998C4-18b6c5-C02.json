@@ -1,0 +1,26 @@
+{
+ "case_id": "DEV-D998C4",
+ "record_ids": [
+  "Rf06e6f977c"
+ ],
+ "evidence": [
+  {
+   "kind": "prediction",
+   "record_id": "Rf06e6f977c",
+   "predicted_class": "ddos",
+   "class_scores": {
+    "benign": 8e-06,
+    "dos": 3.7e-05,
+    "ddos": 0.999949,
+    "probe": 4e-06,
+    "web": 0.0,
+    "bruteforce": 1e-06
+   },
+   "margin_top2": 0.999912,
+   "runner_up": "dos",
+   "score_type": "softmax probability (uncalibrated)",
+   "model_id": "lgbm-oran-idd-v1@a823fdc85a428596",
+   "evidence_id": "E2.1"
+  }
+ ]
+}

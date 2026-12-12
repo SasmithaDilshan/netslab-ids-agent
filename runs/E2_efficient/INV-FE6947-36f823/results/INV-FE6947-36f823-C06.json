@@ -1,0 +1,46 @@
+{
+ "case_id": "CASE-FE6947",
+ "record_ids": [
+  "Rb8708aa49e"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "Rb8708aa49e",
+   "explained_class": "web",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -6.30212,
+   "class_margin": -9.86585,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "http_status_error",
+     "value": 0.0,
+     "contribution": -1.89999,
+     "direction": "opposes"
+    },
+    {
+     "feature": "pkt_ratio_dst_src",
+     "value": 3.146163,
+     "contribution": -1.451,
+     "direction": "opposes"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 7255.0,
+     "contribution": -1.23185,
+     "direction": "opposes"
+    },
+    {
+     "feature": "byte_ratio_dst_src",
+     "value": 23.930738,
+     "contribution": -0.91563,
+     "direction": "opposes"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "evidence_id": "E6.1"
+  }
+ ]
+}

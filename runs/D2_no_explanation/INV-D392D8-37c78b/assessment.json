@@ -1,0 +1,103 @@
+{
+ "investigation_id": "INV-D392D8-37c78b",
+ "case_id": "CASE-D392D8",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16059,
+  "completion_tokens": 736,
+  "llm_wall_s": 42.58482975082006,
+  "tool_wall_s": 0.1577694999286905,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.571856,
+  "eval_s": 29.522154999999998,
+  "wall_s": 42.817
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows rare connection states and packet patterns consistent with a DDoS attack, specifically an ACK flood. The detector is highly confident in its prediction.",
+  "key_findings": [
+   {
+    "claim": "Connection state RSTRH and history Ar are rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'ddos' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection state RSTRH and history Ar are consistent with an ACK flood DDoS attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-ACK-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign network activity with rare connection states and packet patterns."
+  ],
+  "limitations": [
+   "Explain_prediction tool was unavailable, limiting understanding of model reasoning."
+  ],
+  "recommended_response": "Implement rate limiting and packet filtering to mitigate potential DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 43.078,
+  "cpu_seconds_harness_plus_ollama": 84.547,
+  "peak_rss_harness_mb": 214.7,
+  "peak_rss_ollama_mb": 4971.1,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 422.73,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

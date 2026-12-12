@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-2D3194-cf9a9b",
+ "case_id": "DEV-2D3194",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22282,
+  "completion_tokens": 1262,
+  "llm_wall_s": 66.238673041109,
+  "tool_wall_s": 0.43737229192629457,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.832948,
+  "eval_s": 52.022527000000004,
+  "wall_s": 66.901
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The model predicts 'bruteforce' with high confidence, and the traffic shows typical SSH connection behavior. The 'src_bytes_per_pkt' value supports the model's prediction, indicating a potential brute-force attack.",
+  "key_findings": [
+   {
+    "claim": "The traffic is an SSH connection with typical behavior.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The 'src_bytes_per_pkt' value supports the model's prediction of a brute-force attack.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "src_bytes_per_pkt",
+    "value": 167.157898,
+    "direction": "supports",
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "SSH connection with typical behavior",
+   "Brute-force attack with unusual 'src_bytes_per_pkt' value"
+  ],
+  "limitations": [
+   "Single-flow view without timestamps",
+   "Insufficient context for definitive classification"
+  ],
+  "recommended_response": "Implement rate limiting and monitor the connection for further signs of brute-force activity.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 67.218,
+  "cpu_seconds_harness_plus_ollama": 138.787,
+  "peak_rss_harness_mb": 128.7,
+  "peak_rss_ollama_mb": 674.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 693.94,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

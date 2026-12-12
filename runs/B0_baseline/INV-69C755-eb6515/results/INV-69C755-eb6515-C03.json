@@ -1,0 +1,72 @@
+{
+ "case_id": "CASE-69C755",
+ "record_ids": [
+  "R8350496e0d"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "R8350496e0d",
+   "explained_class": "ddos",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -3.77643,
+   "class_margin": 0.69958,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "conn_state",
+     "value": "RSTRH",
+     "contribution": 2.18906,
+     "direction": "supports"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 0.0,
+     "contribution": 0.72505,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes_per_pkt",
+     "value": 26.666666,
+     "contribution": 0.43135,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_port",
+     "value": 80.0,
+     "contribution": 0.23937,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_bytes_per_pkt",
+     "value": 26.666666,
+     "contribution": 0.23286,
+     "direction": "supports"
+    },
+    {
+     "feature": "hist_orig_syn",
+     "value": 0,
+     "contribution": 0.17317,
+     "direction": "supports"
+    },
+    {
+     "feature": "is_file_transfered",
+     "value": 0.0,
+     "contribution": 0.08526,
+     "direction": "supports"
+    },
+    {
+     "feature": "http_trans_depth",
+     "value": 0.0,
+     "contribution": 0.08329,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "sum_supporting": 4.7401,
+   "sum_opposing": -0.2641,
+   "evidence_id": "E3.1"
+  }
+ ]
+}

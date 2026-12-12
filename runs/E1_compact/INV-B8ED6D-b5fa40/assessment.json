@@ -1,0 +1,129 @@
+{
+ "investigation_id": "INV-B8ED6D-b5fa40",
+ "case_id": "CASE-B8ED6D",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15612,
+  "completion_tokens": 1296,
+  "llm_wall_s": 60.08486916590482,
+  "tool_wall_s": 0.11348970816470683,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.110453,
+  "eval_s": 51.584679999,
+  "wall_s": 60.237
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows rare connection states and a high share of connections with the same destination, consistent with a Slowloris DDoS attack. The detector and model support this class.",
+  "key_findings": [
+   {
+    "claim": "Rare connection state 'RSTRH' and absence of file transfers",
+    "type": "model",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "High share of connections with the same destination",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Supports the 'ddos' class with a high score and large margin",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Rare connection state 'RSTRH' and absence of file transfers",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "High share of connections with the same destination",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Dos attack from a single source",
+   "Benign network activity with rare connection states"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "High share of connections with the same destination",
+   "Low distinct source IPs"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate the attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 60.435,
+  "cpu_seconds_harness_plus_ollama": 144.351,
+  "peak_rss_harness_mb": 225.9,
+  "peak_rss_ollama_mb": 4963.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 721.76,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

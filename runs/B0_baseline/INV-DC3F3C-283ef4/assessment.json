@@ -1,0 +1,154 @@
+{
+ "investigation_id": "INV-DC3F3C-283ef4",
+ "case_id": "CASE-DC3F3C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22600,
+  "completion_tokens": 1609,
+  "llm_wall_s": 81.54676958324853,
+  "tool_wall_s": 0.16122645803261548,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.750293,
+  "eval_s": 66.186208,
+  "wall_s": 81.755
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a DoS attack, including low packet and byte counts, a connection state S1, and multiple distinct source IPs. The model and explanation confirm this behavior.",
+  "key_findings": [
+   {
+    "claim": "Low number of packets and bytes",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "src_bytes",
+    "value": 0.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state S1",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "Multiple distinct source IPs",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Low packet and byte counts support DoS",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "Connection state S1 supports DoS",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "Low packet and byte counts support DoS",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "files_total_bytes",
+    "value": 0.0,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "Connection state S1 supports DoS",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Potential benign activity such as a slow HTTP request",
+   "Network scanning or probing"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate potential DoS attacks",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 81.925,
+  "cpu_seconds_harness_plus_ollama": 184.174,
+  "peak_rss_harness_mb": 129.2,
+  "peak_rss_ollama_mb": 4999.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 920.87,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

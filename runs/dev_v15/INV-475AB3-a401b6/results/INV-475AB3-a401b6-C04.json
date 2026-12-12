@@ -1,0 +1,72 @@
+{
+ "case_id": "DEV-475AB3",
+ "record_ids": [
+  "Rb1d3748d20"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "Rb1d3748d20",
+   "explained_class": "ddos",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -3.77643,
+   "class_margin": -0.99843,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "conn_state",
+     "value": "S1",
+     "contribution": 1.809,
+     "direction": "supports"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 0.0,
+     "contribution": 0.75427,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_bytes_per_pkt",
+     "value": 44.57143,
+     "contribution": -0.36066,
+     "direction": "opposes"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 0.0,
+     "contribution": 0.13212,
+     "direction": "supports"
+    },
+    {
+     "feature": "http_trans_depth",
+     "value": 0.0,
+     "contribution": 0.09711,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 0.0,
+     "contribution": 0.09383,
+     "direction": "supports"
+    },
+    {
+     "feature": "service",
+     "value": "-",
+     "contribution": 0.08999,
+     "direction": "supports"
+    },
+    {
+     "feature": "hist_resp_synack",
+     "value": 1,
+     "contribution": 0.08976,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "sum_supporting": 3.46183,
+   "sum_opposing": -0.68383,
+   "evidence_id": "E4.1"
+  }
+ ]
+}

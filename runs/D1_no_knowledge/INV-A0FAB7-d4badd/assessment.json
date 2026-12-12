@@ -1,0 +1,103 @@
+{
+ "investigation_id": "INV-A0FAB7-d4badd",
+ "case_id": "CASE-A0FAB7",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16004,
+  "completion_tokens": 656,
+  "llm_wall_s": 37.68752750114072,
+  "tool_wall_s": 0.187699499190785,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 10.459340000000001,
+  "eval_s": 27.01683,
+  "wall_s": 37.912
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a DoS attack, with high packet ratio and S0 connection state. The model is very confident in this classification.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a high packet ratio and S0 connection state.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": "pkt_ratio_dst_src",
+    "value": 0.02439,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts a 'dos' attack with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'dos' class with features like duration, connection state, and packet ratio.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "Benign traffic to a web server with high packet ratio could be legitimate.",
+   "The traffic could be a probe or scan activity."
+  ],
+  "limitations": [
+   "Knowledge retrieval tool is unavailable.",
+   "Single-flow view without timestamps."
+  ],
+  "recommended_response": "Implement rate limiting and monitoring for the affected service.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 38.049,
+  "cpu_seconds_harness_plus_ollama": 64.672,
+  "peak_rss_harness_mb": 185.2,
+  "peak_rss_ollama_mb": 4910.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 323.36,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

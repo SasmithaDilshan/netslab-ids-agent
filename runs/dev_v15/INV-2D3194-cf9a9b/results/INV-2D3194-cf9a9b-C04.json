@@ -1,0 +1,33 @@
+{
+ "query": "SSH connection with unusual src_bytes_per_pkt",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "CF-SLOWLORIS-1",
+   "source_title": "Cloudflare Learning Center: Slowloris DDoS attack",
+   "url": "https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/",
+   "bm25_score": 7.098,
+   "text": "Slowloris is a low-and-slow application-layer DoS: the attacker opens many HTTP connections, sends incomplete headers and periodically adds fragments so connections stay open, occupying server threads with little bandwidth. Indicators are long-lived HTTP connections with very few bytes. Mitigations include per-IP connection limits and timeouts.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-LOG-1",
+   "source_title": "Zeek documentation: conn.log",
+   "url": "https://docs.zeek.org/en/master/logs/conn.html",
+   "bm25_score": 4.887,
+   "text": "In conn.log, orig_bytes counts application-layer payload bytes sent by the originator, whereas orig_ip_bytes counts all IP-level bytes including headers; a flow can therefore have orig_bytes of 0 yet non-zero orig_ip_bytes when only control packets (e.g. SYN or ACK) were sent.",
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1110.001-1",
+   "source_title": "MITRE ATT&CK T1110.001 Brute Force: Password Guessing",
+   "url": "https://attack.mitre.org/techniques/T1110/001/",
+   "bm25_score": 4.122,
+   "text": "Password guessing systematically tries common passwords against accounts on remotely accessible services such as SSH (22/tcp) and FTP (21/tcp). It appears as repeated authentication attempts and failures from one or a few sources over time; mitigations include lockout thresholds, MFA and conditional access.",
+   "evidence_id": "E4.3"
+  }
+ ],
+ "n_hits": 3
+}

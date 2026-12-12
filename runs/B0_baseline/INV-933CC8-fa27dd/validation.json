@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-933CC8-fa27dd",
+ "case_id": "CASE-933CC8",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 5,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 5,
+ "evidence_refs_resolved": 5,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "Single connection attempt rejected (REJ) with very short duration and minimal packet exchange.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "High model confidence in 'bruteforce' class with significant contributions from 'dst_port', 'src_ip_bytes', and 'src_bytes_per_pkt'.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Supports 'bruteforce' class with contributions from 'dst_port', 'src_ip_bytes', and 'src_bytes_per_pkt'.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Knowledge of slowloris DDoS attack aligns with the traffic pattern.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

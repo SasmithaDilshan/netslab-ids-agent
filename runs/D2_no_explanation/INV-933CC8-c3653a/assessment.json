@@ -1,0 +1,105 @@
+{
+ "investigation_id": "INV-933CC8-c3653a",
+ "case_id": "CASE-933CC8",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 20295,
+  "completion_tokens": 987,
+  "llm_wall_s": 53.790392918046564,
+  "tool_wall_s": 0.08189258293714374,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.002455999999999,
+  "eval_s": 40.040459,
+  "wall_s": 53.907
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows a single connection attempt rejected with minimal packet exchange, consistent with a Slowloris DDoS attack. The detector predicts 'bruteforce' with high confidence.",
+  "key_findings": [
+   {
+    "claim": "Connection attempt rejected with minimal packet exchange.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Detector predicts 'bruteforce' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection attempt rejected with minimal packet exchange is consistent with a Slowloris DDoS attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Probing or scanning activity",
+   "Benign network testing"
+  ],
+  "limitations": [
+   "Explanation of prediction unavailable",
+   "Single flow view"
+  ],
+  "recommended_response": "Monitor the network for similar activities and consider implementing per-IP connection limits and timeouts as a mitigation.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 54.204,
+  "cpu_seconds_harness_plus_ollama": 110.626,
+  "peak_rss_harness_mb": 145.3,
+  "peak_rss_ollama_mb": 4943.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 553.13,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

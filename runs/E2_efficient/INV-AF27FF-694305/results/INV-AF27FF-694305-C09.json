@@ -1,0 +1,46 @@
+{
+ "case_id": "CASE-AF27FF",
+ "record_ids": [
+  "R466e62412a"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "R466e62412a",
+   "explained_class": "bruteforce",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -8.24438,
+   "class_margin": 5.54205,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "service",
+     "value": "ftp",
+     "contribution": 6.8388,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_port",
+     "value": 21.0,
+     "contribution": 1.07034,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state",
+     "value": "SF",
+     "contribution": 0.93417,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkts_per_sec",
+     "value": 4.980037,
+     "contribution": 0.83096,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "evidence_id": "E9.1"
+  }
+ ]
+}

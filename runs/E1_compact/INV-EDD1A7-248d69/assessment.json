@@ -1,0 +1,115 @@
+{
+ "investigation_id": "INV-EDD1A7-248d69",
+ "case_id": "CASE-EDD1A7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11780,
+  "completion_tokens": 956,
+  "llm_wall_s": 46.15305808314588,
+  "tool_wall_s": 0.07978233392350376,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 5.998857999,
+  "eval_s": 37.85964,
+  "wall_s": 46.318
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "web",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows typical benign HTTP GET requests with a depth of 6, normal connection states, and typical packet sizes. The detector is highly confident in the 'benign' class, and the model explanations do not strongly support the web class.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical benign HTTP GET requests with a depth of 6.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "http_trans_depth",
+    "value": 6,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector is highly confident in the 'benign' class.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the web class with features like 'http_status_error' and 'conn_state', but these are not strong indicators of a web attack.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic patterns are consistent with benign HTTP requests.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1499.002-1",
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "web attack with SQL injection or XSS",
+   "OS fingerprinting"
+  ],
+  "limitations": [
+   "single-flow view",
+   "no timestamps"
+  ],
+  "recommended_response": "Monitor the traffic for any unusual activity and perform a human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 46.567,
+  "cpu_seconds_harness_plus_ollama": 91.519,
+  "peak_rss_harness_mb": 154.4,
+  "peak_rss_ollama_mb": 5116.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 457.6,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

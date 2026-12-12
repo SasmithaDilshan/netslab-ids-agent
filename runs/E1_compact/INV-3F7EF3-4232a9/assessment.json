@@ -1,0 +1,129 @@
+{
+ "investigation_id": "INV-3F7EF3-4232a9",
+ "case_id": "CASE-3F7EF3",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15924,
+  "completion_tokens": 1396,
+  "llm_wall_s": 62.786636791191995,
+  "tool_wall_s": 0.13354912505019456,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.0003139999999995,
+  "eval_s": 55.534976,
+  "wall_s": 62.971
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows an HTTP request with an error status code, which is rare in benign flows, and the model is very confident this is a web attack. The peer context indicates a high number of connections from different sources, which could suggest a probe or scan.",
+  "key_findings": [
+   {
+    "claim": "HTTP request with error status code",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "http_status_error",
+    "value": 1,
+    "direction": "supports",
+    "passage_ids": [
+     "T1499.002-1"
+    ]
+   },
+   {
+    "claim": "High number of connections from different sources",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": "distinct_src_ips",
+    "value": 5,
+    "direction": "supports",
+    "passage_ids": [
+     "T1499.002-1"
+    ]
+   },
+   {
+    "claim": "Model prediction: web attack",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Supports web attack: HTTP error status code, normal connection state",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": [
+     "T1499.002-1"
+    ]
+   },
+   {
+    "claim": "Connection state 'SF' is normal establishment and termination",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "probe or scan"
+  ],
+  "limitations": [
+   "peer context suggests probe or scan"
+  ],
+  "recommended_response": "Implement rate limiting and monitoring for HTTP requests to the web server.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 63.065,
+  "cpu_seconds_harness_plus_ollama": 155.809,
+  "peak_rss_harness_mb": 227.5,
+  "peak_rss_ollama_mb": 4940.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 779.04,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

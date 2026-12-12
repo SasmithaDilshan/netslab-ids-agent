@@ -1,0 +1,114 @@
+{
+ "investigation_id": "INV-4C109E-96efe5",
+ "case_id": "CASE-4C109E",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15651,
+  "completion_tokens": 1578,
+  "llm_wall_s": 71.50762279087212,
+  "tool_wall_s": 0.19074816710781306,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.78565,
+  "eval_s": 63.108172,
+  "wall_s": 71.814
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a short-lived TCP connection with SYN and SYN-ACK exchanges, which is unusual for DDoS attacks. However, the detector is highly confident that this is a DDoS attack, indicating a potential DDoS attempt.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a short-lived TCP connection with SYN and SYN-ACK exchanges.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector is highly confident that this is a DDoS attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection's short duration and lack of termination are unusual for DDoS attacks.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The knowledge suggests that such connections can occur in DDoS attacks, but the pattern is not clear.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "RFC4987-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign HTTP request.",
+   "The traffic could be a short-lived DDoS attack, but the lack of termination is unusual."
+  ],
+  "limitations": [
+   "The connection's short duration and lack of termination are unusual for DDoS attacks."
+  ],
+  "recommended_response": "Monitor the connection and the network for any unusual activity.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 71.979,
+  "cpu_seconds_harness_plus_ollama": 174.342,
+  "peak_rss_harness_mb": 201.0,
+  "peak_rss_ollama_mb": 4927.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 871.71,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

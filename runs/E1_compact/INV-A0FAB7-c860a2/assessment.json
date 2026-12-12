@@ -1,0 +1,123 @@
+{
+ "investigation_id": "INV-A0FAB7-c860a2",
+ "case_id": "CASE-A0FAB7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 14957,
+  "completion_tokens": 1253,
+  "llm_wall_s": 56.23610575101338,
+  "tool_wall_s": 0.183073082822375,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.3197470000000004,
+  "eval_s": 49.689651,
+  "wall_s": 56.453
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a connection attempt with no reply and a long duration, consistent with a DoS attack. The model and explanation support this, and the knowledge confirms the meaning of the connection state.",
+  "key_findings": [
+   {
+    "claim": "Connection state 'S0' indicates a connection attempt with no reply.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E4.1"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-1"
+    ]
+   },
+   {
+    "claim": "The model predicts a DoS attack with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The long duration of 53 seconds supports the DoS attack hypothesis.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "duration",
+    "value": "53.03514",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection state 'S0' is supported by the model and knowledge.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-1"
+    ]
+   },
+   {
+    "claim": "Connection state 'S0' means a connection attempt seen, no reply.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement rate limiting and monitoring for the affected service.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 56.521,
+  "cpu_seconds_harness_plus_ollama": 137.993,
+  "peak_rss_harness_mb": 185.1,
+  "peak_rss_ollama_mb": 4906.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 689.97,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "investigation_id": "INV-369BF7-a1033a",
+ "case_id": "CASE-369BF7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16489,
+  "completion_tokens": 758,
+  "llm_wall_s": 46.75435295607895,
+  "tool_wall_s": 0.17336308187805116,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.310455999999999,
+  "eval_s": 33.176493,
+  "wall_s": 47.007
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows typical benign behavior, but the model's explanation includes some opposing contributions. The knowledge suggests slowloris attacks, but the detector's prediction is weak.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical benign behavior.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the benign class with several features.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation includes opposing contributions.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The knowledge suggests slowloris attacks.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "CF-SLOWLORIS-1",
+     "T1498.001-3"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign traffic",
+   "Slowloris attack"
+  ],
+  "limitations": [
+   "Detector prediction is weak (score < 0.6)",
+   "Traffic looks benign-typical",
+   "Insufficient context for a definitive decision"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 47.213,
+  "cpu_seconds_harness_plus_ollama": 78.914,
+  "peak_rss_harness_mb": 130.4,
+  "peak_rss_ollama_mb": 4985.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 394.57,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

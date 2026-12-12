@@ -1,0 +1,24 @@
+{
+ "query": "Single UDP connection with normal connection state and no HTTP errors",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-2",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 12.038,
+   "text": "conn_state SF denotes normal establishment and termination of a connection, with byte counts. S1 means established but not terminated. S2/S3 mean established with a close attempt from originator/responder that got no reply. RSTO and RSTR mean an established connection aborted by an originator or responder reset.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-1",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 7.409,
+   "text": "conn_state S0 means Zeek saw a connection attempt (an originator SYN) but no reply at all from the responder. REJ means the attempt was rejected (the responder answered with a reset). OTH means no SYN was observed, only midstream packets.",
+   "evidence_id": "E4.2"
+  }
+ ],
+ "n_hits": 2
+}

@@ -1,0 +1,108 @@
+{
+ "investigation_id": "INV-B8ED6D-7fdb0b",
+ "case_id": "CASE-B8ED6D",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22400,
+  "completion_tokens": 1451,
+  "llm_wall_s": 74.39902620797511,
+  "tool_wall_s": 0.15960766724310815,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.668747000000002,
+  "eval_s": 60.404876,
+  "wall_s": 74.729
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows rare patterns such as RSTRH connection state and minimal packet count, which are consistent with a DDoS attack. The model is very confident in the DDoS class, and the explanation supports this class.",
+  "key_findings": [
+   {
+    "claim": "The connection state RSTRH and minimal packet count are rare in benign activity.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model is very confident in DDoS with a top score of 0.913593 and a large margin of 0.830227.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic shows patterns that are consistent with a DDoS attack, such as RSTRH connection state and minimal packet count.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1"
+    ]
+   },
+   {
+    "claim": "The model supports the DDoS class with a large margin, indicating that the traffic is likely a DDoS attack.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement DDoS mitigation strategies and monitor the network for further signs of an attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 74.996,
+  "cpu_seconds_harness_plus_ollama": 160.05,
+  "peak_rss_harness_mb": 198.8,
+  "peak_rss_ollama_mb": 4939.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 800.25,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

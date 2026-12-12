@@ -1,0 +1,115 @@
+{
+ "investigation_id": "INV-E590B8-07a4c9",
+ "case_id": "CASE-E590B8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11469,
+  "completion_tokens": 957,
+  "llm_wall_s": 45.1087988759391,
+  "tool_wall_s": 0.18274649826344103,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 5.739667999,
+  "eval_s": 37.698094,
+  "wall_s": 45.374
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a single UDP connection attempt with no replies, typical of benign traffic. The model is uncertain, and the explanation is mixed. Further human review is recommended.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a single UDP connection attempt with no replies.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with low confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation supports 'ddos' but is opposed by the connection state 'S0'.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "The knowledge indicates that direct network floods can be detected by unusually high-rate traffic to a single destination, but this case does not match that pattern.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "T1498.001-3"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign traffic",
+   "Probing or scanning"
+  ],
+  "limitations": [
+   "The model is uncertain with a low confidence score and a small margin.",
+   "The traffic shows a single UDP connection attempt with no replies, which is typical of benign traffic."
+  ],
+  "recommended_response": "Monitor the traffic and perform a human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 45.647,
+  "cpu_seconds_harness_plus_ollama": 106.228,
+  "peak_rss_harness_mb": 183.8,
+  "peak_rss_ollama_mb": 4987.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 531.14,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

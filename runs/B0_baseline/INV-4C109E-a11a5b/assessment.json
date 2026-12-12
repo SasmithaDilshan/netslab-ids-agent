@@ -1,0 +1,122 @@
+{
+ "investigation_id": "INV-4C109E-a11a5b",
+ "case_id": "CASE-4C109E",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16797,
+  "completion_tokens": 947,
+  "llm_wall_s": 51.6060416669352,
+  "tool_wall_s": 0.31915229198057204,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.556239,
+  "eval_s": 38.729436,
+  "wall_s": 52.045
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The detector predicts 'ddos' with high confidence, supported by the model's explanation. However, the traffic shows typical benign HTTP request behavior, which could indicate a false positive.",
+  "key_findings": [
+   {
+    "claim": "The connection state is 'S1' with a SYN-ACK response.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-4"
+    ]
+   },
+   {
+    "claim": "The detector predicts 'ddos' with a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'ddos' class due to the connection state and SYN-ACK response.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be consistent with a slowloris DDoS attack or a TCP SYN scan.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-4",
+     "CF-SLOWLORIS-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "benign HTTP request",
+   "slowloris DDoS attack",
+   "TCP SYN scan"
+  ],
+  "limitations": [
+   "detector confidence high but traffic shows benign behavior",
+   "single-flow view",
+   "no timestamps"
+  ],
+  "recommended_response": "Monitor the network for similar behavior and consider adjusting the detector's threshold.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 52.307,
+  "cpu_seconds_harness_plus_ollama": 104.492,
+  "peak_rss_harness_mb": 141.0,
+  "peak_rss_ollama_mb": 4910.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 522.46,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-80E6D6-20a0b2",
+ "case_id": "CASE-80E6D6",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21210,
+  "completion_tokens": 1194,
+  "llm_wall_s": 60.733757251058705,
+  "tool_wall_s": 0.14710070902947336,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.876477,
+  "eval_s": 48.542337999,
+  "wall_s": 60.956
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The detector predicts 'bruteforce' with high confidence, and the traffic shows unusual fields like 'service' and 'history', which are rare in benign traffic.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows an FTP connection with a short duration and unusual fields like 'service' and 'history'.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'bruteforce' class with strong contributions from fields like 'service', 'dst_port', and 'conn_state'.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "benign activity",
+   "scanning or probing"
+  ],
+  "limitations": [
+   "knowledge retrieval tool unavailable"
+  ],
+  "recommended_response": "Initiate a brute-force attack investigation and monitor the network for similar activities.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 61.103,
+  "cpu_seconds_harness_plus_ollama": 136.957,
+  "peak_rss_harness_mb": 132.2,
+  "peak_rss_ollama_mb": 4957.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 684.78,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

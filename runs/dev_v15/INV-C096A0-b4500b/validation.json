@@ -1,0 +1,61 @@
+{
+ "investigation_id": "INV-C096A0-b4500b",
+ "case_id": "DEV-C096A0",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 5,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The HTTP status error is rare in benign traffic.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model predicts 'web' with high confidence.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The 'SF' connection state is normal, but could be used in DDoS attacks.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The slowloris DDoS attack and service exhaustion flood could explain the unusual patterns.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The HTTP status error and 'SF' connection state support the 'web' class prediction.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

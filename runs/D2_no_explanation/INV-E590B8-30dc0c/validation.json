@@ -1,0 +1,52 @@
+{
+ "investigation_id": "INV-E590B8-30dc0c",
+ "case_id": "CASE-E590B8",
+ "status": "incomplete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": false,
+ "missing_required_tools": [
+  "explain_prediction"
+ ],
+ "n_tool_calls": 5,
+ "n_failed_tool_calls": 2,
+ "n_cached_tool_calls": 0,
+ "n_findings": 3,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 7,
+ "evidence_refs_resolved": 7,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": false,
+  "cautious_outcome": true,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "Short-lived UDP connection with low byte counts",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Model predicts 'bruteforce' with moderate confidence",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Traffic pattern consistent with Slowloris DDoS attack or network scan",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": false
+}

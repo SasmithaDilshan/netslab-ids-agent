@@ -1,0 +1,99 @@
+{
+ "investigation_id": "INV-DF558C-a4508d",
+ "case_id": "CASE-DF558C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 11,
+  "tool_calls": 10,
+  "prompt_tokens": 38643,
+  "completion_tokens": 1847,
+  "llm_wall_s": 24.89698616717942,
+  "tool_wall_s": 0.03463550109881908,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 3.177423,
+  "eval_s": 21.445757,
+  "wall_s": 24.973
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The flow record and peer context indicate a normal connection with established state and no unusual patterns. The run_detector tool predicts the case as 'bruteforce', with a high confidence score and positive contributions from several features. The TreeSHAP explanation supports the 'bruteforce' class, and the MITRE ATT&CK passage provides context on password guessing techniques. The traffic is consistent with typical brute force attacks.",
+  "key_findings": [
+   {
+    "claim": "The flow record shows a normal connection with established state and no unusual patterns.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ]
+   },
+   {
+    "claim": "The run_detector tool predicts the case as 'bruteforce', with a high confidence score and positive contributions from several features.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ]
+   },
+   {
+    "claim": "The TreeSHAP explanation supports the 'bruteforce' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ]
+   },
+   {
+    "claim": "The MITRE ATT&CK passage provides context on password guessing techniques.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic is consistent with typical brute force attacks.",
+   "The run_detector tool predicts the case as 'bruteforce', with a high confidence score and positive contributions from several features.",
+   "The flow record and peer context indicate a normal connection with established state and no unusual patterns."
+  ],
+  "limitations": [
+   "The explanation for the 'bruteforce' class remains the same as the previous calls.",
+   "The contributions are positive, indicating that the features 'dst_port', 'conn_state', 'src_bytes_per_pkt', and 'dst_bytes' are favorable to the 'bruteforce' class.",
+   "The model's margin for the 'bruteforce' class is -0.53583, which is above the threshold of 0.2, suggesting a high confidence in the prediction."
+  ],
+  "recommended_response": "The case is an attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:1.5b-instruct",
+ "resources": {
+  "wall_s": 25.111,
+  "cpu_seconds_harness_plus_ollama": 120.366,
+  "peak_rss_harness_mb": 170.6,
+  "peak_rss_ollama_mb": 1451.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:1.5b-instruct",
+    "size_mb": 1231.2,
+    "size_vram_mb": 1231.2
+   }
+  ],
+  "energy_modelled_j": 601.83,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "case_id": "CASE-1633C2",
+ "record_ids": [
+  "R4561f4ba0a"
+ ],
+ "evidence": [
+  {
+   "kind": "observation",
+   "record_id": "R4561f4ba0a",
+   "values": {
+    "proto": "icmp",
+    "service": "-",
+    "conn_state": "OTH",
+    "history": "-",
+    "duration": 1e-06,
+    "src_bytes": 120.0,
+    "dst_bytes": 0.0,
+    "src_pkts": 2,
+    "dst_pkts": 0,
+    "src_ip_bytes": 176,
+    "dst_ip_bytes": 0,
+    "dst_port": 3,
+    "http_trans_depth": 0,
+    "is_GET_mthd": 0,
+    "http_status_error": 0,
+    "files_total_bytes": 0.0
+   },
+   "conn_state_meaning": "no SYN seen, just midstream traffic",
+   "history_decoded": null,
+   "semantics_source": "Zeek Conn::Info documentation",
+   "evidence_id": "E1.1"
+  },
+  {
+   "kind": "benign_comparison",
+   "record_id": "R4561f4ba0a",
+   "reference": "train-split benign flows (n=119924)",
+   "comparisons": [
+    {
+     "field": "proto",
+     "value": "icmp",
+     "benign_frequency": 0.00409,
+     "rare_in_benign": true
+    },
+    {
+     "field": "conn_state",
+     "value": "OTH",
+     "benign_frequency": 0.00873,
+     "rare_in_benign": true
+    },
+    {
+     "field": "history",
+     "value": "-",
+     "benign_frequency": 0.00446,
+     "rare_in_benign": true
+    },
+    {
+     "field": "dst_port",
+     "value": 3,
+     "benign_median": 80.0,
+     "benign_p05_p95": [
+      53.0,
+      5353.0
+     ],
+     "position": "<p01",
+     "outside_benign_p01_p99": true
+    }
+   ],
+   "evidence_id": "E1.2"
+  },
+  {
+   "kind": "peer_context",
+   "record_id": "R4561f4ba0a",
+   "window": "held-out flows with same dst_ip, dst_port, proto (no timestamps in dataset)",
+   "n_peer_flows": 1,
+   "distinct_src_ips": 1,
+   "same_src_ip_share": 1.0,
+   "top_conn_states": {
+    "OTH": 1.0
+   },
+   "median_src_pkts": 2.0,
+   "evidence_id": "E1.3"
+  }
+ ]
+}

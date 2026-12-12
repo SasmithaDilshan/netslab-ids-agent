@@ -1,0 +1,114 @@
+{
+ "investigation_id": "INV-20F2F7-7744d5",
+ "case_id": "CASE-20F2F7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15297,
+  "completion_tokens": 1188,
+  "llm_wall_s": 55.13085379102267,
+  "tool_wall_s": 0.11425883381161839,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.582737999999999,
+  "eval_s": 47.015707000000006,
+  "wall_s": 55.33
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a slowloris DDoS attack, including long-lived connections and minimal payload. The model and explanation confirm this behavior.",
+  "key_findings": [
+   {
+    "claim": "The 'ddos' class is supported by the model and explanation.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1",
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "ZEEK-LOG-1"
+    ]
+   },
+   {
+    "claim": "The traffic has long duration and minimal payload, consistent with slowloris DDoS.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'ddos' class based on long duration and minimal payload.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic matches the behavior described in the slowloris DDoS attack documentation.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "ZEEK-LOG-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate the attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 55.45,
+  "cpu_seconds_harness_plus_ollama": 132.912,
+  "peak_rss_harness_mb": 188.7,
+  "peak_rss_ollama_mb": 4977.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 664.56,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

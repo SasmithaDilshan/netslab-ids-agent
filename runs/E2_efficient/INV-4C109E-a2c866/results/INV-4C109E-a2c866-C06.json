@@ -1,0 +1,24 @@
+{
+ "query": "web traffic patterns",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1190-1",
+   "source_title": "MITRE ATT&CK T1190 Exploit Public-Facing Application",
+   "url": "https://attack.mitre.org/techniques/T1190/",
+   "bm25_score": 2.367,
+   "text": "Exploitation of public-facing applications, including web applications and databases, is an initial-access technique; SQL injection is a common method. Detection correlates suspicious requests with spikes of HTTP 4xx/5xx errors or WAF blocks, followed by abnormal process or egress activity.",
+   "evidence_id": "E6.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1498.001-2",
+   "source_title": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood",
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "bm25_score": 2.294,
+   "text": "Distributed floods commonly use botnets; in large ones each host may contribute little traffic while the aggregate saturates the target, which makes attack traffic hard to separate from legitimate clients. Many contributing sources is therefore a characteristic of DDoS as opposed to single-source DoS.",
+   "evidence_id": "E6.2"
+  }
+ ],
+ "n_hits": 2
+}

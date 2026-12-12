@@ -1,0 +1,111 @@
+{
+ "investigation_id": "INV-3F7EF3-0f030f",
+ "case_id": "CASE-3F7EF3",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15907,
+  "completion_tokens": 1375,
+  "llm_wall_s": 63.45984579215292,
+  "tool_wall_s": 0.15890191798098385,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.029002,
+  "eval_s": 54.937464000000006,
+  "wall_s": 63.699
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows an HTTP request with an error status code, which is rare in benign flows. The model is very confident that this is a 'web' attack, and the explanation supports this. The knowledge retrieved from MITRE ATT&CK T1499.002 further confirms this as a potential web attack.",
+  "key_findings": [
+   {
+    "claim": "HTTP request with error status code is rare in benign flows.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "http_status_error",
+    "value": 1,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The model is very confident that this is a 'web' attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The presence of an HTTP error status code supports the 'web' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "http_status_error",
+    "value": 1.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic aligns with the description of an HTTP flood in MITRE ATT&CK T1499.002.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1499.002-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign probe or scan with a high number of connections from different sources."
+  ],
+  "limitations": [
+   "Peer context suggests a high number of connections from different sources, which could indicate a benign probe or scan."
+  ],
+  "recommended_response": "Monitor the traffic and consider rate limiting or blocking the source IP addresses if the behavior persists.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 63.946,
+  "cpu_seconds_harness_plus_ollama": 153.381,
+  "peak_rss_harness_mb": 204.2,
+  "peak_rss_ollama_mb": 4914.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 766.91,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

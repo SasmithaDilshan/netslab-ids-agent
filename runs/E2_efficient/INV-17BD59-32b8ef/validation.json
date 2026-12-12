@@ -1,0 +1,36 @@
+{
+ "investigation_id": "INV-17BD59-32b8ef",
+ "case_id": "CASE-17BD59",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 6,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 2,
+ "n_findings": 1,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 1.0,
+ "evidence_refs_cited": 0,
+ "evidence_refs_resolved": 0,
+ "evidence_resolution_rate": null,
+ "finding_type_coverage": [
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The flow record shows high transfer of bytes from the destination and low transfer from the source.",
+   "type": "observation",
+   "problems": [
+    "no_evidence_cited"
+   ],
+   "supported": false
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,118 @@
+{
+ "investigation_id": "INV-4C109E-f97b2c",
+ "case_id": "CASE-4C109E",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22293,
+  "completion_tokens": 1608,
+  "llm_wall_s": 81.59321970981546,
+  "tool_wall_s": 0.18638408393599093,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.263832,
+  "eval_s": 66.509701,
+  "wall_s": 81.871
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The detector predicts 'ddos' with high confidence, and the model's explanation supports this class. The traffic shows typical benign behavior, but the detector's prediction is strong enough to override the observed behavior.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical benign behavior with small packet counts and no unusual byte counts.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'ddos' with a high score of 0.99997 and a large margin of 0.99995.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model's explanation supports the 'ddos' class, with the highest contributions coming from features like 'conn_state', 'files_total_bytes', and 'src_bytes_per_pkt'.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be benign HTTP requests or network service discovery, which are not typical of DDoS attacks.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "T1046-1",
+     "OWASP-SQLI-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP requests",
+   "Network service discovery"
+  ],
+  "limitations": [
+   "The detector's prediction conflicts with the observed benign behavior.",
+   "The traffic could be benign HTTP requests or network service discovery, which are not typical of DDoS attacks."
+  ],
+  "recommended_response": "Implement mitigation strategies for DDoS attacks and monitor the traffic.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 81.913,
+  "cpu_seconds_harness_plus_ollama": 168.705,
+  "peak_rss_harness_mb": 197.1,
+  "peak_rss_ollama_mb": 5002.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 843.52,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-B8ED6D-3e0d32",
+ "case_id": "CASE-B8ED6D",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "Rare connection states (RSTRH) and low file sizes observed.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "High score and large margin from the model predict 'ddos'.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Explanation supports 'ddos' with significant contributions from rare connection states and low file sizes.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Knowledge confirms slowloris and ACK flood attacks involve unusual connection states and low file sizes.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

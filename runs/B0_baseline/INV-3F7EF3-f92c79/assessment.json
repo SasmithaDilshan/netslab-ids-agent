@@ -1,0 +1,115 @@
+{
+ "investigation_id": "INV-3F7EF3-f92c79",
+ "case_id": "CASE-3F7EF3",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16907,
+  "completion_tokens": 866,
+  "llm_wall_s": 48.06025266693905,
+  "tool_wall_s": 0.1449160430347547,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.664756,
+  "eval_s": 35.172424,
+  "wall_s": 48.33
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows typical web attack patterns, with a high confidence from the model that this is a 'web' attack. The HTTP status error and rare fields suggest a more complex scenario.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical HTTP request patterns.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model is very confident that this is a 'web' attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The HTTP status error and rare fields support the 'web' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "http_status_error",
+    "value": 1.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The presence of HTTP status errors and rare fields could indicate a more complex scenario.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1499.002-1",
+     "OWASP-XSS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign HTTP request with an error.",
+   "The rare fields could be due to a misconfiguration or testing."
+  ],
+  "limitations": [
+   "The single-flow view may not capture the full context.",
+   "The model's confidence does not necessarily reflect the real-world scenario."
+  ],
+  "recommended_response": "Monitor the traffic and consider additional context before taking action.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 48.608,
+  "cpu_seconds_harness_plus_ollama": 97.281,
+  "peak_rss_harness_mb": 205.4,
+  "peak_rss_ollama_mb": 4984.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 486.4,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

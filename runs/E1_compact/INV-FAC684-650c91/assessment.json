@@ -1,0 +1,109 @@
+{
+ "investigation_id": "INV-FAC684-650c91",
+ "case_id": "CASE-FAC684",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 6,
+  "prompt_tokens": 18380,
+  "completion_tokens": 930,
+  "llm_wall_s": 44.6595109179616,
+  "tool_wall_s": 0.12326179107185453,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.477617,
+  "eval_s": 36.871415,
+  "wall_s": 44.856
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a connection attempt to port 80 with no replies, consistent with a DoS attack. The model and knowledge confirm this pattern.",
+  "key_findings": [
+   {
+    "claim": "Connection attempt to port 80 with no replies.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "High confidence from the model.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state S0 supports DoS attack.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection attempt to port 80 with no replies is consistent with DoS attack patterns.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E6.1",
+     "E6.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "ZEEK-CONN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement rate limiting and consider blocking the source IP.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 45.027,
+  "cpu_seconds_harness_plus_ollama": 100.188,
+  "peak_rss_harness_mb": 181.2,
+  "peak_rss_ollama_mb": 4928.3,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 500.94,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

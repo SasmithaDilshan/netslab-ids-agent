@@ -1,0 +1,67 @@
+{
+ "investigation_id": "INV-4C109E-a2c866",
+ "case_id": "CASE-4C109E",
+ "run_label": "standard",
+ "status": "budget_exhausted",
+ "stop_reason": {
+  "llm_calls_left": 2,
+  "tool_calls_left": 0,
+  "tokens_left": -4136,
+  "seconds_left": 286.28880495904014
+ },
+ "assessment_generated_by": "harness_fallback",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 12,
+  "tool_calls": 10,
+  "prompt_tokens": 43294,
+  "completion_tokens": 842,
+  "llm_wall_s": 13.490347836283036,
+  "tool_wall_s": 0.1855134576326236,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 3.641047,
+  "eval_s": 9.520996,
+  "wall_s": 13.711
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "Investigation ended without an agent assessment (budget_exhausted).",
+  "key_findings": [],
+  "alternative_explanations": [],
+  "limitations": [
+   "investigation stopped: budget_exhausted"
+  ],
+  "recommended_response": "Escalate to a human analyst.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:1.5b-instruct",
+ "resources": {
+  "wall_s": 13.899,
+  "cpu_seconds_harness_plus_ollama": 54.969,
+  "peak_rss_harness_mb": 230.2,
+  "peak_rss_ollama_mb": 1450.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:1.5b-instruct",
+    "size_mb": 1231.2,
+    "size_vram_mb": 1231.2
+   }
+  ],
+  "energy_modelled_j": 274.85,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

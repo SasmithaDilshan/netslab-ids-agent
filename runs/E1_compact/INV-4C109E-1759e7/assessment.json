@@ -1,0 +1,117 @@
+{
+ "investigation_id": "INV-4C109E-1759e7",
+ "case_id": "CASE-4C109E",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15836,
+  "completion_tokens": 1825,
+  "llm_wall_s": 81.0222963342676,
+  "tool_wall_s": 0.13021254213526845,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.659182,
+  "eval_s": 73.145322,
+  "wall_s": 81.239
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The model predicts 'ddos' with a high confidence score of 0.99997, and the explanation attributes the high score to the connection state being 'S1', which is common for DDoS attacks. Knowledge passages suggest that short-lived connections with one or two packets are typical of TCP SYN scans and Slowloris DDoS attacks, which aligns with the traffic in this case.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a short-lived TCP connection with SYN and SYN-ACK exchanges, typical of benign HTTP requests.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'ddos' with a high confidence score of 0.99997 and a large margin of 0.99995.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation attributes the high 'ddos' score to the connection state being 'S1', which is a typical state for DDoS attacks.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Knowledge passages suggest that short-lived connections with one or two packets are typical of TCP SYN scans and Slowloris DDoS attacks.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "TCP SYN scan",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "The traffic shows typical benign behavior, but the model predicts 'ddos' with high confidence.",
+   "The explanation attributes the high score to the connection state being 'S1', which is common for DDoS attacks."
+  ],
+  "recommended_response": "Monitor the network for any unusual activity and consider human review of this case.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 81.37,
+  "cpu_seconds_harness_plus_ollama": 203.434,
+  "peak_rss_harness_mb": 197.4,
+  "peak_rss_ollama_mb": 4944.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 1017.17,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

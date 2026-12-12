@@ -1,0 +1,15 @@
+{
+ "query": "bruteforce",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1110.001-1",
+   "source_title": "MITRE ATT&CK T1110.001 Brute Force: Password Guessing",
+   "url": "https://attack.mitre.org/techniques/T1110/001/",
+   "bm25_score": 2.907,
+   "text": "Password guessing systematically tries common passwords against accounts on remotely accessible services such as SSH (22/tcp) and FTP (21/tcp). It appears as repeated authentication attempts and failures from one or a few sources over time; mitigations include lockout thresholds, MFA and conditional access.",
+   "evidence_id": "E6.1"
+  }
+ ],
+ "n_hits": 1
+}

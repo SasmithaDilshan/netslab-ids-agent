@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-DF558C-61faed",
+ "case_id": "CASE-DF558C",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 6,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 1,
+ "n_findings": 4,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 12,
+ "evidence_refs_resolved": 12,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": false,
+  "cautious_outcome": true,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The traffic shows typical characteristics of a slowloris DDoS attack or a port scan.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model predicts 'bruteforce' with low confidence.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model supports the 'bruteforce' class with several features, but the overall margin is not strong.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The traffic shows characteristics of a slowloris DDoS attack or a port scan, as described in the Zeek documentation, Cloudflare, and Nmap.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

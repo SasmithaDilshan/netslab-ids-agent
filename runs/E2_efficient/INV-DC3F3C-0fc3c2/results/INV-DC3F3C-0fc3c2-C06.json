@@ -1,0 +1,24 @@
+{
+ "query": "DDOS vs DOS",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1498.001-2",
+   "source_title": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood",
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "bm25_score": 2.895,
+   "text": "Distributed floods commonly use botnets; in large ones each host may contribute little traffic while the aggregate saturates the target, which makes attack traffic hard to separate from legitimate clients. Many contributing sources is therefore a characteristic of DDoS as opposed to single-source DoS.",
+   "evidence_id": "E6.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "NETSLAB-DS-1",
+   "source_title": "NetsLab-5GORAN-IDD dataset page, NetsLab UCD",
+   "url": "https://netslab.ucd.ie/netslab-5g-oran-idd/",
+   "bm25_score": 2.509,
+   "text": "NetsLab-5GORAN-IDD was collected on a physical 5G Open RAN testbed at University College Dublin by simulating DoS and DDoS attacks against the O-Cloud edge server alongside benign traffic, with both network-flow and UE radio metrics recorded.",
+   "evidence_id": "E6.2"
+  }
+ ],
+ "n_hits": 2
+}

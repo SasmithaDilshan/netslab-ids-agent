@@ -1,0 +1,117 @@
+{
+ "investigation_id": "INV-20F2F7-bfedc5",
+ "case_id": "CASE-20F2F7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15270,
+  "completion_tokens": 1295,
+  "llm_wall_s": 58.01648912613746,
+  "tool_wall_s": 0.11640920804347843,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.391641,
+  "eval_s": 51.346042,
+  "wall_s": 58.206
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows typical DNS query behavior, but the model predicts a DDoS attack with strong confidence. The long duration and high data transfer could be benign or indicative of a Slowloris attack.",
+  "key_findings": [
+   {
+    "claim": "The traffic is using DNS queries with normal connection states and packet counts.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'ddos' with a high score of 0.667 and a strong margin.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'ddos' class based on high data transfer and long duration.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "files_total_bytes",
+    "value": 3750.0,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "Long-lived connections with high data transfer could indicate a Slowloris DDoS attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign DNS query behavior",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Monitor the network for similar patterns and consider human review",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 58.278,
+  "cpu_seconds_harness_plus_ollama": 142.929,
+  "peak_rss_harness_mb": 189.8,
+  "peak_rss_ollama_mb": 4925.3,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 714.64,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

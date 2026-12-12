@@ -1,0 +1,80 @@
+{
+ "investigation_id": "INV-369BF7-3348ea",
+ "case_id": "CASE-369BF7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 12,
+  "tool_calls": 10,
+  "prompt_tokens": 44504,
+  "completion_tokens": 1656,
+  "llm_wall_s": 24.50347083399538,
+  "tool_wall_s": 0.2145024169003591,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 3.991877,
+  "eval_s": 20.107412,
+  "wall_s": 24.827
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The flow record shows a normal connection with established state, normal source and destination IP, and no unusual patterns.",
+  "key_findings": [
+   {
+    "claim": "The flow record shows a normal connection with established state, normal source and destination IP, and no unusual patterns.",
+    "type": "observation",
+    "evidence_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "The flow record does not show any unusual patterns or values that are rare or outside the benign range.",
+   "The peer context indicates a normal connection with 51 flows in the same destination IP and port, with a 43% share of the same source IP.",
+   "The flow record does not show any probes, scans, OS fingerprinting, or other suspicious activities that could indicate an attack."
+  ],
+  "limitations": [
+   "The flow record is a single flow, which may not be representative of the entire network.",
+   "The flow record does not show any probes, scans, OS fingerprinting, or other suspicious activities that could indicate an attack.",
+   "The flow record does not show any DOS or DDOS activities that could indicate an attack.",
+   "The flow record does not show any web or brute force activities that could indicate an attack."
+  ],
+  "recommended_response": "No further action is needed.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:1.5b-instruct",
+ "resources": {
+  "wall_s": 25.077,
+  "cpu_seconds_harness_plus_ollama": 108.422,
+  "peak_rss_harness_mb": 157.9,
+  "peak_rss_ollama_mb": 6055.3,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:1.5b-instruct",
+    "size_mb": 1231.2,
+    "size_vram_mb": 1231.2
+   },
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 542.11,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

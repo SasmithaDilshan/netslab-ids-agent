@@ -1,0 +1,228 @@
+{
+ "case_id": "DEV-4F5A3D",
+ "record_ids": [
+  "R43fa03edff"
+ ],
+ "evidence": [
+  {
+   "kind": "observation",
+   "record_id": "R43fa03edff",
+   "values": {
+    "proto": "udp",
+    "service": "-",
+    "conn_state": "S0",
+    "history": "D",
+    "duration": 6e-06,
+    "src_bytes": 52.0,
+    "dst_bytes": 0.0,
+    "src_pkts": 4,
+    "dst_pkts": 0,
+    "src_ip_bytes": 164,
+    "dst_ip_bytes": 0,
+    "dst_port": 5351,
+    "http_trans_depth": 0,
+    "is_GET_mthd": 0,
+    "http_status_error": 0,
+    "files_total_bytes": 0.0
+   },
+   "conn_state_meaning": "connection attempt seen, no reply",
+   "history_decoded": "originator data",
+   "semantics_source": "Zeek Conn::Info documentation",
+   "evidence_id": "E1.1"
+  },
+  {
+   "kind": "benign_comparison",
+   "record_id": "R43fa03edff",
+   "reference": "train-split benign flows (n=119924)",
+   "comparisons": [
+    {
+     "field": "proto",
+     "value": "udp",
+     "benign_frequency": 0.1902,
+     "rare_in_benign": false
+    },
+    {
+     "field": "service",
+     "value": "-",
+     "benign_frequency": 0.11451,
+     "rare_in_benign": false
+    },
+    {
+     "field": "conn_state",
+     "value": "S0",
+     "benign_frequency": 0.04933,
+     "rare_in_benign": false
+    },
+    {
+     "field": "history",
+     "value": "D",
+     "benign_frequency": 0.03556,
+     "rare_in_benign": false
+    },
+    {
+     "field": "duration",
+     "value": 6e-06,
+     "benign_median": 16.5173,
+     "benign_p05_p95": [
+      0.0003,
+      123.883
+     ],
+     "position": "p01-p05",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 30.9049,
+     "benign_std": 101.2646
+    },
+    {
+     "field": "src_bytes",
+     "value": 52.0,
+     "benign_median": 45000.0,
+     "benign_p05_p95": [
+      33.0,
+      45000.0
+     ],
+     "position": "p05-p25",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 89268.7272,
+     "benign_std": 7988359.1389
+    },
+    {
+     "field": "dst_bytes",
+     "value": 0.0,
+     "benign_median": 1417569.0,
+     "benign_p05_p95": [
+      0.0,
+      1417569.0
+     ],
+     "position": "p01-p05",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 4296932.7276,
+     "benign_std": 27585567.4075
+    },
+    {
+     "field": "src_pkts",
+     "value": 4,
+     "benign_median": 410.0,
+     "benign_p05_p95": [
+      1.0,
+      820.0
+     ],
+     "position": "p05-p25",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 1829.0661,
+     "benign_std": 12983.4615
+    },
+    {
+     "field": "dst_pkts",
+     "value": 0,
+     "benign_median": 851.0,
+     "benign_p05_p95": [
+      0.0,
+      2582.0
+     ],
+     "position": "p01-p05",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 3590.1125,
+     "benign_std": 20146.0375
+    },
+    {
+     "field": "src_ip_bytes",
+     "value": 164,
+     "benign_median": 61484.0,
+     "benign_p05_p95": [
+      83.0,
+      122968.0
+     ],
+     "position": "p05-p25",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 210318.0561,
+     "benign_std": 8316850.5687
+    },
+    {
+     "field": "dst_ip_bytes",
+     "value": 0,
+     "benign_median": 1453769.0,
+     "benign_p05_p95": [
+      0.0,
+      2942738.0
+     ],
+     "position": "p01-p05",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 5162499.2533,
+     "benign_std": 28902472.7307
+    },
+    {
+     "field": "dst_port",
+     "value": 5351,
+     "benign_median": 80.0,
+     "benign_p05_p95": [
+      53.0,
+      5353.0
+     ],
+     "position": "p75-p95",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 920.6727,
+     "benign_std": 3124.782
+    },
+    {
+     "field": "http_trans_depth",
+     "value": 0,
+     "benign_median": 26.0,
+     "benign_p05_p95": [
+      0.0,
+      165.0
+     ],
+     "position": "p01-p05",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 52.534,
+     "benign_std": 58.9554
+    },
+    {
+     "field": "is_GET_mthd",
+     "value": 0,
+     "benign_frequency": 0.35807,
+     "rare_in_benign": false
+    },
+    {
+     "field": "http_status_error",
+     "value": 0,
+     "benign_frequency": 0.99982,
+     "rare_in_benign": false
+    },
+    {
+     "field": "files_total_bytes",
+     "value": 0.0,
+     "benign_median": 7221.0,
+     "benign_p05_p95": [
+      0.0,
+      10415.0
+     ],
+     "position": "p01-p05",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 4692872.3799,
+     "benign_std": 83575177.9335
+    }
+   ],
+   "evidence_id": "E1.2"
+  },
+  {
+   "kind": "peer_context",
+   "record_id": "R43fa03edff",
+   "window": "held-out flows with same dst_ip, dst_port, proto (no timestamps in dataset)",
+   "n_peer_flows": 296,
+   "distinct_src_ips": 1,
+   "same_src_ip_share": 1.0,
+   "top_conn_states": {
+    "S0": 1.0
+   },
+   "median_src_pkts": 4.0,
+   "example_peer_record_ids": [
+    "R170ab3b6fa",
+    "R705157e178",
+    "Rfafbce70ed",
+    "R0bb33443b7",
+    "R30b76aeb85"
+   ],
+   "evidence_id": "E1.3"
+  }
+ ]
+}

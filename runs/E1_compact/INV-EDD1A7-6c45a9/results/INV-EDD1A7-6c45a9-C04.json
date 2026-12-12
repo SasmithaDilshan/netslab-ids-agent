@@ -1,0 +1,24 @@
+{
+ "query": "HTTP GET requests with depth 6, typical benign traffic",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1499.002-1",
+   "source_title": "MITRE ATT&CK T1499.002 Endpoint Denial of Service: Service Exhaustion Flood",
+   "url": "https://attack.mitre.org/techniques/T1499/002/",
+   "bm25_score": 6.203,
+   "text": "A service exhaustion flood targets a specific network service; an HTTP flood sends large numbers of HTTP requests to overwhelm a web server or application by sheer volume. Detection guidance highlights high-frequency repetitive requests from one or few sources, and excessive inbound HTTP connections causing worker exhaustion.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "CROSSLAYER-1",
+   "source_title": "Cross-Layer Intrusion Detection in 5G O-RAN: Gains and Limits of Fusing Radio Telemetry with Network Flow Records (arXiv:2606.22450)",
+   "url": "https://arxiv.org/abs/2606.22450",
+   "bm25_score": 4.942,
+   "text": "On NetsLab-5GORAN-IDD, row-level random splitting leaks almost all experiment runs across partitions; the study uses run-disjoint splits. Flow-only detectors frequently confuse DoS with benign traffic, and multiclass macro-F1 stays well below row-split results, indicating that optimistic scores largely reflect leakage.",
+   "evidence_id": "E4.2"
+  }
+ ],
+ "n_hits": 2
+}

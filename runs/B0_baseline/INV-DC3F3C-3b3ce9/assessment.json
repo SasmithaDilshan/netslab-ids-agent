@@ -1,0 +1,135 @@
+{
+ "investigation_id": "INV-DC3F3C-3b3ce9",
+ "case_id": "CASE-DC3F3C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 22221,
+  "completion_tokens": 1177,
+  "llm_wall_s": 64.16285200079437,
+  "tool_wall_s": 0.13969866710249335,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 14.461697999999998,
+  "eval_s": 48.030969,
+  "wall_s": 64.363
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a DoS attack, specifically a Slowloris attack, with low packet and byte counts and an unusual connection state 'S1'.",
+  "key_findings": [
+   {
+    "claim": "Low number of packets and bytes",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "src_bytes",
+    "value": 0.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Unusual destination port 443",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "dst_port",
+    "value": 443,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state 'S1'",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "High margin for 'dos' class",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Supports 'dos' class",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Indicators of Slowloris attack",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "benign HTTP request",
+   "scanning activity"
+  ],
+  "limitations": [
+   "single-flow view",
+   "no timestamps"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate the attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 64.628,
+  "cpu_seconds_harness_plus_ollama": 135.917,
+  "peak_rss_harness_mb": 170.8,
+  "peak_rss_ollama_mb": 5009.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 679.58,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,112 @@
+{
+ "investigation_id": "INV-17BD59-64a4d0",
+ "case_id": "CASE-17BD59",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21070,
+  "completion_tokens": 1170,
+  "llm_wall_s": 60.73037029092666,
+  "tool_wall_s": 0.14136591798160225,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.762526,
+  "eval_s": 47.619504000000006,
+  "wall_s": 60.935
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a rare connection state (RSTRH) and high byte counts, consistent with a DDoS attack. The detector is very confident (score: 0.919, margin: 0.839).",
+  "key_findings": [
+   {
+    "claim": "Connection state RSTRH is rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "High byte counts are outside the typical range.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "src_bytes",
+    "value": "1239609915.0",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector is very confident in the DDoS prediction.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "RSTRH state is indicative of a DDoS attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [
+   "explain_prediction tool unavailable",
+   "single-flow view"
+  ],
+  "recommended_response": "Implement rate limiting and connection rate monitoring to mitigate potential DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 61.161,
+  "cpu_seconds_harness_plus_ollama": 132.385,
+  "peak_rss_harness_mb": 207.0,
+  "peak_rss_ollama_mb": 4980.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 661.92,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

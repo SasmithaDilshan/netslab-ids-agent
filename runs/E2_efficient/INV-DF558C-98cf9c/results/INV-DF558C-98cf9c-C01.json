@@ -1,0 +1,55 @@
+{
+ "case_id": "CASE-DF558C",
+ "record_ids": [
+  "Ra5c971629e"
+ ],
+ "evidence": [
+  {
+   "kind": "observation",
+   "record_id": "Ra5c971629e",
+   "values": {
+    "proto": "udp",
+    "service": "-",
+    "conn_state": "SF",
+    "history": "Dd",
+    "duration": 0.138718,
+    "src_bytes": 80.0,
+    "dst_bytes": 64.0,
+    "src_pkts": 2,
+    "dst_pkts": 2,
+    "src_ip_bytes": 136,
+    "dst_ip_bytes": 120,
+    "dst_port": 3478,
+    "http_trans_depth": 0,
+    "is_GET_mthd": 0,
+    "http_status_error": 0,
+    "files_total_bytes": 0.0
+   },
+   "conn_state_meaning": "normal establishment and termination (complete connection)",
+   "history_decoded": "originator data; responder data",
+   "semantics_source": "Zeek Conn::Info documentation",
+   "evidence_id": "E1.1"
+  },
+  {
+   "kind": "benign_comparison",
+   "record_id": "Ra5c971629e",
+   "reference": "train-split benign flows (n=119924)",
+   "comparisons": [],
+   "evidence_id": "E1.2"
+  },
+  {
+   "kind": "peer_context",
+   "record_id": "Ra5c971629e",
+   "window": "held-out flows with same dst_ip, dst_port, proto (no timestamps in dataset)",
+   "n_peer_flows": 48,
+   "distinct_src_ips": 6,
+   "same_src_ip_share": 0.1875,
+   "top_conn_states": {
+    "SF": 0.9375,
+    "S0": 0.0625
+   },
+   "median_src_pkts": 2.0,
+   "evidence_id": "E1.3"
+  }
+ ]
+}

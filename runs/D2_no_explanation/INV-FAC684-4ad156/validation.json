@@ -1,0 +1,50 @@
+{
+ "investigation_id": "INV-FAC684-4ad156",
+ "case_id": "CASE-FAC684",
+ "status": "incomplete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": false,
+ "missing_required_tools": [
+  "explain_prediction"
+ ],
+ "n_tool_calls": 5,
+ "n_failed_tool_calls": 2,
+ "n_cached_tool_calls": 0,
+ "n_findings": 3,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 3,
+ "evidence_refs_resolved": 3,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The connection state is S0, indicating a connection attempt seen, no reply.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model is very confident in a 'dos' attack, with a score of 0.999884.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The connection state S0 is also observed in Nmap's TCP SYN (half-open) scan technique, but the model's high score suggests a DoS attack.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": false
+}

@@ -1,0 +1,108 @@
+{
+ "investigation_id": "INV-FAAA35-1d1dfd",
+ "case_id": "CASE-FAAA35",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 8,
+  "tool_calls": 6,
+  "prompt_tokens": 30891,
+  "completion_tokens": 1315,
+  "llm_wall_s": 72.38213016698137,
+  "tool_wall_s": 0.11345750093460083,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 16.725273,
+  "eval_s": 53.887837000000005,
+  "wall_s": 72.624
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows typical HTTP GET requests, and the detector's prediction is uncertain. The knowledge base does not provide clear evidence of an attack.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical HTTP GET requests with a short duration and normal packet counts.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector's prediction of 'bruteforce' is uncertain.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic does not show characteristics of HTTP floods or Slowloris attacks.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E6.2",
+     "E6.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1499.002-1",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP requests",
+   "HTTP flood (uncertain)",
+   "Slowloris attack (uncertain)"
+  ],
+  "limitations": [
+   "Explain_prediction tool unavailable",
+   "Detector prediction is uncertain"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review if the pattern persists.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 72.863,
+  "cpu_seconds_harness_plus_ollama": 146.593,
+  "peak_rss_harness_mb": 150.2,
+  "peak_rss_ollama_mb": 5006.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 732.96,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

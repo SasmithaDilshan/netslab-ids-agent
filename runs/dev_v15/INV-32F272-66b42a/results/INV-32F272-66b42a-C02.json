@@ -1,0 +1,26 @@
+{
+ "case_id": "DEV-32F272",
+ "record_ids": [
+  "Rd4bb27cadd"
+ ],
+ "evidence": [
+  {
+   "kind": "prediction",
+   "record_id": "Rd4bb27cadd",
+   "predicted_class": "benign",
+   "class_scores": {
+    "benign": 0.95855,
+    "dos": 0.000745,
+    "ddos": 0.003206,
+    "probe": 0.003213,
+    "web": 0.019724,
+    "bruteforce": 0.014563
+   },
+   "margin_top2": 0.938826,
+   "runner_up": "web",
+   "score_type": "softmax probability (uncalibrated)",
+   "model_id": "lgbm-oran-idd-v1@a823fdc85a428596",
+   "evidence_id": "E2.1"
+  }
+ ]
+}

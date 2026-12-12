@@ -1,0 +1,24 @@
+{
+ "query": "PROBE attack characteristics",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1595.001-1",
+   "source_title": "MITRE ATT&CK T1595.001 Active Scanning: Scanning IP Blocks",
+   "url": "https://attack.mitre.org/techniques/T1595/001/",
+   "bm25_score": 2.06,
+   "text": "Active scanning of IP blocks ranges from simple ICMP pings to probes that elicit banners revealing host software; detection focuses on repeated connection attempts and probing across many addresses. Scanning usually precedes exploitation rather than causing direct impact.",
+   "evidence_id": "E8.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "NMAP-OS-1",
+   "source_title": "Nmap Reference Guide: OS Detection",
+   "url": "https://nmap.org/book/man-os-detection.html",
+   "bm25_score": 1.94,
+   "text": "Nmap OS fingerprinting sends crafted TCP and UDP probes and compares details of the replies (initial sequence numbers, TCP options and ordering, IP ID behaviour, window size) to a database of thousands of fingerprints; it works best when at least one open and one closed TCP port are found.",
+   "evidence_id": "E8.2"
+  }
+ ],
+ "n_hits": 2
+}

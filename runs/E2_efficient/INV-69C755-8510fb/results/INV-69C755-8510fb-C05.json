@@ -1,0 +1,46 @@
+{
+ "case_id": "CASE-69C755",
+ "record_ids": [
+  "R8350496e0d"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "R8350496e0d",
+   "explained_class": "probe",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -5.17871,
+   "class_margin": -5.42168,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "dst_port",
+     "value": 80.0,
+     "contribution": -1.52575,
+     "direction": "opposes"
+    },
+    {
+     "feature": "conn_state",
+     "value": "RSTRH",
+     "contribution": -1.3796,
+     "direction": "opposes"
+    },
+    {
+     "feature": "duration",
+     "value": 0.000204,
+     "contribution": 1.14074,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkts_per_sec",
+     "value": 3322.259033,
+     "contribution": 0.55778,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "evidence_id": "E5.1"
+  }
+ ]
+}

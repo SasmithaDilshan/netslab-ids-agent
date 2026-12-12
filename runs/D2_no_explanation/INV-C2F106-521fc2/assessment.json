@@ -1,0 +1,116 @@
+{
+ "investigation_id": "INV-C2F106-521fc2",
+ "case_id": "CASE-C2F106",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21086,
+  "completion_tokens": 1248,
+  "llm_wall_s": 64.04596066614613,
+  "tool_wall_s": 0.11479629087261856,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.983713000000002,
+  "eval_s": 50.668393,
+  "wall_s": 64.217
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The case is flagged as a web attack with high confidence by the detector, supported by rare fields in benign flows. The traffic shows typical HTTP request patterns, and the passage about slowloris DDoS attacks suggests this could be a DoS attack.",
+  "key_findings": [
+   {
+    "claim": "The 'http_status_error' and 'files_total_bytes' fields are rare in benign flows.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "The detector predicts 'web' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic shows typical HTTP request patterns.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "The passage about slowloris DDoS attacks suggests this could be a DoS attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP request with rare fields",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "Explain_prediction tool unavailable",
+   "Traffic shows typical HTTP request patterns"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate potential DoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 64.366,
+  "cpu_seconds_harness_plus_ollama": 141.387,
+  "peak_rss_harness_mb": 150.3,
+  "peak_rss_ollama_mb": 4969.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 706.93,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

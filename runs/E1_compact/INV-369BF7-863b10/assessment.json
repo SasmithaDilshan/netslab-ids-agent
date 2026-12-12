@@ -1,0 +1,116 @@
+{
+ "investigation_id": "INV-369BF7-863b10",
+ "case_id": "CASE-369BF7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15245,
+  "completion_tokens": 1242,
+  "llm_wall_s": 57.451807333971374,
+  "tool_wall_s": 0.16926687490195036,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.46203,
+  "eval_s": 49.550405999999995,
+  "wall_s": 57.703
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a normal UDP connection, but the model's prediction is weak, and there is insufficient evidence to determine if this is an attack or benign activity.",
+  "key_findings": [
+   {
+    "claim": "The connection state is normal (SF).",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The model's prediction is weak, with a score of 0.43 and a margin of 0.0575.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'ddos' class, but the contributions are weak.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "files_total_bytes",
+    "value": 0.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection state 'SF' is normal, as documented.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "ZEEK-CONN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign activity with normal UDP traffic.",
+   "Probing or scanning activity with normal connection states."
+  ],
+  "limitations": [
+   "Weak model prediction",
+   "Insufficient evidence for a definitive decision"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review if the situation persists.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 57.884,
+  "cpu_seconds_harness_plus_ollama": 130.789,
+  "peak_rss_harness_mb": 155.4,
+  "peak_rss_ollama_mb": 4951.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 653.94,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

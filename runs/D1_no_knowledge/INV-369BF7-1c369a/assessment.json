@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-369BF7-1c369a",
+ "case_id": "CASE-369BF7",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16121,
+  "completion_tokens": 626,
+  "llm_wall_s": 35.890987501014024,
+  "tool_wall_s": 0.12195529183372855,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 10.607939,
+  "eval_s": 25.039262,
+  "wall_s": 36.062
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows typical benign behavior, but the model's confidence is low, indicating insufficient evidence.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical benign behavior with no fields outside the normal range.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'benign' with a low confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model's top contributions support the benign class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 3478.0,
+    "direction": "supports",
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign network scan or probe."
+  ],
+  "limitations": [
+   "Knowledge retrieval tool unavailable",
+   "Low confidence in the model's prediction"
+  ],
+  "recommended_response": "Review the traffic by a human analyst.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 36.235,
+  "cpu_seconds_harness_plus_ollama": 71.914,
+  "peak_rss_harness_mb": 157.7,
+  "peak_rss_ollama_mb": 4947.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 359.57,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

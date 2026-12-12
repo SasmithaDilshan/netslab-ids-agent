@@ -1,0 +1,25 @@
+{
+ "investigation_id": "INV-AF27FF-d68d9c",
+ "case_id": "CASE-AF27FF",
+ "status": "budget_exhausted",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 10,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 6,
+ "n_findings": 0,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": null,
+ "evidence_refs_cited": 0,
+ "evidence_refs_resolved": 0,
+ "evidence_resolution_rate": null,
+ "finding_type_coverage": [],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [],
+ "valid": false
+}

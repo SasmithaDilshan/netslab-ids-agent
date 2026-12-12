@@ -1,0 +1,26 @@
+{
+ "case_id": "CASE-A0FAB7",
+ "record_ids": [
+  "Re75b8b88f9"
+ ],
+ "evidence": [
+  {
+   "kind": "prediction",
+   "record_id": "Re75b8b88f9",
+   "predicted_class": "dos",
+   "class_scores": {
+    "benign": 2e-06,
+    "dos": 0.999957,
+    "ddos": 3.8e-05,
+    "probe": 2e-06,
+    "web": 0.0,
+    "bruteforce": 1e-06
+   },
+   "margin_top2": 0.999919,
+   "runner_up": "ddos",
+   "score_type": "softmax probability (uncalibrated)",
+   "model_id": "lgbm-oran-idd-v1@a823fdc85a428596",
+   "evidence_id": "E2.1"
+  }
+ ]
+}

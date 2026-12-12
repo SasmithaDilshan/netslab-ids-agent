@@ -1,0 +1,24 @@
+{
+ "query": "probe traffic patterns and values outside the benign range",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "CROSSLAYER-1",
+   "source_title": "Cross-Layer Intrusion Detection in 5G O-RAN: Gains and Limits of Fusing Radio Telemetry with Network Flow Records (arXiv:2606.22450)",
+   "url": "https://arxiv.org/abs/2606.22450",
+   "bm25_score": 5.943,
+   "text": "On NetsLab-5GORAN-IDD, row-level random splitting leaks almost all experiment runs across partitions; the study uses run-disjoint splits. Flow-only detectors frequently confuse DoS with benign traffic, and multiclass macro-F1 stays well below row-split results, indicating that optimistic scores largely reflect leakage.",
+   "evidence_id": "E8.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "NETSLAB-DS-1",
+   "source_title": "NetsLab-5GORAN-IDD dataset page, NetsLab UCD",
+   "url": "https://netslab.ucd.ie/netslab-5g-oran-idd/",
+   "bm25_score": 5.819,
+   "text": "NetsLab-5GORAN-IDD was collected on a physical 5G Open RAN testbed at University College Dublin by simulating DoS and DDoS attacks against the O-Cloud edge server alongside benign traffic, with both network-flow and UE radio metrics recorded.",
+   "evidence_id": "E8.2"
+  }
+ ],
+ "n_hits": 2
+}

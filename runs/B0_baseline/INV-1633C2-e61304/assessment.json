@@ -1,0 +1,134 @@
+{
+ "investigation_id": "INV-1633C2-e61304",
+ "case_id": "CASE-1633C2",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 27151,
+  "completion_tokens": 1591,
+  "llm_wall_s": 88.39929766498972,
+  "tool_wall_s": 0.1990675829583779,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 20.711878,
+  "eval_s": 67.401546,
+  "wall_s": 88.712
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows characteristics of a slowloris DDoS attack, but the model is weak, and the evidence is conflicting. Further human review is recommended.",
+  "key_findings": [
+   {
+    "claim": "ICMP traffic with low `src_bytes` and `dst_bytes`, rare `dst_port`, and `OTH` connection state",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "ZEEK-LOG-1",
+     "ZEEK-CONN-1"
+    ]
+   },
+   {
+    "claim": "Model predicts 'probe' with low confidence",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation supports 'probe' with `dst_port` and `duration`",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 3.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation opposes 'probe' with `src_ip_bytes`",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "src_ip_bytes",
+    "value": 176.0,
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "Knowledge supports 'probe' as a slowloris DDoS attack",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.1",
+     "E5.2",
+     "E5.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "ZEEK-LOG-1",
+     "ZEEK-CONN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign traffic",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "Weak model confidence",
+   "Conflicting evidence"
+  ],
+  "recommended_response": "Monitor the traffic and perform a human review",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 88.83,
+  "cpu_seconds_harness_plus_ollama": 173.161,
+  "peak_rss_harness_mb": 147.7,
+  "peak_rss_ollama_mb": 4725.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 865.8,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "case_id": "DEV-8E6B22",
+ "record_ids": [
+  "R00812d8823"
+ ],
+ "evidence": [
+  {
+   "kind": "prediction",
+   "record_id": "R00812d8823",
+   "predicted_class": "dos",
+   "class_scores": {
+    "benign": 0.286266,
+    "dos": 0.300109,
+    "ddos": 0.190848,
+    "probe": 0.008207,
+    "web": 9.2e-05,
+    "bruteforce": 0.214477
+   },
+   "margin_top2": 0.013842,
+   "runner_up": "benign",
+   "score_type": "softmax probability (uncalibrated)",
+   "model_id": "lgbm-oran-idd-v1@a823fdc85a428596",
+   "evidence_id": "E2.1"
+  }
+ ]
+}

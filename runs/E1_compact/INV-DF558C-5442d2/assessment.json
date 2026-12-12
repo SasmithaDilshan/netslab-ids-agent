@@ -1,0 +1,118 @@
+{
+ "investigation_id": "INV-DF558C-5442d2",
+ "case_id": "CASE-DF558C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15336,
+  "completion_tokens": 1323,
+  "llm_wall_s": 60.23187912523281,
+  "tool_wall_s": 0.12562595901545137,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.654122,
+  "eval_s": 52.364552,
+  "wall_s": 60.403
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows typical benign values with a weakly supported 'bruteforce' prediction. The connection state and destination port are common in benign scanning activities.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical benign values with a short duration and typical benign byte counts.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with a weak margin, supporting the benign behavior.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection state SF and destination port 3478 are common in benign scanning activities.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "NMAP-SCAN-1"
+    ]
+   },
+   {
+    "claim": "The model supports the benign behavior with contributions from the destination port and connection state.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 3478.0,
+    "direction": "supports",
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "scanning activity",
+   "benign network monitoring"
+  ],
+  "limitations": [
+   "weak model confidence",
+   "single-flow view",
+   "no timestamps"
+  ],
+  "recommended_response": "Monitor the network for similar activities and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 60.492,
+  "cpu_seconds_harness_plus_ollama": 147.033,
+  "peak_rss_harness_mb": 160.1,
+  "peak_rss_ollama_mb": 5030.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 735.16,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

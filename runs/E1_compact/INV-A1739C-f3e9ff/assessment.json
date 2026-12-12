@@ -1,0 +1,111 @@
+{
+ "investigation_id": "INV-A1739C-f3e9ff",
+ "case_id": "CASE-A1739C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 19555,
+  "completion_tokens": 1453,
+  "llm_wall_s": 66.98964862490539,
+  "tool_wall_s": 0.10008504090365022,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.637631,
+  "eval_s": 58.120383,
+  "wall_s": 67.228
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a single UDP connection attempt to port 10729 with low source bytes, which is consistent with a network probe or scan. The model and explanations support this, and the knowledge retrieved confirms this behavior. However, the value of 'src_ip_bytes' is outside the typical range of benign flows, indicating a conflict.",
+  "key_findings": [
+   {
+    "claim": "Single UDP connection attempt to port 10729 with low source bytes.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E5.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "High confidence in 'probe' class from the model.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Significant contributions from destination port, source bytes per packet, duration, and byte ratio support the 'probe' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Network service discovery is reconnaissance in which an adversary enumerates services on remote hosts, typically with port scanners such as Nmap or masscan.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1046-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [
+   "value of 'src_ip_bytes' is outside the typical range of benign flows"
+  ],
+  "recommended_response": "Monitor the network for further probes or scans.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 67.443,
+  "cpu_seconds_harness_plus_ollama": 161.299,
+  "peak_rss_harness_mb": 144.3,
+  "peak_rss_ollama_mb": 5137.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 806.49,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

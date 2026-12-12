@@ -1,0 +1,24 @@
+{
+ "query": "The traffic shows a normal HTTP connection with a high number of packets and bytes exchanged. The connection state is normal, and the traffic is not indicative of a denial of service or a brute force attack. The peer context indicates that the source IP is reused, but the number of peers is low, suggesting a single source.",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1498.001-2",
+   "source_title": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood",
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "bm25_score": 29.297,
+   "text": "Distributed floods commonly use botnets; in large ones each host may contribute little traffic while the aggregate saturates the target, which makes attack traffic hard to separate from legitimate clients. Many contributing sources is therefore a characteristic of DDoS as opposed to single-source DoS.",
+   "evidence_id": "E8.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-2",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 27.983,
+   "text": "conn_state SF denotes normal establishment and termination of a connection, with byte counts. S1 means established but not terminated. S2/S3 mean established with a close attempt from originator/responder that got no reply. RSTO and RSTR mean an established connection aborted by an originator or responder reset.",
+   "evidence_id": "E8.2"
+  }
+ ],
+ "n_hits": 2
+}

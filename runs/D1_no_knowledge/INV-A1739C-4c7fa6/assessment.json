@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-A1739C-4c7fa6",
+ "case_id": "CASE-A1739C",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 15846,
+  "completion_tokens": 645,
+  "llm_wall_s": 37.539343998068944,
+  "tool_wall_s": 0.18168474989943206,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 10.211110999999999,
+  "eval_s": 27.052062,
+  "wall_s": 37.765
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a single UDP connection attempt to a non-well-known port, consistent with probing behavior. The detector and model are very confident in this classification.",
+  "key_findings": [
+   {
+    "claim": "Single UDP connection attempt to non-well-known port",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Very high confidence in probe class",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Supports probe class",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 10729.0,
+    "direction": "supports",
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "Benign network scan or probe",
+   "Network diagnostic or testing"
+  ],
+  "limitations": [
+   "Knowledge retrieval tool unavailable"
+  ],
+  "recommended_response": "Monitor the network for further probes or suspicious activity",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 37.923,
+  "cpu_seconds_harness_plus_ollama": 66.988,
+  "peak_rss_harness_mb": 129.9,
+  "peak_rss_ollama_mb": 4929.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 334.94,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

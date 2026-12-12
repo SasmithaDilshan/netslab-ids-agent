@@ -1,0 +1,78 @@
+{
+ "investigation_id": "INV-3F7EF3-673d0e",
+ "case_id": "CASE-3F7EF3",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 12,
+  "tool_calls": 10,
+  "prompt_tokens": 44975,
+  "completion_tokens": 1109,
+  "llm_wall_s": 17.96352008532267,
+  "tool_wall_s": 0.16542504215613008,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 4.427274,
+  "eval_s": 13.187425,
+  "wall_s": 18.181
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The case is an attack on a web service with a high margin and typical benign traffic.",
+  "key_findings": [
+   {
+    "claim": "HTTP GET requests with small payloads are common and benign.",
+    "type": "observation",
+    "evidence_ids": [],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [
+   "The run_detector's prediction is highly confident and the traffic shows the class's behaviour or values that are rare or outside the benign range.",
+   "The run_detector's prediction is based on a high margin and a typical benign traffic pattern."
+  ],
+  "recommended_response": "The case should be investigated further to confirm the attack and gather more evidence.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:1.5b-instruct",
+ "resources": {
+  "wall_s": 18.354,
+  "cpu_seconds_harness_plus_ollama": 72.76,
+  "peak_rss_harness_mb": 203.9,
+  "peak_rss_ollama_mb": 6090.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:1.5b-instruct",
+    "size_mb": 1231.2,
+    "size_vram_mb": 1231.2
+   },
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 363.8,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

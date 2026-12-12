@@ -1,0 +1,24 @@
+{
+ "query": "bruteforce attack class",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1110.001-1",
+   "source_title": "MITRE ATT&CK T1110.001 Brute Force: Password Guessing",
+   "url": "https://attack.mitre.org/techniques/T1110/001/",
+   "bm25_score": 2.907,
+   "text": "Password guessing systematically tries common passwords against accounts on remotely accessible services such as SSH (22/tcp) and FTP (21/tcp). It appears as repeated authentication attempts and failures from one or a few sources over time; mitigations include lockout thresholds, MFA and conditional access.",
+   "evidence_id": "E10.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "CF-ACK-1",
+   "source_title": "Cloudflare Learning Center: What is an ACK flood DDoS attack?",
+   "url": "https://www.cloudflare.com/learning/ddos/what-is-an-ack-flood/",
+   "bm25_score": 1.779,
+   "text": "A TCP ACK flood sends large volumes of TCP packets with only the ACK flag set and no payload; each must be processed by stateful devices such as firewalls and servers. Because forged ACKs look like legitimate ones, filtering is needed. It is a layer-4 attack distinct from a SYN flood, which abuses connection-opening SYNs.",
+   "evidence_id": "E10.2"
+  }
+ ],
+ "n_hits": 2
+}

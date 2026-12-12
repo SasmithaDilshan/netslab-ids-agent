@@ -1,0 +1,24 @@
+{
+ "query": "ddos attack",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1498.001-2",
+   "source_title": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood",
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "bm25_score": 3.302,
+   "text": "Distributed floods commonly use botnets; in large ones each host may contribute little traffic while the aggregate saturates the target, which makes attack traffic hard to separate from legitimate clients. Many contributing sources is therefore a characteristic of DDoS as opposed to single-source DoS.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "CF-ACK-1",
+   "source_title": "Cloudflare Learning Center: What is an ACK flood DDoS attack?",
+   "url": "https://www.cloudflare.com/learning/ddos/what-is-an-ack-flood/",
+   "bm25_score": 2.982,
+   "text": "A TCP ACK flood sends large volumes of TCP packets with only the ACK flag set and no payload; each must be processed by stateful devices such as firewalls and servers. Because forged ACKs look like legitimate ones, filtering is needed. It is a layer-4 attack distinct from a SYN flood, which abuses connection-opening SYNs.",
+   "evidence_id": "E4.2"
+  }
+ ],
+ "n_hits": 2
+}

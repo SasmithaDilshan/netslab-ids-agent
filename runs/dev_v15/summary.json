@@ -1,0 +1,403 @@
+{
+ "run_name": "dev_v15",
+ "run_label": "standard",
+ "model": "qwen2.5:7b-instruct",
+ "tool_output": "verbose",
+ "overall": {
+  "n_investigations": 12,
+  "coverage": 0.6666666666666666,
+  "abstention_rate": 0.33333333333333337,
+  "incomplete_rate": 0.0,
+  "accuracy_strict": 0.5,
+  "macro_f1_strict": 0.6499999999999999,
+  "accuracy_selective": 0.75,
+  "macro_f1_selective": 0.7777777777777778,
+  "binary_accuracy_attack_vs_benign_strict": 0.5833333333333334,
+  "false_positive_rate": 0.5,
+  "benign_abstained": 0,
+  "missed_attack_rate": 0.0,
+  "detector_alone_accuracy_same_cases": 0.5833333333333334,
+  "detector_alone_macro_f1_same_cases": 0.6341269841269841,
+  "agent_detector_agreement": 0.6666666666666666,
+  "required_tools_complete_rate": 1.0,
+  "evidence_refs_resolved": 74,
+  "evidence_refs_cited": 74,
+  "n_findings": 50,
+  "n_unsupported_findings": 0,
+  "all_finding_types_present_rate": 0.9166666666666666,
+  "weak_evidence_policy_compliance": 0.8,
+  "per_selection": {
+   "typical": {
+    "n": 6,
+    "accuracy_strict": 1.0,
+    "abstention": 0.0
+   },
+   "difficult": {
+    "n": 6,
+    "accuracy_strict": 0.0,
+    "abstention": 0.6666666666666666
+   }
+  },
+  "verdicts_given": 8,
+  "wrong_verdicts_agent": 2,
+  "wrong_verdicts_detector": 5,
+  "detector_errors_escalated": 3,
+  "detector_errors_repeated": 2,
+  "detector_errors_corrected": 0,
+  "detector_correct_confirmed": 6,
+  "detector_correct_escalated": 1,
+  "detector_correct_overturned_wrongly": 0,
+  "evidence_resolution_rate": 1.0,
+  "unsupported_claim_rate_micro": 0.0,
+  "resources_per_investigation": {
+   "latency_s": {
+    "mean": 68.1189,
+    "std": 9.9279,
+    "min": 54.999,
+    "max": 91.23,
+    "n": 12
+   },
+   "llm_wall_s": {
+    "mean": 67.453,
+    "std": 9.8431,
+    "min": 54.3313,
+    "max": 90.3098,
+    "n": 12
+   },
+   "tool_wall_s": {
+    "mean": 0.3016,
+    "std": 0.1215,
+    "min": 0.1348,
+    "max": 0.5783,
+    "n": 12
+   },
+   "prompt_tokens": {
+    "mean": 22359.5833,
+    "std": 3670.6237,
+    "min": 16761,
+    "max": 29656,
+    "n": 12
+   },
+   "completion_tokens": {
+    "mean": 1228.5,
+    "std": 170.2809,
+    "min": 904,
+    "max": 1556,
+    "n": 12
+   },
+   "total_tokens": {
+    "mean": 23588.0833,
+    "std": 3790.0096,
+    "min": 17665,
+    "max": 31088,
+    "n": 12
+   },
+   "llm_calls": {
+    "mean": 6,
+    "std": 0.5774,
+    "min": 5,
+    "max": 7,
+    "n": 12
+   },
+   "tool_calls": {
+    "mean": 4.25,
+    "std": 0.433,
+    "min": 4,
+    "max": 5,
+    "n": 12
+   },
+   "invalid_llm_outputs": {
+    "mean": 0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0,
+    "n": 12
+   },
+   "assessment_repairs": {
+    "mean": 0.75,
+    "std": 0.433,
+    "min": 0,
+    "max": 1,
+    "n": 12
+   },
+   "truncated_outputs": {
+    "mean": 0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0,
+    "n": 12
+   },
+   "context_masks": {
+    "mean": 0,
+    "std": 0.0,
+    "min": 0,
+    "max": 0,
+    "n": 12
+   },
+   "prefill_s": {
+    "mean": 15.4292,
+    "std": 3.3691,
+    "min": 12.5304,
+    "max": 24.34,
+    "n": 12
+   },
+   "decode_s": {
+    "mean": 51.6406,
+    "std": 7.8115,
+    "min": 37.3189,
+    "max": 65.3623,
+    "n": 12
+   },
+   "cpu_seconds": {
+    "mean": 135.7341,
+    "std": 20.7115,
+    "min": 99.592,
+    "max": 174.396,
+    "n": 12
+   },
+   "peak_rss_harness_mb": {
+    "mean": 133.7,
+    "std": 7.9604,
+    "min": 126.8,
+    "max": 147.0,
+    "n": 12
+   },
+   "peak_rss_ollama_mb": {
+    "mean": 679.4417,
+    "std": 87.2285,
+    "min": 430.5,
+    "max": 801.0,
+    "n": 12
+   },
+   "ollama_model_size_mb": {
+    "mean": 4763.1,
+    "std": 0.0,
+    "min": 4763.1,
+    "max": 4763.1,
+    "n": 12
+   },
+   "ollama_model_vram_mb": {
+    "mean": 4763.1,
+    "std": 0.0,
+    "min": 4763.1,
+    "max": 4763.1,
+    "n": 12
+   },
+   "energy_modelled_j": {
+    "mean": 678.6717,
+    "std": 103.5585,
+    "min": 497.96,
+    "max": 871.98,
+    "n": 12
+   }
+  }
+ },
+ "per_repeat": [
+  {
+   "n_investigations": 12,
+   "coverage": 0.6666666666666666,
+   "abstention_rate": 0.33333333333333337,
+   "incomplete_rate": 0.0,
+   "accuracy_strict": 0.5,
+   "macro_f1_strict": 0.6499999999999999,
+   "accuracy_selective": 0.75,
+   "macro_f1_selective": 0.7777777777777778,
+   "binary_accuracy_attack_vs_benign_strict": 0.5833333333333334,
+   "false_positive_rate": 0.5,
+   "benign_abstained": 0,
+   "missed_attack_rate": 0.0,
+   "detector_alone_accuracy_same_cases": 0.5833333333333334,
+   "detector_alone_macro_f1_same_cases": 0.6341269841269841,
+   "agent_detector_agreement": 0.6666666666666666,
+   "required_tools_complete_rate": 1.0,
+   "evidence_refs_resolved": 74,
+   "evidence_refs_cited": 74,
+   "n_findings": 50,
+   "n_unsupported_findings": 0,
+   "all_finding_types_present_rate": 0.9166666666666666,
+   "weak_evidence_policy_compliance": 0.8,
+   "per_selection": {
+    "typical": {
+     "n": 6,
+     "accuracy_strict": 1.0,
+     "abstention": 0.0
+    },
+    "difficult": {
+     "n": 6,
+     "accuracy_strict": 0.0,
+     "abstention": 0.6666666666666666
+    }
+   },
+   "verdicts_given": 8,
+   "wrong_verdicts_agent": 2,
+   "wrong_verdicts_detector": 5,
+   "detector_errors_escalated": 3,
+   "detector_errors_repeated": 2,
+   "detector_errors_corrected": 0,
+   "detector_correct_confirmed": 6,
+   "detector_correct_escalated": 1,
+   "detector_correct_overturned_wrongly": 0,
+   "evidence_resolution_rate": 1.0,
+   "unsupported_claim_rate_micro": 0.0,
+   "resources_per_investigation": {
+    "latency_s": {
+     "mean": 68.1189,
+     "std": 9.9279,
+     "min": 54.999,
+     "max": 91.23,
+     "n": 12
+    },
+    "llm_wall_s": {
+     "mean": 67.453,
+     "std": 9.8431,
+     "min": 54.3313,
+     "max": 90.3098,
+     "n": 12
+    },
+    "tool_wall_s": {
+     "mean": 0.3016,
+     "std": 0.1215,
+     "min": 0.1348,
+     "max": 0.5783,
+     "n": 12
+    },
+    "prompt_tokens": {
+     "mean": 22359.5833,
+     "std": 3670.6237,
+     "min": 16761,
+     "max": 29656,
+     "n": 12
+    },
+    "completion_tokens": {
+     "mean": 1228.5,
+     "std": 170.2809,
+     "min": 904,
+     "max": 1556,
+     "n": 12
+    },
+    "total_tokens": {
+     "mean": 23588.0833,
+     "std": 3790.0096,
+     "min": 17665,
+     "max": 31088,
+     "n": 12
+    },
+    "llm_calls": {
+     "mean": 6,
+     "std": 0.5774,
+     "min": 5,
+     "max": 7,
+     "n": 12
+    },
+    "tool_calls": {
+     "mean": 4.25,
+     "std": 0.433,
+     "min": 4,
+     "max": 5,
+     "n": 12
+    },
+    "invalid_llm_outputs": {
+     "mean": 0,
+     "std": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 12
+    },
+    "assessment_repairs": {
+     "mean": 0.75,
+     "std": 0.433,
+     "min": 0,
+     "max": 1,
+     "n": 12
+    },
+    "truncated_outputs": {
+     "mean": 0,
+     "std": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 12
+    },
+    "context_masks": {
+     "mean": 0,
+     "std": 0.0,
+     "min": 0,
+     "max": 0,
+     "n": 12
+    },
+    "prefill_s": {
+     "mean": 15.4292,
+     "std": 3.3691,
+     "min": 12.5304,
+     "max": 24.34,
+     "n": 12
+    },
+    "decode_s": {
+     "mean": 51.6406,
+     "std": 7.8115,
+     "min": 37.3189,
+     "max": 65.3623,
+     "n": 12
+    },
+    "cpu_seconds": {
+     "mean": 135.7341,
+     "std": 20.7115,
+     "min": 99.592,
+     "max": 174.396,
+     "n": 12
+    },
+    "peak_rss_harness_mb": {
+     "mean": 133.7,
+     "std": 7.9604,
+     "min": 126.8,
+     "max": 147.0,
+     "n": 12
+    },
+    "peak_rss_ollama_mb": {
+     "mean": 679.4417,
+     "std": 87.2285,
+     "min": 430.5,
+     "max": 801.0,
+     "n": 12
+    },
+    "ollama_model_size_mb": {
+     "mean": 4763.1,
+     "std": 0.0,
+     "min": 4763.1,
+     "max": 4763.1,
+     "n": 12
+    },
+    "ollama_model_vram_mb": {
+     "mean": 4763.1,
+     "std": 0.0,
+     "min": 4763.1,
+     "max": 4763.1,
+     "n": 12
+    },
+    "energy_modelled_j": {
+     "mean": 678.6717,
+     "std": 103.5585,
+     "min": 497.96,
+     "max": 871.98,
+     "n": 12
+    }
+   }
+  }
+ ],
+ "batch_resources": {
+  "wall_s": 818.597,
+  "cpu_seconds_harness_plus_ollama": 1629.368,
+  "peak_rss_harness_mb": 147.0,
+  "peak_rss_ollama_mb": 801.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 8146.84,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

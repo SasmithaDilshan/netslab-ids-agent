@@ -1,0 +1,24 @@
+{
+ "query": "dns connection with established state and high duration, high file size, and high packet rate",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1498.001-3",
+   "source_title": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood",
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "bm25_score": 9.551,
+   "text": "Mitigation for direct network floods relies on filtering: diverting traffic upstream to an ISP, CDN or DoS-mitigation provider, or on-premises blocking of attacking source addresses, targeted ports or abused protocols when volume allows. Detection includes unusually high-rate ICMP, UDP or TCP SYN traffic to a single destination.",
+   "evidence_id": "E10.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-2",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 9.482,
+   "text": "conn_state SF denotes normal establishment and termination of a connection, with byte counts. S1 means established but not terminated. S2/S3 mean established with a close attempt from originator/responder that got no reply. RSTO and RSTR mean an established connection aborted by an originator or responder reset.",
+   "evidence_id": "E10.2"
+  }
+ ],
+ "n_hits": 2
+}

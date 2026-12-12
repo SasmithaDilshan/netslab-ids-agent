@@ -1,0 +1,72 @@
+{
+ "case_id": "DEV-2D3194",
+ "record_ids": [
+  "R2a2973be42"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "R2a2973be42",
+   "explained_class": "bruteforce",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -8.24438,
+   "class_margin": 5.16878,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "service",
+     "value": "ssh",
+     "contribution": 6.73393,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes_per_pkt",
+     "value": 167.157898,
+     "contribution": 1.47249,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state",
+     "value": "SF",
+     "contribution": 0.86189,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_port",
+     "value": 22.0,
+     "contribution": 0.7132,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkt_ratio_dst_src",
+     "value": 1.368421,
+     "contribution": 0.58199,
+     "direction": "supports"
+    },
+    {
+     "feature": "files_total_bytes",
+     "value": 0.0,
+     "contribution": 0.50061,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkts_per_sec",
+     "value": 4.446304,
+     "contribution": 0.43997,
+     "direction": "supports"
+    },
+    {
+     "feature": "http_status_error",
+     "value": 0.0,
+     "contribution": 0.40755,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "sum_supporting": 13.87096,
+   "sum_opposing": -0.45779,
+   "evidence_id": "E3.1"
+  }
+ ]
+}

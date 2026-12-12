@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-EDD1A7-a028a1",
+ "case_id": "CASE-EDD1A7",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 0.25,
+ "evidence_refs_cited": 8,
+ "evidence_refs_resolved": 8,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The traffic shows typical benign HTTP GET requests with a high transaction depth.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The detector is very confident (99.9%) that this is benign activity.",
+   "type": "model",
+   "problems": [
+    "unverified_number:99.9"
+   ],
+   "supported": false
+  },
+  {
+   "claim": "The model supports the 'web' class with features like HTTP status error and connection state.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The knowledge suggests potential DoS attack techniques like HTTP floods and Slowloris attacks that could explain the traffic.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

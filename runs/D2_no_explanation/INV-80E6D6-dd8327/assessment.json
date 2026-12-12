@@ -1,0 +1,110 @@
+{
+ "investigation_id": "INV-80E6D6-dd8327",
+ "case_id": "CASE-80E6D6",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 20845,
+  "completion_tokens": 1010,
+  "llm_wall_s": 54.17980883293785,
+  "tool_wall_s": 0.07666962500661612,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.796338,
+  "eval_s": 41.040589,
+  "wall_s": 54.293
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a short FTP connection with unusual fields, and the detector predicts 'bruteforce' with high confidence.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a typical FTP connection with a short duration and unusual fields.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'bruteforce' with a high confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic does not clearly match known attack patterns.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "CF-SLOWLORIS-1",
+     "T1110.001-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign FTP activity",
+   "Nmap scan",
+   "Slowloris DDoS attack",
+   "Brute force attack"
+  ],
+  "limitations": [
+   "Single-flow view"
+  ],
+  "recommended_response": "Initiate a brute force detection and mitigation strategy.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 54.409,
+  "cpu_seconds_harness_plus_ollama": 115.689,
+  "peak_rss_harness_mb": 151.7,
+  "peak_rss_ollama_mb": 4820.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 578.45,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

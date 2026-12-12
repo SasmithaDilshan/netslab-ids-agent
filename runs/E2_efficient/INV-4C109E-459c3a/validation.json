@@ -1,0 +1,55 @@
+{
+ "investigation_id": "INV-4C109E-459c3a",
+ "case_id": "CASE-4C109E",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 10,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 0.25,
+ "evidence_refs_cited": 8,
+ "evidence_refs_resolved": 8,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "model"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The ddos class is predicted with a high confidence score and a large margin, supported by several features.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The ddos class is opposed by several features.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The ddos class is opposed by several features.",
+   "type": "explanation",
+   "problems": [
+    "type_mismatch:explanation"
+   ],
+   "supported": false
+  },
+  {
+   "claim": "The ddos class is opposed by several features.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

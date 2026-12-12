@@ -1,0 +1,114 @@
+{
+ "investigation_id": "INV-933CC8-fa27dd",
+ "case_id": "CASE-933CC8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 21528,
+  "completion_tokens": 963,
+  "llm_wall_s": 55.38275062502362,
+  "tool_wall_s": 0.11860308307223022,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.990029999999999,
+  "eval_s": 39.511692999999994,
+  "wall_s": 55.539
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a slowloris DDoS attack, supported by the model and knowledge of the attack pattern.",
+  "key_findings": [
+   {
+    "claim": "Single connection attempt rejected (REJ) with very short duration and minimal packet exchange.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "High model confidence in 'bruteforce' class with significant contributions from 'dst_port', 'src_ip_bytes', and 'src_bytes_per_pkt'.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Supports 'bruteforce' class with contributions from 'dst_port', 'src_ip_bytes', and 'src_bytes_per_pkt'.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Knowledge of slowloris DDoS attack aligns with the traffic pattern.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign network scan or probe",
+   "False positive by the detector"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Monitor the network for further signs of DDoS activity and consider implementing per-IP connection limits and timeouts as a mitigation.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 55.611,
+  "cpu_seconds_harness_plus_ollama": 110.872,
+  "peak_rss_harness_mb": 144.5,
+  "peak_rss_ollama_mb": 5017.3,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 554.36,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

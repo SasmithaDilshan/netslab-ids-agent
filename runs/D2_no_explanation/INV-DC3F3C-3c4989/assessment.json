@@ -1,0 +1,120 @@
+{
+ "investigation_id": "INV-DC3F3C-3c4989",
+ "case_id": "CASE-DC3F3C",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 24708,
+  "completion_tokens": 1335,
+  "llm_wall_s": 69.13804333400913,
+  "tool_wall_s": 0.17991199903190136,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.141308,
+  "eval_s": 54.439448,
+  "wall_s": 69.363
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "dos",
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows characteristics of both a DoS attack and a scan, making the decision uncertain.",
+  "key_findings": [
+   {
+    "claim": "The connection has a SYN-ACK history and low packet count.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "history",
+    "value": "Sh",
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-4"
+    ]
+   },
+   {
+    "claim": "The detector predicts 'dos' with a high score and a large margin.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection has a low duration and packet count, which could indicate a Slowloris DDoS attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "The connection has multiple connections to the same destination port, which could indicate a scan.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Scan",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "Explain_prediction tool unavailable",
+   "Detector's prediction of 'dos' with a high score and a large margin",
+   "Traffic shows characteristics of both a DoS attack and a scan"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review for further analysis.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 69.462,
+  "cpu_seconds_harness_plus_ollama": 153.573,
+  "peak_rss_harness_mb": 170.4,
+  "peak_rss_ollama_mb": 4975.1,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 767.86,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

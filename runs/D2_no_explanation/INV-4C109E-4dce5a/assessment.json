@@ -1,0 +1,105 @@
+{
+ "investigation_id": "INV-4C109E-4dce5a",
+ "case_id": "CASE-4C109E",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 20886,
+  "completion_tokens": 1091,
+  "llm_wall_s": 57.23901220911648,
+  "tool_wall_s": 0.08721487503498793,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.684976,
+  "eval_s": 44.261533,
+  "wall_s": 57.402
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a Slowloris DDoS attack, supported by the high confidence of the detector and knowledge of such attacks.",
+  "key_findings": [
+   {
+    "claim": "The connection state is established but not terminated, which is common for benign HTTP requests.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'ddos' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic shows characteristics of a Slowloris DDoS attack, such as long-lived HTTP connections with minimal traffic.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP request"
+  ],
+  "limitations": [
+   "Knowledge of a single flow is limited"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate potential DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 57.702,
+  "cpu_seconds_harness_plus_ollama": 125.041,
+  "peak_rss_harness_mb": 196.6,
+  "peak_rss_ollama_mb": 4956.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 625.21,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

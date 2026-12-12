@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-DF558C-a4508d",
+ "case_id": "CASE-DF558C",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 10,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 6,
+ "n_findings": 4,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": false,
+  "cautious_outcome": false,
+  "compliant": false
+ },
+ "findings": [
+  {
+   "claim": "The flow record shows a normal connection with established state and no unusual patterns.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The run_detector tool predicts the case as 'bruteforce', with a high confidence score and positive contributions from several features.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The TreeSHAP explanation supports the 'bruteforce' class.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The MITRE ATT&CK passage provides context on password guessing techniques.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

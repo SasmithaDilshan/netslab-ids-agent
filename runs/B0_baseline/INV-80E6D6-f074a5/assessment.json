@@ -1,0 +1,142 @@
+{
+ "investigation_id": "INV-80E6D6-f074a5",
+ "case_id": "CASE-80E6D6",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16794,
+  "completion_tokens": 971,
+  "llm_wall_s": 53.526825665845536,
+  "tool_wall_s": 0.09809008415322751,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.414625,
+  "eval_s": 39.51141,
+  "wall_s": 53.69
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a brute-force attack, including unusual FTP service and connection states, supported by the model and knowledge.",
+  "key_findings": [
+   {
+    "claim": "The 'service' field is 'ftp' and 'dst_port' is 21.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "service",
+    "value": "ftp",
+    "direction": "supports",
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   },
+   {
+    "claim": "The connection state 'SF' is unusual and rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "SF",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The 'service' and 'dst_port' fields support the 'bruteforce' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "service",
+    "value": "ftp",
+    "direction": "supports",
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   },
+   {
+    "claim": "The 'conn_state' field supports the 'bruteforce' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "SF",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The traffic could also be a benign FTP scan.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "benign FTP scan"
+  ],
+  "limitations": [
+   "single-flow view",
+   "no timestamps"
+  ],
+  "recommended_response": "Monitor the FTP service for unusual activity and consider implementing lockout thresholds and MFA.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 53.814,
+  "cpu_seconds_harness_plus_ollama": 112.299,
+  "peak_rss_harness_mb": 129.3,
+  "peak_rss_ollama_mb": 5005.3,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 561.49,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

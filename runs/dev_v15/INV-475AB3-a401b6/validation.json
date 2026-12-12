@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-475AB3-a401b6",
+ "case_id": "DEV-475AB3",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 5,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 9,
+ "evidence_refs_resolved": 9,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": true,
+  "cautious_outcome": true,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "Connection established with 2 source packets and 6 destination packets, destination port 443, no HTTP transaction depth, low number of packets, files_total_bytes 0.0",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Model predicts 'dos' with a score of 0.52 and a margin of 0.21, which is weak.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The 'dos' class is supported by features like 'dst_port', 'files_total_bytes', and 'pkts_per_sec', while the 'ddos' class is supported by 'conn_state' and 'files_total_bytes'.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The traffic could be a slowloris DDoS attack or a benign network scan, as indicated by the Zeek documentation, Cloudflare, and Nmap references.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

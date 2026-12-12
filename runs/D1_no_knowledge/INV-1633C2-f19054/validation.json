@@ -1,0 +1,58 @@
+{
+ "investigation_id": "INV-1633C2-f19054",
+ "case_id": "CASE-1633C2",
+ "status": "incomplete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": false,
+ "missing_required_tools": [
+  "retrieve_knowledge"
+ ],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 1,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": false,
+  "cautious_outcome": true,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "ICMP traffic with short duration and low byte counts",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Destination port 3 and rare connection state OTH",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Detector predicts 'probe' with a small margin",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Explanation supports 'probe' class",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": false
+}

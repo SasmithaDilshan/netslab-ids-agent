@@ -1,0 +1,127 @@
+{
+ "investigation_id": "INV-A0FAB7-6d43d0",
+ "case_id": "CASE-A0FAB7",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 24407,
+  "completion_tokens": 1462,
+  "llm_wall_s": 73.95473583391868,
+  "tool_wall_s": 0.22100945888087153,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.310079,
+  "eval_s": 60.060840999999996,
+  "wall_s": 74.21
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The detector is highly confident this is a DoS attack, with a score of 0.999957. The traffic shows a connection attempt with no reply, which is consistent with DoS behavior.",
+  "key_findings": [
+   {
+    "claim": "The detector predicted 'dos' with a high score of 0.999957.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic shows a connection attempt with no reply, which is consistent with DoS behavior.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-1"
+    ]
+   },
+   {
+    "claim": "The traffic has a duration of 53 seconds and 40 packets sent, which is consistent with a DoS attack.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "duration",
+    "value": 53.03514,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic has a destination port 80, which is common for HTTP-based DoS attacks.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "dst_port",
+    "value": 80,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be part of a network scan or a benign connection attempt, as it shows a connection attempt with no reply.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "opposes",
+    "passage_ids": [
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be part of a network scan or a benign connection attempt.",
+   "The high score and margin suggest the detector is confident, but the traffic could still be benign."
+  ],
+  "limitations": [
+   "The explain_prediction tool was unavailable, making it difficult to understand the model's reasoning.",
+   "The traffic shows behavior consistent with both DoS and benign scans, creating a conflict."
+  ],
+  "recommended_response": "Implement rate limiting and monitoring for the affected service to mitigate potential DoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 74.427,
+  "cpu_seconds_harness_plus_ollama": 155.822,
+  "peak_rss_harness_mb": 129.7,
+  "peak_rss_ollama_mb": 5030.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 779.11,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

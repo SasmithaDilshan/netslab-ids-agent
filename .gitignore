@@ -16,9 +16,16 @@ data/processed/*
 # run outputs (agent traces). Final, reported runs are added deliberately, not by default.
 runs/*
 !runs/.gitkeep
+# reported runs (prompt v1.5, 13 Dec 2026)
+!runs/B0_baseline/
+!runs/E1_compact/
+!runs/E2_efficient/
+!runs/D1_no_knowledge/
+!runs/D2_no_explanation/
+!runs/dev_v15/
+!runs/overnight_log.txt
 
 # energy tooling output
 emissions.csv
 .codecarbon*
 artifacts/*smoke*
-artifacts/comparison/   # regenerated from the real runs by compare_runs.py

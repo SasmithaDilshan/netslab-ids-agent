@@ -1,0 +1,72 @@
+{
+ "case_id": "CASE-2D3C9F",
+ "record_ids": [
+  "R06821f6fee"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "R06821f6fee",
+   "explained_class": "probe",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -5.17871,
+   "class_margin": 7.75057,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "dst_port",
+     "value": 30789.0,
+     "contribution": 4.75792,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes_per_pkt",
+     "value": 29.333334,
+     "contribution": 1.7675,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state",
+     "value": "REJ",
+     "contribution": 1.49741,
+     "direction": "supports"
+    },
+    {
+     "feature": "byte_ratio_dst_src",
+     "value": 0.910112,
+     "contribution": 1.36466,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_ip_bytes",
+     "value": 88.0,
+     "contribution": 0.86834,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_port_wellknown",
+     "value": 0,
+     "contribution": 0.45814,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkt_ratio_dst_src",
+     "value": 1.0,
+     "contribution": 0.43917,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_pkts",
+     "value": 2.0,
+     "contribution": 0.34128,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "sum_supporting": 13.11529,
+   "sum_opposing": -0.18601,
+   "evidence_id": "E3.1"
+  }
+ ]
+}

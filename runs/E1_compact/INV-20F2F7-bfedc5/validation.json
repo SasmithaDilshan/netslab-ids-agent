@@ -1,0 +1,57 @@
+{
+ "investigation_id": "INV-20F2F7-bfedc5",
+ "case_id": "CASE-20F2F7",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 0.25,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The traffic is using DNS queries with normal connection states and packet counts.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model predicts 'ddos' with a high score of 0.667 and a strong margin.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model supports the 'ddos' class based on high data transfer and long duration.",
+   "type": "explanation",
+   "problems": [
+    "value_mismatch:files_total_bytes=3750.0"
+   ],
+   "supported": false
+  },
+  {
+   "claim": "Long-lived connections with high data transfer could indicate a Slowloris DDoS attack.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

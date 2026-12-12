@@ -1,0 +1,114 @@
+{
+ "investigation_id": "INV-C2F106-9798b2",
+ "case_id": "CASE-C2F106",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15332,
+  "completion_tokens": 1037,
+  "llm_wall_s": 50.624088418786414,
+  "tool_wall_s": 0.14111791795585304,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.865436000000001,
+  "eval_s": 41.05891,
+  "wall_s": 50.796
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows HTTP requests with errors and file transfers, consistent with web attacks as predicted by the model and confirmed by knowledge passages.",
+  "key_findings": [
+   {
+    "claim": "HTTP requests with errors and file transfers",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1190-1",
+     "T1499.002-1"
+    ]
+   },
+   {
+    "claim": "High confidence in web class prediction",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Supports web class with HTTP status errors and file transfers",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "http_status_error",
+    "value": 1.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Exploitation of public-facing applications, including web applications and databases",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1190-1",
+     "T1499.002-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement rate limiting and web application firewall (WAF) to mitigate potential web attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 51.004,
+  "cpu_seconds_harness_plus_ollama": 113.128,
+  "peak_rss_harness_mb": 211.9,
+  "peak_rss_ollama_mb": 5157.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 565.64,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

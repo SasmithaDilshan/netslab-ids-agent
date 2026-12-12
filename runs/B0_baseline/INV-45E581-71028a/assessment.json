@@ -1,0 +1,120 @@
+{
+ "investigation_id": "INV-45E581-71028a",
+ "case_id": "CASE-45E581",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16636,
+  "completion_tokens": 824,
+  "llm_wall_s": 48.62259083404206,
+  "tool_wall_s": 0.13924358307849616,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.391738,
+  "eval_s": 34.43738,
+  "wall_s": 48.857
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows a connection state 'S0' and low packet count, which could indicate a slowloris DDoS attack. However, the detector's low confidence and the presence of benign explanations like a port scan make the decision uncertain.",
+  "key_findings": [
+   {
+    "claim": "Connection state 'S0' and low packet count",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1"
+    ]
+   },
+   {
+    "claim": "Low confidence from the detector",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Supports slowloris DDoS attack",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "Port scan as a benign explanation",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "opposes",
+    "passage_ids": [
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Port scan",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "Detector's low confidence",
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review if the pattern persists.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 49.094,
+  "cpu_seconds_harness_plus_ollama": 90.764,
+  "peak_rss_harness_mb": 179.4,
+  "peak_rss_ollama_mb": 5006.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 453.82,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

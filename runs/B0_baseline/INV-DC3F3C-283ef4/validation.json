@@ -1,0 +1,77 @@
+{
+ "investigation_id": "INV-DC3F3C-283ef4",
+ "case_id": "CASE-DC3F3C",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 7,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 0.14285714285714285,
+ "evidence_refs_cited": 7,
+ "evidence_refs_resolved": 7,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": true,
+  "runner_up_explained": false,
+  "cautious_outcome": false,
+  "compliant": false
+ },
+ "findings": [
+  {
+   "claim": "Low number of packets and bytes",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection state S1",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Multiple distinct source IPs",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Low packet and byte counts support DoS",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection state S1 supports DoS",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Low packet and byte counts support DoS",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection state S1 supports DoS",
+   "type": "explanation",
+   "problems": [
+    "value_mismatch:conn_state=S1",
+    "feature_not_in_explanation:conn_state"
+   ],
+   "supported": false
+  }
+ ],
+ "valid": true
+}

@@ -1,0 +1,56 @@
+{
+ "case_id": "CASE-EDD1A7",
+ "record_ids": [
+  "Rd60634f8f0"
+ ],
+ "evidence": [
+  {
+   "kind": "observation",
+   "record_id": "Rd60634f8f0",
+   "values": {
+    "proto": "tcp",
+    "service": "http",
+    "conn_state": "SF",
+    "history": "ShADadFf",
+    "duration": 295.847826,
+    "src_bytes": 2709.0,
+    "dst_bytes": 2682.0,
+    "src_pkts": 49,
+    "dst_pkts": 39,
+    "src_ip_bytes": 5265,
+    "dst_ip_bytes": 4718,
+    "dst_port": 80,
+    "http_trans_depth": 6,
+    "is_GET_mthd": 1,
+    "http_status_error": 0,
+    "files_total_bytes": 90.0
+   },
+   "conn_state_meaning": "normal establishment and termination (complete connection)",
+   "history_decoded": "originator SYN; responder SYN-ACK; originator ACK; originator data; responder ACK; responder data; originator FIN; responder FIN",
+   "semantics_source": "Zeek Conn::Info documentation",
+   "evidence_id": "E1.1"
+  },
+  {
+   "kind": "benign_comparison",
+   "record_id": "Rd60634f8f0",
+   "reference": "train-split benign flows (n=119924)",
+   "comparisons": [],
+   "evidence_id": "E1.2"
+  },
+  {
+   "kind": "peer_context",
+   "record_id": "Rd60634f8f0",
+   "window": "held-out flows with same dst_ip, dst_port, proto (no timestamps in dataset)",
+   "n_peer_flows": 807,
+   "distinct_src_ips": 2,
+   "same_src_ip_share": 0.5204,
+   "top_conn_states": {
+    "SF": 0.653,
+    "S1": 0.3086,
+    "RSTO": 0.0384
+   },
+   "median_src_pkts": 50.0,
+   "evidence_id": "E1.3"
+  }
+ ]
+}

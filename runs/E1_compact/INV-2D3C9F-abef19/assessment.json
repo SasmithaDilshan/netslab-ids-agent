@@ -1,0 +1,117 @@
+{
+ "investigation_id": "INV-2D3C9F-abef19",
+ "case_id": "CASE-2D3C9F",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11807,
+  "completion_tokens": 883,
+  "llm_wall_s": 42.03291050007101,
+  "tool_wall_s": 0.07836125011090189,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 5.939382999999999,
+  "eval_s": 34.703039999,
+  "wall_s": 42.178
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a TCP SYN (half-open) scan, with a rare destination port and connection state, supporting the 'probe' prediction.",
+  "key_findings": [
+   {
+    "claim": "Connection attempt rejected (REJ) with rare destination port 30789.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": "dst_port",
+    "value": 30789,
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1"
+    ]
+   },
+   {
+    "claim": "High confidence in 'probe' prediction from the detector.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Destination port and connection state support 'probe' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 30789,
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1"
+    ]
+   },
+   {
+    "claim": "Traffic aligns with known probe attack patterns.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement network monitoring and logging to detect and respond to potential probes and scans.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 42.277,
+  "cpu_seconds_harness_plus_ollama": 98.182,
+  "peak_rss_harness_mb": 145.9,
+  "peak_rss_ollama_mb": 4970.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 490.91,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

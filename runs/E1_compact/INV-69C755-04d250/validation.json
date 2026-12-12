@@ -1,0 +1,72 @@
+{
+ "investigation_id": "INV-69C755-04d250",
+ "case_id": "CASE-69C755",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 6,
+ "n_unsupported_findings": 2,
+ "unsupported_claim_rate": 0.3333333333333333,
+ "evidence_refs_cited": 7,
+ "evidence_refs_resolved": 7,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "Rare connection state 'RSTRH'",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Low byte count per packet",
+   "type": "observation",
+   "problems": [
+    "value_mismatch:src_bytes_per_pkt=26.666666"
+   ],
+   "supported": false
+  },
+  {
+   "claim": "Model predicts 'ddos' with high confidence",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection state 'RSTRH' supports 'ddos'",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Unusual connection history 'Ar' opposes 'ddos'",
+   "type": "explanation",
+   "problems": [
+    "type_mismatch:explanation",
+    "feature_not_in_explanation:history"
+   ],
+   "supported": false
+  },
+  {
+   "claim": "Connection state RSTRH is consistent with ACK flood DDoS",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

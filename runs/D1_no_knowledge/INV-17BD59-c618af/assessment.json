@@ -1,0 +1,109 @@
+{
+ "investigation_id": "INV-17BD59-c618af",
+ "case_id": "CASE-17BD59",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16454,
+  "completion_tokens": 755,
+  "llm_wall_s": 41.887689167051576,
+  "tool_wall_s": 0.16631908295676112,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.132431,
+  "eval_s": 30.454072,
+  "wall_s": 42.089
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a DDoS attack, with a high byte count and RSTRH connection state, supported by the model and explanation.",
+  "key_findings": [
+   {
+    "claim": "Connection state RSTRH is rare in benign flows.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "High byte counts are outside the typical range.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "src_bytes",
+    "value": "1239609915.0",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts DDoS with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation supports the DDoS prediction.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [
+   "Knowledge retrieval tool unavailable"
+  ],
+  "recommended_response": "Implement rate limiting and traffic filtering to mitigate potential DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 42.307,
+  "cpu_seconds_harness_plus_ollama": 86.022,
+  "peak_rss_harness_mb": 207.9,
+  "peak_rss_ollama_mb": 5031.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 430.11,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "query": "A probe is a common network activity that involves sending a request to a server and receiving a response, often for authentication or data retrieval purposes.",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "OWASP-SQLI-1",
+   "source_title": "OWASP Community: SQL Injection",
+   "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+   "bm25_score": 13.578,
+   "text": "SQL injection inserts attacker-controlled SQL through client input (e.g. HTTP request parameters) into a dynamically built query, enabling data disclosure, authentication bypass, data modification and sometimes OS command execution.",
+   "evidence_id": "E8.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "OWASP-XSS-1",
+   "source_title": "OWASP Community: Cross Site Scripting (XSS)",
+   "url": "https://owasp.org/www-community/attacks/xss/",
+   "bm25_score": 11.698,
+   "text": "Cross-site scripting injects script into pages served by a trusted site. Reflected XSS carries the payload in a request parameter echoed in the response; stored XSS persists the payload server-side. Impacts include session cookie theft and content tampering.",
+   "evidence_id": "E8.2"
+  }
+ ],
+ "n_hits": 2
+}

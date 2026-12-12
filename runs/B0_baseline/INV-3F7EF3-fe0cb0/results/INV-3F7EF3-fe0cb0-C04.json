@@ -1,0 +1,33 @@
+{
+ "query": "HTTP request with files_total_bytes 459.0, src_bytes 138.0, duration 0.159371, dst_port 80",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-LOG-1",
+   "source_title": "Zeek documentation: conn.log",
+   "url": "https://docs.zeek.org/en/master/logs/conn.html",
+   "bm25_score": 16.598,
+   "text": "In conn.log, orig_bytes counts application-layer payload bytes sent by the originator, whereas orig_ip_bytes counts all IP-level bytes including headers; a flow can therefore have orig_bytes of 0 yet non-zero orig_ip_bytes when only control packets (e.g. SYN or ACK) were sent.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "CF-SLOWLORIS-1",
+   "source_title": "Cloudflare Learning Center: Slowloris DDoS attack",
+   "url": "https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/",
+   "bm25_score": 12.023,
+   "text": "Slowloris is a low-and-slow application-layer DoS: the attacker opens many HTTP connections, sends incomplete headers and periodically adds fragments so connections stay open, occupying server threads with little bandwidth. Indicators are long-lived HTTP connections with very few bytes. Mitigations include per-IP connection limits and timeouts.",
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "NIST-61-1",
+   "source_title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025)",
+   "url": "https://doi.org/10.6028/NIST.SP.800-61r3",
+   "bm25_score": 6.776,
+   "text": "NIST SP 800-61 Rev. 3 frames incident response within cybersecurity risk management as a CSF 2.0 community profile; incident handling depends on analysing signs of incidents, documenting evidence, and prioritising response proportionately rather than acting on a single uncorroborated alert.",
+   "evidence_id": "E4.3"
+  }
+ ],
+ "n_hits": 3
+}

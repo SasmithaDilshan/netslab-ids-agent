@@ -1,0 +1,103 @@
+{
+ "investigation_id": "INV-DC3F3C-74757a",
+ "case_id": "CASE-DC3F3C",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16626,
+  "completion_tokens": 833,
+  "llm_wall_s": 45.864476915914565,
+  "tool_wall_s": 0.11066970997489989,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.018053,
+  "eval_s": 33.59194,
+  "wall_s": 46.025
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows typical benign behavior, but the model's weak confidence makes it difficult to determine if this is an attack.",
+  "key_findings": [
+   {
+    "claim": "The connection state 'S1' and low packet and byte counts are typical of benign activity.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'dos' with a weak margin, indicating uncertainty.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports 'dos' with significant contributions from 'dst_port' and 'files_total_bytes', but opposing contributions exist.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 443.0,
+    "direction": "supports",
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "Benign activity like a quick HTTP request.",
+   "A probe or reconnaissance activity."
+  ],
+  "limitations": [
+   "Knowledge retrieval tool unavailable.",
+   "Single-flow view without timestamps.",
+   "Weak model confidence."
+  ],
+  "recommended_response": "Monitor the case and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 46.159,
+  "cpu_seconds_harness_plus_ollama": 94.782,
+  "peak_rss_harness_mb": 173.3,
+  "peak_rss_ollama_mb": 4979.1,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 473.91,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

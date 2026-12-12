@@ -1,0 +1,108 @@
+{
+ "investigation_id": "INV-45E581-e0a5f1",
+ "case_id": "CASE-45E581",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 5,
+  "prompt_tokens": 20179,
+  "completion_tokens": 790,
+  "llm_wall_s": 45.07927029207349,
+  "tool_wall_s": 0.11809704103507102,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.57693,
+  "eval_s": 31.790823,
+  "wall_s": 45.263
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a connection attempt with a short duration and low packet count, which is rare in benign flows. However, the detector's prediction is uncertain, and the knowledge suggests both slowloris DDoS and TCP SYN scans as possible explanations.",
+  "key_findings": [
+   {
+    "claim": "The connection attempt has a short duration and low packet count, which is rare in benign flows.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'benign' with a low top score and a small margin.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The knowledge suggests both slowloris DDoS and TCP SYN scans as possible explanations.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1",
+     "ZEEK-CONN-2",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "slowloris DDoS attack",
+   "TCP SYN scan"
+  ],
+  "limitations": [
+   "explanation tool unavailable",
+   "detector's prediction is uncertain"
+  ],
+  "recommended_response": "Monitor the network for further suspicious activity and consider human review if the traffic persists.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 45.531,
+  "cpu_seconds_harness_plus_ollama": 91.632,
+  "peak_rss_harness_mb": 178.5,
+  "peak_rss_ollama_mb": 4921.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 458.16,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "investigation_id": "INV-EDD1A7-057213",
+ "case_id": "CASE-EDD1A7",
+ "status": "incomplete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": false,
+ "missing_required_tools": [
+  "explain_prediction"
+ ],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 1,
+ "n_cached_tool_calls": 0,
+ "n_findings": 3,
+ "n_unsupported_findings": 0,
+ "unsupported_claim_rate": 0.0,
+ "evidence_refs_cited": 4,
+ "evidence_refs_resolved": 4,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The traffic shows typical HTTP GET requests with a depth of 6.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The detector is very confident that this is benign activity.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The low number of distinct source IPs and high duration are unusual.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": false
+}

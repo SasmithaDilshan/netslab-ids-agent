@@ -1,0 +1,108 @@
+{
+ "investigation_id": "INV-4C109E-459c3a",
+ "case_id": "CASE-4C109E",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 12,
+  "tool_calls": 10,
+  "prompt_tokens": 44014,
+  "completion_tokens": 1483,
+  "llm_wall_s": 21.869702168158256,
+  "tool_wall_s": 0.2360570840537548,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 4.050604000000001,
+  "eval_s": 17.46412,
+  "wall_s": 22.162
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The ddos class is predicted with a high confidence score and a large margin, supported by several features.",
+  "key_findings": [
+   {
+    "claim": "The ddos class is predicted with a high confidence score and a large margin, supported by several features.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1",
+     "E3.1"
+    ]
+   },
+   {
+    "claim": "The ddos class is opposed by several features.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E5.1",
+     "E7.1"
+    ]
+   },
+   {
+    "claim": "The ddos class is opposed by several features.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E6.1",
+     "E8.1"
+    ]
+   },
+   {
+    "claim": "The ddos class is opposed by several features.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E9.1",
+     "E10.1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The ddos class is predicted with a high confidence score and a large margin, supported by several features.",
+   "The ddos class is opposed by several features.",
+   "The ddos class is opposed by several features.",
+   "The ddos class is opposed by several features."
+  ],
+  "limitations": [
+   "The ddos class is predicted with a high confidence score and a large margin, supported by several features.",
+   "The ddos class is opposed by several features.",
+   "The ddos class is opposed by several features.",
+   "The ddos class is opposed by several features."
+  ],
+  "recommended_response": "The ddos class is predicted with a high confidence score and a large margin, supported by several features.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:1.5b-instruct",
+ "resources": {
+  "wall_s": 22.401,
+  "cpu_seconds_harness_plus_ollama": 97.233,
+  "peak_rss_harness_mb": 219.6,
+  "peak_rss_ollama_mb": 6064.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:1.5b-instruct",
+    "size_mb": 1231.2,
+    "size_vram_mb": 1231.2
+   },
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 486.16,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

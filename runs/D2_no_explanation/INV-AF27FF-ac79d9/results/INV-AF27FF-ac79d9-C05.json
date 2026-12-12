@@ -1,0 +1,33 @@
+{
+ "query": "FTP connection with unusual 'service' and 'history' fields",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1110.001-1",
+   "source_title": "MITRE ATT&CK T1110.001 Brute Force: Password Guessing",
+   "url": "https://attack.mitre.org/techniques/T1110/001/",
+   "bm25_score": 5.171,
+   "text": "Password guessing systematically tries common passwords against accounts on remotely accessible services such as SSH (22/tcp) and FTP (21/tcp). It appears as repeated authentication attempts and failures from one or a few sources over time; mitigations include lockout thresholds, MFA and conditional access.",
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-5",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 4.462,
+   "text": "In Zeek history, a, d, i and q are recorded at most once per direction, f, h, r and s may repeat when sequence numbers differ, and c, g, t and w are logarithmic: a repeated letter indicates the event was seen roughly 10, then 100 times.",
+   "evidence_id": "E5.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-4",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 3.829,
+   "text": "The Zeek history field encodes packet events in order: s=SYN without ACK, h=SYN-ACK, a=pure ACK, d=payload data, f=FIN, r=RST, t=retransmitted payload, w=zero window, q=multi-flag packet, ^=direction flipped. Upper-case letters are originator events and lower-case are responder events.",
+   "evidence_id": "E5.3"
+  }
+ ],
+ "n_hits": 3
+}

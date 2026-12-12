@@ -1,0 +1,120 @@
+{
+ "investigation_id": "INV-3F7EF3-ac8a31",
+ "case_id": "CASE-3F7EF3",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16907,
+  "completion_tokens": 867,
+  "llm_wall_s": 48.711773541988805,
+  "tool_wall_s": 0.24847149976994842,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.591303,
+  "eval_s": 35.844803,
+  "wall_s": 49.007
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows typical web attack patterns, including HTTP status errors and specific connection states. The model is highly confident in the 'web' class.",
+  "key_findings": [
+   {
+    "claim": "HTTP status error and connection state SF are common in web attacks.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The model is highly confident in the 'web' class.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The presence of long-lived connections with few bytes sent could indicate a Slowloris DDoS attack.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "The traffic shows typical web attack patterns.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "ZEEK-LOG-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate potential Slowloris attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 49.096,
+  "cpu_seconds_harness_plus_ollama": 91.607,
+  "peak_rss_harness_mb": 148.0,
+  "peak_rss_ollama_mb": 4986.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 458.04,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "run_name": "E1_compact",
+ "run_label": "standard",
+ "config": {
+  "seed": 42,
+  "data": {
+   "raw_csv": "data/raw/Network_Dataset.csv",
+   "processed_dir": "data/processed",
+   "target": "attack_category",
+   "classes": [
+    "benign",
+    "dos",
+    "ddos",
+    "probe",
+    "web",
+    "bruteforce"
+   ],
+   "label_cols": [
+    "attack_category",
+    "attack_type",
+    "traffic_type"
+   ],
+   "id_cols": [
+    "uid",
+    "src_ip",
+    "dst_ip",
+    "src_port"
+   ],
+   "split": {
+    "mode": "feature_hash",
+    "fractions": [
+     0.7,
+     0.15,
+     0.15
+    ]
+   },
+   "train_cap_per_class": 150000
+  },
+  "detector": {
+   "model_id": "lgbm-oran-idd-v1",
+   "params": {
+    "n_estimators": 1500,
+    "learning_rate": 0.08,
+    "num_leaves": 31,
+    "max_depth": -1,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_lambda": 1.0,
+    "class_weight": "none"
+   },
+   "early_stopping_rounds": 30
+  },
+  "agent": {
+   "backend": "ollama",
+   "ollama_url": "http://localhost:11434",
+   "model": "qwen2.5:7b-instruct",
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "num_ctx": 8192,
+   "seed": 42,
+   "tool_output": "compact",
+   "budgets": {
+    "max_tool_calls": 10,
+    "max_llm_calls": 14,
+    "max_total_tokens": 40000,
+    "max_wall_seconds": 300,
+    "max_retries_per_tool": 1,
+    "max_assessment_repairs": 1
+   },
+   "required_tools": [
+    "inspect_traffic",
+    "run_detector",
+    "explain_prediction",
+    "retrieve_knowledge"
+   ],
+   "low_confidence": 0.6,
+   "low_margin": 0.2
+  },
+  "knowledge": {
+   "corpus": "knowledge/corpus.jsonl",
+   "top_k": 3
+  },
+  "eval": {
+   "n_per_class_typical": 2,
+   "n_difficult": 12,
+   "cases_file": "artifacts/eval_cases.json",
+   "labels_file": "artifacts/eval_labels.json"
+  }
+ },
+ "llm": {
+  "backend": "ollama",
+  "ollama_version": "0.40.18",
+  "model": "qwen2.5:7b-instruct",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "family": "qwen2",
+  "parameter_size": "7.6B",
+  "quantization_level": "Q4_K_M",
+  "format": "gguf",
+  "license_first_line": "Apache License",
+  "options": {
+   "temperature": 0.0,
+   "top_p": 1.0,
+   "num_ctx": 8192,
+   "seed": 42
+  }
+ },
+ "hardware": {
+  "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "processor": "arm",
+  "cpu_count_logical": 10,
+  "cpu_count_physical": 10,
+  "ram_gb": 16.0,
+  "python": "3.14.10",
+  "chip": "Apple M1 Pro"
+ },
+ "warmup": {
+  "tools_s": 0.578,
+  "llm_load_s": 0.562,
+  "schema_probe": "ok"
+ },
+ "cases": [
+  "CASE-1633C2",
+  "CASE-17BD59",
+  "CASE-20F2F7",
+  "CASE-2D3C9F",
+  "CASE-369BF7",
+  "CASE-3F7EF3",
+  "CASE-45E581",
+  "CASE-4C109E",
+  "CASE-69C755",
+  "CASE-80E6D6",
+  "CASE-933CC8",
+  "CASE-A0FAB7",
+  "CASE-A1739C",
+  "CASE-AF27FF",
+  "CASE-B8ED6D",
+  "CASE-C2F106",
+  "CASE-D392D8",
+  "CASE-DC3F3C",
+  "CASE-DF558C",
+  "CASE-E590B8",
+  "CASE-EDD1A7",
+  "CASE-FAAA35",
+  "CASE-FAC684",
+  "CASE-FE6947"
+ ],
+ "repeats": 3,
+ "cache_condition": "warm model (loaded by warm-up call), tool cache is per-investigation only"
+}

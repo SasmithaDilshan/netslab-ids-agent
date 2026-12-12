@@ -1,0 +1,69 @@
+{
+ "investigation_id": "INV-AF27FF-16d403",
+ "case_id": "CASE-AF27FF",
+ "status": "complete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": true,
+ "missing_required_tools": [],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 0,
+ "n_cached_tool_calls": 0,
+ "n_findings": 6,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 0.16666666666666666,
+ "evidence_refs_cited": 6,
+ "evidence_refs_resolved": 6,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "knowledge",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": true,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "The service is FTP, which is commonly used in brute force attacks.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The destination port 21 is used for FTP, a common target in brute force attacks.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The connection state SF indicates normal establishment and termination, consistent with benign behavior but also with attack patterns.",
+   "type": "observation",
+   "problems": [
+    "value_mismatch:conn_state=SF"
+   ],
+   "supported": false
+  },
+  {
+   "claim": "The model predicts 'bruteforce' with a high confidence score.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The model supports the 'bruteforce' class based on the service, destination port, and connection state.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "The MITRE ATT&CK T1110.001 technique describes password guessing attacks using FTP and port 21.",
+   "type": "knowledge",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": true
+}

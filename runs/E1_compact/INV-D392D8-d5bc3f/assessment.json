@@ -1,0 +1,132 @@
+{
+ "investigation_id": "INV-D392D8-d5bc3f",
+ "case_id": "CASE-D392D8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15532,
+  "completion_tokens": 1270,
+  "llm_wall_s": 57.75543437618762,
+  "tool_wall_s": 0.18090574990492314,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.866118999999999,
+  "eval_s": 50.651853,
+  "wall_s": 57.969
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows rare connection states and high packet sizes, consistent with a DDoS attack. The model and explanation support this, and the knowledge confirms the behavior.",
+  "key_findings": [
+   {
+    "claim": "Rare connection state RSTRH",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": [
+     "CF-ACK-1"
+    ]
+   },
+   {
+    "claim": "High packet sizes",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "src_bytes_per_pkt",
+    "value": "26.666666",
+    "direction": "supports",
+    "passage_ids": [
+     "CF-ACK-1"
+    ]
+   },
+   {
+    "claim": "Model predicts DDoS with high confidence",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation supports DDoS with rare connection state and high packet sizes",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": [
+     "CF-ACK-1"
+    ]
+   },
+   {
+    "claim": "ACK flood DDoS attack behavior confirmed",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-ACK-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign traffic with rare connection states",
+   "Other types of attacks with similar traffic patterns"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps in dataset"
+  ],
+  "recommended_response": "Implement rate limiting and packet filtering to mitigate potential DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 58.117,
+  "cpu_seconds_harness_plus_ollama": 139.687,
+  "peak_rss_harness_mb": 148.2,
+  "peak_rss_ollama_mb": 4939.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 698.44,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

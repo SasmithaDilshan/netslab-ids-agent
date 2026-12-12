@@ -1,0 +1,80 @@
+{
+ "case_id": "CASE-AF27FF",
+ "record_ids": [
+  "R466e62412a"
+ ],
+ "evidence": [
+  {
+   "kind": "observation",
+   "record_id": "R466e62412a",
+   "values": {
+    "proto": "tcp",
+    "service": "ftp",
+    "conn_state": "SF",
+    "history": "ShAdDaFf",
+    "duration": 2.810224,
+    "src_bytes": 24.0,
+    "dst_bytes": 76.0,
+    "src_pkts": 7,
+    "dst_pkts": 7,
+    "src_ip_bytes": 396,
+    "dst_ip_bytes": 448,
+    "dst_port": 21,
+    "http_trans_depth": 0,
+    "is_GET_mthd": 0,
+    "http_status_error": 0,
+    "files_total_bytes": 0.0
+   },
+   "conn_state_meaning": "normal establishment and termination (complete connection)",
+   "history_decoded": "originator SYN; responder SYN-ACK; originator ACK; responder data; originator data; responder ACK; originator FIN; responder FIN",
+   "semantics_source": "Zeek Conn::Info documentation",
+   "evidence_id": "E1.1"
+  },
+  {
+   "kind": "benign_comparison",
+   "record_id": "R466e62412a",
+   "reference": "train-split benign flows (n=119924)",
+   "comparisons": [
+    {
+     "field": "service",
+     "value": "ftp",
+     "benign_frequency": 0.0,
+     "rare_in_benign": true
+    },
+    {
+     "field": "history",
+     "value": "ShAdDaFf",
+     "benign_frequency": 0.0,
+     "rare_in_benign": true
+    },
+    {
+     "field": "dst_port",
+     "value": 21,
+     "benign_median": 80.0,
+     "benign_p05_p95": [
+      53.0,
+      5353.0
+     ],
+     "position": "<p01",
+     "outside_benign_p01_p99": true
+    }
+   ],
+   "evidence_id": "E1.2"
+  },
+  {
+   "kind": "peer_context",
+   "record_id": "R466e62412a",
+   "window": "held-out flows with same dst_ip, dst_port, proto (no timestamps in dataset)",
+   "n_peer_flows": 1142,
+   "distinct_src_ips": 3,
+   "same_src_ip_share": 0.3433,
+   "top_conn_states": {
+    "SF": 0.979,
+    "REJ": 0.0175,
+    "S1": 0.0035
+   },
+   "median_src_pkts": 14.0,
+   "evidence_id": "E1.3"
+  }
+ ]
+}

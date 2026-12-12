@@ -1,0 +1,125 @@
+{
+ "investigation_id": "INV-8E6B22-df4c48",
+ "case_id": "DEV-8E6B22",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16955,
+  "completion_tokens": 992,
+  "llm_wall_s": 54.33134829089977,
+  "tool_wall_s": 0.31912654102779925,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.530441,
+  "eval_s": 41.466997000000006,
+  "wall_s": 54.736
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a typical HTTPS connection, but the peer context suggests a DDoS attack. The model's prediction is uncertain, and the traffic could be part of a DDoS attack simulation.",
+  "key_findings": [
+   {
+    "claim": "The connection is typical HTTPS with normal duration and packet count.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The peer context shows a high share of connections with the same destination IP and port, which could indicate a DDoS attack.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts a 'dos' attack with low confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic is not clearly a DOS attack, as the model's supporting contributions are significant.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be part of a DDoS attack simulation, such as the Slowloris attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic is part of a DDoS attack simulation.",
+   "The traffic is benign activity."
+  ],
+  "limitations": [
+   "The model's prediction is uncertain due to low confidence scores.",
+   "The traffic could be part of a DDoS attack simulation, but this is not confirmed."
+  ],
+  "recommended_response": "Monitor the traffic and perform a manual review to confirm the nature of the activity.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 54.999,
+  "cpu_seconds_harness_plus_ollama": 100.22,
+  "peak_rss_harness_mb": 128.7,
+  "peak_rss_ollama_mb": 673.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 501.1,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

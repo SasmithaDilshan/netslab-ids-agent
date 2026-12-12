@@ -1,0 +1,24 @@
+{
+ "query": "BRUTEFORCE vs DOS: Connection Attempts vs Fingerprinting",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1110.001-1",
+   "source_title": "MITRE ATT&CK T1110.001 Brute Force: Password Guessing",
+   "url": "https://attack.mitre.org/techniques/T1110/001/",
+   "bm25_score": 4.861,
+   "text": "Password guessing systematically tries common passwords against accounts on remotely accessible services such as SSH (22/tcp) and FTP (21/tcp). It appears as repeated authentication attempts and failures from one or a few sources over time; mitigations include lockout thresholds, MFA and conditional access.",
+   "evidence_id": "E10.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "NMAP-OS-1",
+   "source_title": "Nmap Reference Guide: OS Detection",
+   "url": "https://nmap.org/book/man-os-detection.html",
+   "bm25_score": 4.101,
+   "text": "Nmap OS fingerprinting sends crafted TCP and UDP probes and compares details of the replies (initial sequence numbers, TCP options and ordering, IP ID behaviour, window size) to a database of thousands of fingerprints; it works best when at least one open and one closed TCP port are found.",
+   "evidence_id": "E10.2"
+  }
+ ],
+ "n_hits": 2
+}

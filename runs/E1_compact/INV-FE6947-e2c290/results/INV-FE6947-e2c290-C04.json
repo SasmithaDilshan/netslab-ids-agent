@@ -1,0 +1,24 @@
+{
+ "query": "HTTP transaction depth 103, connection state SF, byte ratio 23.93, benign traffic",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-2",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 10.324,
+   "text": "conn_state SF denotes normal establishment and termination of a connection, with byte counts. S1 means established but not terminated. S2/S3 mean established with a close attempt from originator/responder that got no reply. RSTO and RSTR mean an established connection aborted by an originator or responder reset.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "CROSSLAYER-1",
+   "source_title": "Cross-Layer Intrusion Detection in 5G O-RAN: Gains and Limits of Fusing Radio Telemetry with Network Flow Records (arXiv:2606.22450)",
+   "url": "https://arxiv.org/abs/2606.22450",
+   "bm25_score": 4.541,
+   "text": "On NetsLab-5GORAN-IDD, row-level random splitting leaks almost all experiment runs across partitions; the study uses run-disjoint splits. Flow-only detectors frequently confuse DoS with benign traffic, and multiclass macro-F1 stays well below row-split results, indicating that optimistic scores largely reflect leakage.",
+   "evidence_id": "E4.2"
+  }
+ ],
+ "n_hits": 2
+}

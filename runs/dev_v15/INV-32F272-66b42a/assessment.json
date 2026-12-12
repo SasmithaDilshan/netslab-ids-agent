@@ -1,0 +1,118 @@
+{
+ "investigation_id": "INV-32F272-66b42a",
+ "case_id": "DEV-32F272",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21995,
+  "completion_tokens": 1327,
+  "llm_wall_s": 68.03260729298927,
+  "tool_wall_s": 0.1995263749267906,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.306913998999999,
+  "eval_s": 54.343503000000005,
+  "wall_s": 68.369
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": "benign",
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a DNS query with high packet and byte counts, which is unusual for benign activity. However, the model predicts benign with high confidence.",
+  "key_findings": [
+   {
+    "claim": "DNS query with high packet and byte counts",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Model predicts benign with high confidence",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation supports benign but HTTP status error and duration oppose",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Knowledge suggests possible Slowloris DDoS or benign activity",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "CF-SLOWLORIS-1",
+     "OWASP-SQLI-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "benign DNS query",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "single-flow view",
+   "model confidence vs unusual behavior"
+  ],
+  "recommended_response": "Monitor and review the traffic for further signs of DDoS or benign activity.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 68.56,
+  "cpu_seconds_harness_plus_ollama": 148.533,
+  "peak_rss_harness_mb": 128.7,
+  "peak_rss_ollama_mb": 669.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 742.67,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

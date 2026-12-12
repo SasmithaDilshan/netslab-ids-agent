@@ -1,0 +1,127 @@
+{
+ "investigation_id": "INV-369BF7-e6922a",
+ "case_id": "CASE-369BF7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15181,
+  "completion_tokens": 1324,
+  "llm_wall_s": 59.24894812493585,
+  "tool_wall_s": 0.1334256661357358,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.461289000000001,
+  "eval_s": 52.568537000000006,
+  "wall_s": 59.469
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows a single UDP connection with a normal connection state and no HTTP errors, supporting a benign classification. However, the model's weak margin and the possibility of a benign-typical attack pattern make a clear decision difficult.",
+  "key_findings": [
+   {
+    "claim": "The connection state is 'SF', indicating normal establishment and termination.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E4.1"
+    ],
+    "feature": "conn_state",
+    "value": "SF",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The model predicts 'benign' with a weak margin.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The absence of HTTP errors supports a benign classification.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "http_status_error",
+    "value": 0.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'benign' class due to the connection state and HTTP errors.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection state 'SF' is normal and indicates a normal connection establishment and termination.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "A benign-typical attack pattern could still be present.",
+   "The model's weak margin could indicate a false negative."
+  ],
+  "limitations": [
+   "The model's weak margin and the possibility of a benign-typical attack pattern make a clear decision difficult.",
+   "Single-flow view without timestamps limits the analysis."
+  ],
+  "recommended_response": "Recommend human review to further investigate the traffic pattern.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 59.624,
+  "cpu_seconds_harness_plus_ollama": 146.449,
+  "peak_rss_harness_mb": 156.2,
+  "peak_rss_ollama_mb": 4934.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 732.24,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

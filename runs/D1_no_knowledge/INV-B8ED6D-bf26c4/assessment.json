@@ -1,0 +1,102 @@
+{
+ "investigation_id": "INV-B8ED6D-bf26c4",
+ "case_id": "CASE-B8ED6D",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21360,
+  "completion_tokens": 1230,
+  "llm_wall_s": 62.09188179101329,
+  "tool_wall_s": 0.21520108403638005,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.773952000000001,
+  "eval_s": 50.036649,
+  "wall_s": 62.381
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "medium",
+  "confidence_in_assessment": "medium",
+  "summary": "The detector is highly confident in a DDoS attack, and the traffic shows rare patterns such as RSTRH connection state and minimal packet sizes, which are consistent with DDoS behavior.",
+  "key_findings": [
+   {
+    "claim": "RSTRH connection state is rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "Detector predicts DDoS with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "RSTRH connection state and minimal packet sizes support DDoS prediction.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "Benign network behavior with rare connection states.",
+   "Network testing or debugging with unusual patterns."
+  ],
+  "limitations": [
+   "Knowledge retrieval tool unavailable",
+   "Single-flow view"
+  ],
+  "recommended_response": "Implement rate limiting and monitoring for the affected service to mitigate potential DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 62.454,
+  "cpu_seconds_harness_plus_ollama": 140.995,
+  "peak_rss_harness_mb": 148.5,
+  "peak_rss_ollama_mb": 4911.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 704.97,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

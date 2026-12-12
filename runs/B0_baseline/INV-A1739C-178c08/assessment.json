@@ -1,0 +1,120 @@
+{
+ "investigation_id": "INV-A1739C-178c08",
+ "case_id": "CASE-A1739C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16197,
+  "completion_tokens": 775,
+  "llm_wall_s": 43.29511320835445,
+  "tool_wall_s": 0.17828341608401388,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.706168,
+  "eval_s": 31.314362,
+  "wall_s": 43.544
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a single UDP connection attempt to a non-well-known port with no replies, consistent with a probe attack such as a TCP SYN scan or Nmap OS fingerprinting.",
+  "key_findings": [
+   {
+    "claim": "Single UDP connection attempt to port 10729 with no replies.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1",
+     "NMAP-OS-1"
+    ]
+   },
+   {
+    "claim": "Model predicts probe with high confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation supports probe class with strong contributions.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Traffic consistent with TCP SYN scan or Nmap OS fingerprinting.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1",
+     "NMAP-OS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign network traffic",
+   "Other types of scans or probes"
+  ],
+  "limitations": [],
+  "recommended_response": "Monitor and log the traffic, but no immediate action required.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 43.603,
+  "cpu_seconds_harness_plus_ollama": 85.053,
+  "peak_rss_harness_mb": 143.5,
+  "peak_rss_ollama_mb": 4955.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 425.27,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

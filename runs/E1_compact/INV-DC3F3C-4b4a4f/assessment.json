@@ -1,0 +1,138 @@
+{
+ "investigation_id": "INV-DC3F3C-4b4a4f",
+ "case_id": "CASE-DC3F3C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15574,
+  "completion_tokens": 1608,
+  "llm_wall_s": 72.38226933195256,
+  "tool_wall_s": 0.12210737483110279,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.688806,
+  "eval_s": 64.153397,
+  "wall_s": 72.592
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a single connection to port 443 with a connection state 'S1', which is typical for HTTPS. The detector's prediction is weak, and the knowledge suggests potential service exhaustion, but the evidence is not conclusive.",
+  "key_findings": [
+   {
+    "claim": "Single connection to port 443 with connection state 'S1'",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Multiple connections to the same destination",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": "distinct_src_ips",
+    "value": "5",
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Detector predicts 'dos' with a weak score",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state 'S1' and lack of HTTP requests support 'ddos'",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "Multiple connections to the same destination oppose 'ddos'",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_bytes_per_pkt",
+    "value": "44.57143",
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "Service exhaustion flood targets a specific network service",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1499.002-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign web service connection",
+   "Service exhaustion flood targeting the web service"
+  ],
+  "limitations": [
+   "Weak evidence from the detector",
+   "Multiple connections to the same destination",
+   "Small margin in the detector's prediction"
+  ],
+  "recommended_response": "Monitor the connection and review the traffic in context.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 72.74,
+  "cpu_seconds_harness_plus_ollama": 179.589,
+  "peak_rss_harness_mb": 130.1,
+  "peak_rss_ollama_mb": 4967.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 897.95,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

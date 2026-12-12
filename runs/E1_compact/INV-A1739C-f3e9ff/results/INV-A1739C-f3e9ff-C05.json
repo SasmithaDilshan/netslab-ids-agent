@@ -1,0 +1,36 @@
+{
+ "case_id": "CASE-A1739C",
+ "record_ids": [
+  "Rae436e3031"
+ ],
+ "evidence": [
+  {
+   "kind": "observation",
+   "record_id": "Rae436e3031",
+   "values": {
+    "src_ip_bytes": 28
+   },
+   "semantics_source": "Zeek Conn::Info documentation",
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "benign_comparison",
+   "record_id": "Rae436e3031",
+   "reference": "train-split benign flows (n=119924)",
+   "comparisons": [
+    {
+     "field": "src_ip_bytes",
+     "value": 28,
+     "benign_median": 61484.0,
+     "benign_p05_p95": [
+      83.0,
+      122968.0
+     ],
+     "position": "<p01",
+     "outside_benign_p01_p99": true
+    }
+   ],
+   "evidence_id": "E5.2"
+  }
+ ]
+}

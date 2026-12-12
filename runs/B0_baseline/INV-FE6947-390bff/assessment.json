@@ -1,0 +1,118 @@
+{
+ "investigation_id": "INV-FE6947-390bff",
+ "case_id": "CASE-FE6947",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22590,
+  "completion_tokens": 1220,
+  "llm_wall_s": 67.04477033286821,
+  "tool_wall_s": 0.16610708320513368,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 15.211901000000001,
+  "eval_s": 50.216536000000005,
+  "wall_s": 67.285
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows typical benign HTTP behavior, with normal connection states and byte counts. The detector is highly confident in the 'benign' class, and the explanation supports this. There is no evidence of an attack.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical benign HTTP behavior.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector is highly confident in the 'benign' class.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The explanation supports the 'benign' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "http_trans_depth",
+    "value": 103.0,
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic does not match known attack patterns.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "T1499.002-1",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "HTTP flood",
+   "Slowloris attack"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Monitor the network for any unusual activity.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 67.408,
+  "cpu_seconds_harness_plus_ollama": 138.15,
+  "peak_rss_harness_mb": 151.2,
+  "peak_rss_ollama_mb": 5019.3,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 690.75,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

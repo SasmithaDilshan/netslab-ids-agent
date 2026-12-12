@@ -1,0 +1,113 @@
+{
+ "investigation_id": "INV-933CC8-99775b",
+ "case_id": "CASE-933CC8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16446,
+  "completion_tokens": 877,
+  "llm_wall_s": 49.59526412701234,
+  "tool_wall_s": 0.09181858308147639,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.214473,
+  "eval_s": 35.587515999999994,
+  "wall_s": 49.764
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "bruteforce",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows characteristics of a brute-force attack, with a single connection attempt rejected and minimal packet exchange. The model and explanations strongly support this class.",
+  "key_findings": [
+   {
+    "claim": "Single connection attempt rejected (REJ) with minimal packet exchange.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "High confidence in 'bruteforce' class from the model.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Significant contributions from features like 'dst_port', 'src_ip_bytes', and 'src_bytes_per_pkt' support the 'bruteforce' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could also be a slowloris DDoS attack, as it shares some characteristics.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "slowloris DDoS attack"
+  ],
+  "limitations": [
+   "single-flow view",
+   "no timestamps"
+  ],
+  "recommended_response": "Monitor the source IP and take appropriate measures to mitigate potential brute-force attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 50.02,
+  "cpu_seconds_harness_plus_ollama": 100.621,
+  "peak_rss_harness_mb": 144.5,
+  "peak_rss_ollama_mb": 5032.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 503.1,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

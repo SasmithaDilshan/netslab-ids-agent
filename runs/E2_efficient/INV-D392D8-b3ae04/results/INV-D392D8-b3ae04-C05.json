@@ -1,0 +1,24 @@
+{
+ "query": "probe scan",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1595.001-1",
+   "source_title": "MITRE ATT&CK T1595.001 Active Scanning: Scanning IP Blocks",
+   "url": "https://attack.mitre.org/techniques/T1595/001/",
+   "bm25_score": 3.802,
+   "text": "Active scanning of IP blocks ranges from simple ICMP pings to probes that elicit banners revealing host software; detection focuses on repeated connection attempts and probing across many addresses. Scanning usually precedes exploitation rather than causing direct impact.",
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1046-1",
+   "source_title": "MITRE ATT&CK T1046 Network Service Discovery",
+   "url": "https://attack.mitre.org/techniques/T1046/",
+   "bm25_score": 3.477,
+   "text": "Network service discovery is reconnaissance in which an adversary enumerates services on remote hosts, typically with port scanners such as Nmap or masscan, sometimes only checking whether a TCP connection can be established. Detection looks for rapid connection attempts to many ports or hosts from one source within a time window.",
+   "evidence_id": "E5.2"
+  }
+ ],
+ "n_hits": 2
+}

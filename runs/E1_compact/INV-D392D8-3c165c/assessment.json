@@ -1,0 +1,123 @@
+{
+ "investigation_id": "INV-D392D8-3c165c",
+ "case_id": "CASE-D392D8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15523,
+  "completion_tokens": 1226,
+  "llm_wall_s": 56.02897500095423,
+  "tool_wall_s": 0.13825683284085244,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.017697999999999,
+  "eval_s": 48.75636299999999,
+  "wall_s": 56.234
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows rare connection states and a high share of connections with the same destination, which are characteristics of a DDoS attack. The model and explanation support this, and the knowledge passage confirms that many contributing sources is a characteristic of DDoS.",
+  "key_findings": [
+   {
+    "claim": "Rare connection state RSTRH",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": [
+     "T1498.001-2"
+    ]
+   },
+   {
+    "claim": "High share of connections with the same destination",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": "distinct_src_ips",
+    "value": "5",
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Model supports DDoS class",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation supports DDoS class",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Many contributing sources is a characteristic of DDoS",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1498.001-2",
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Implement rate limiting and IP blacklisting to mitigate the attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 56.287,
+  "cpu_seconds_harness_plus_ollama": 134.934,
+  "peak_rss_harness_mb": 204.5,
+  "peak_rss_ollama_mb": 4930.2,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 674.67,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

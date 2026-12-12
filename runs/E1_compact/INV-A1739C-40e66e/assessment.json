@@ -1,0 +1,110 @@
+{
+ "investigation_id": "INV-A1739C-40e66e",
+ "case_id": "CASE-A1739C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11643,
+  "completion_tokens": 895,
+  "llm_wall_s": 42.74545549892355,
+  "tool_wall_s": 0.15223687386605889,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 5.833219,
+  "eval_s": 35.329971,
+  "wall_s": 42.977
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "probe",
+  "severity": "low",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows a single UDP connection attempt to port 10729 with an unusually low byte count, consistent with a Slowloris DDoS attack, which is a type of probe attack.",
+  "key_findings": [
+   {
+    "claim": "Single UDP connection attempt to port 10729 with low byte count",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "High confidence from the model",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Contribution from destination port, byte ratio, and duration supports probe class",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 10729.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Behavior consistent with Slowloris DDoS attack",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "Monitor the network for further signs of Slowloris DDoS attack and implement per-IP connection limits and timeouts.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 43.171,
+  "cpu_seconds_harness_plus_ollama": 95.154,
+  "peak_rss_harness_mb": 144.6,
+  "peak_rss_ollama_mb": 4932.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 475.77,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

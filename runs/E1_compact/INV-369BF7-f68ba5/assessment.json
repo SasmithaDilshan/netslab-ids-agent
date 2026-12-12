@@ -1,0 +1,117 @@
+{
+ "investigation_id": "INV-369BF7-f68ba5",
+ "case_id": "CASE-369BF7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11334,
+  "completion_tokens": 777,
+  "llm_wall_s": 36.47971170884557,
+  "tool_wall_s": 0.09919362619984895,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 5.676330999999999,
+  "eval_s": 30.587348,
+  "wall_s": 36.647
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a normal UDP connection with no HTTP errors, but the model's confidence is low, indicating insufficient evidence to make a definitive decision.",
+  "key_findings": [
+   {
+    "claim": "The connection state is normal (SF).",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "conn_state",
+    "value": "SF",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The model predicts 'benign' with a low confidence score.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'benign' class due to the normal connection state and absence of HTTP errors.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic shows a normal UDP connection with no HTTP errors.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "ZEEK-CONN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a benign UDP connection.",
+   "The model might be overfitting or underfitting."
+  ],
+  "limitations": [
+   "Single-flow view",
+   "Low model confidence"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 36.824,
+  "cpu_seconds_harness_plus_ollama": 84.214,
+  "peak_rss_harness_mb": 129.3,
+  "peak_rss_ollama_mb": 4894.5,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 421.07,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

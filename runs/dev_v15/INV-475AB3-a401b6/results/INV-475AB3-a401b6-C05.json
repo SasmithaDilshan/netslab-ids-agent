@@ -1,0 +1,33 @@
+{
+ "query": "Connection established with 2 source packets and 6 destination packets, destination port 443, no HTTP transaction depth, low number of packets, files_total_bytes 0.0",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-LOG-1",
+   "source_title": "Zeek documentation: conn.log",
+   "url": "https://docs.zeek.org/en/master/logs/conn.html",
+   "bm25_score": 14.131,
+   "text": "In conn.log, orig_bytes counts application-layer payload bytes sent by the originator, whereas orig_ip_bytes counts all IP-level bytes including headers; a flow can therefore have orig_bytes of 0 yet non-zero orig_ip_bytes when only control packets (e.g. SYN or ACK) were sent.",
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "CF-SLOWLORIS-1",
+   "source_title": "Cloudflare Learning Center: Slowloris DDoS attack",
+   "url": "https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/",
+   "bm25_score": 12.161,
+   "text": "Slowloris is a low-and-slow application-layer DoS: the attacker opens many HTTP connections, sends incomplete headers and periodically adds fragments so connections stay open, occupying server threads with little bandwidth. Indicators are long-lived HTTP connections with very few bytes. Mitigations include per-IP connection limits and timeouts.",
+   "evidence_id": "E5.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "NMAP-SCAN-1",
+   "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+   "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+   "bm25_score": 11.47,
+   "text": "In a TCP SYN (half-open) scan, a SYN-ACK reply marks a port open, a RST marks it closed and silence marks it filtered; the scanner does not complete the handshake. UDP scans infer closed ports from ICMP port-unreachable replies. Scans therefore leave many short flows with one or two packets and REJ/S0-like states across many destination ports.",
+   "evidence_id": "E5.3"
+  }
+ ],
+ "n_hits": 3
+}

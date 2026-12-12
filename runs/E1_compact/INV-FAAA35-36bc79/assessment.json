@@ -1,0 +1,114 @@
+{
+ "investigation_id": "INV-FAAA35-36bc79",
+ "case_id": "CASE-FAAA35",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11700,
+  "completion_tokens": 865,
+  "llm_wall_s": 40.46535237401258,
+  "tool_wall_s": 0.08588520798366517,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.147949,
+  "eval_s": 34.075051,
+  "wall_s": 40.619
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows patterns that could be indicative of a brute force attack, but the model's confidence is weak. Further human review is recommended.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a history with many retransmissions and a FIN packet.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with a high score but a weak margin.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic shows a high byte count per packet, supporting the 'bruteforce' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "src_bytes_per_pkt",
+    "value": 78.153847,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic pattern aligns with the description of a brute force attack.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1110.001-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "It could be a benign HTTP request with a high byte count per packet.",
+   "It could be a slowloris DDoS attack, which also involves long-lived HTTP connections."
+  ],
+  "limitations": [
+   "The model's confidence is weak with a margin of 0.13.",
+   "The traffic could be a benign HTTP request with a high byte count per packet."
+  ],
+  "recommended_response": "Human review is recommended to confirm the nature of the traffic.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 40.872,
+  "cpu_seconds_harness_plus_ollama": 94.837,
+  "peak_rss_harness_mb": 152.6,
+  "peak_rss_ollama_mb": 4896.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 474.19,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

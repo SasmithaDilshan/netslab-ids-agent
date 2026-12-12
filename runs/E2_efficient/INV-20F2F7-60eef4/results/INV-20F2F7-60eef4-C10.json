@@ -1,0 +1,24 @@
+{
+ "query": "bruteforce traffic patterns and signatures",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1110.001-1",
+   "source_title": "MITRE ATT&CK T1110.001 Brute Force: Password Guessing",
+   "url": "https://attack.mitre.org/techniques/T1110/001/",
+   "bm25_score": 3.956,
+   "text": "Password guessing systematically tries common passwords against accounts on remotely accessible services such as SSH (22/tcp) and FTP (21/tcp). It appears as repeated authentication attempts and failures from one or a few sources over time; mitigations include lockout thresholds, MFA and conditional access.",
+   "evidence_id": "E10.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "NETSLAB-DS-1",
+   "source_title": "NetsLab-5GORAN-IDD dataset page, NetsLab UCD",
+   "url": "https://netslab.ucd.ie/netslab-5g-oran-idd/",
+   "bm25_score": 2.678,
+   "text": "NetsLab-5GORAN-IDD was collected on a physical 5G Open RAN testbed at University College Dublin by simulating DoS and DDoS attacks against the O-Cloud edge server alongside benign traffic, with both network-flow and UE radio metrics recorded.",
+   "evidence_id": "E10.2"
+  }
+ ],
+ "n_hits": 2
+}

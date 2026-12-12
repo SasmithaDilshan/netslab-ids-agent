@@ -1,0 +1,33 @@
+{
+ "query": "tcp connection established, small packet counts, benign HTTP request, 80 port",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "ZEEK-CONN-2",
+   "source_title": "Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)",
+   "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+   "bm25_score": 7.63,
+   "text": "conn_state SF denotes normal establishment and termination of a connection, with byte counts. S1 means established but not terminated. S2/S3 mean established with a close attempt from originator/responder that got no reply. RSTO and RSTR mean an established connection aborted by an originator or responder reset.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1046-1",
+   "source_title": "MITRE ATT&CK T1046 Network Service Discovery",
+   "url": "https://attack.mitre.org/techniques/T1046/",
+   "bm25_score": 6.774,
+   "text": "Network service discovery is reconnaissance in which an adversary enumerates services on remote hosts, typically with port scanners such as Nmap or masscan, sometimes only checking whether a TCP connection can be established. Detection looks for rapid connection attempts to many ports or hosts from one source within a time window.",
+   "evidence_id": "E4.2"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "OWASP-SQLI-1",
+   "source_title": "OWASP Community: SQL Injection",
+   "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+   "bm25_score": 4.927,
+   "text": "SQL injection inserts attacker-controlled SQL through client input (e.g. HTTP request parameters) into a dynamically built query, enabling data disclosure, authentication bypass, data modification and sometimes OS command execution.",
+   "evidence_id": "E4.3"
+  }
+ ],
+ "n_hits": 3
+}

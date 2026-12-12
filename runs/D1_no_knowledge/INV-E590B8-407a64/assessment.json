@@ -1,0 +1,104 @@
+{
+ "investigation_id": "INV-E590B8-407a64",
+ "case_id": "CASE-E590B8",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16174,
+  "completion_tokens": 677,
+  "llm_wall_s": 38.25579604296945,
+  "tool_wall_s": 0.1536258339183405,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 10.649916,
+  "eval_s": 27.349669,
+  "wall_s": 38.477
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows characteristics of a potential bruteforce attack, but the model's confidence is low, and the evidence is insufficient to make a definitive decision.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a connection attempt with low byte counts and a short duration.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with a high score but a small margin.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'bruteforce' class with features like 'dst_port', 'src_bytes_per_pkt', and 'conn_state'.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "benign network activity",
+   "scanning or probing"
+  ],
+  "limitations": [
+   "knowledge retrieval tool unavailable",
+   "single-flow view",
+   "low confidence in model prediction"
+  ],
+  "recommended_response": "Monitor the network and consider human review",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 38.671,
+  "cpu_seconds_harness_plus_ollama": 78.18,
+  "peak_rss_harness_mb": 184.4,
+  "peak_rss_ollama_mb": 4848.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 390.9,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "investigation_id": "INV-DC3F3C-08e19b",
+ "case_id": "CASE-DC3F3C",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15439,
+  "completion_tokens": 1408,
+  "llm_wall_s": 64.10401220805943,
+  "tool_wall_s": 0.15540374885313213,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.4812650000000005,
+  "eval_s": 55.975471,
+  "wall_s": 64.294
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a single connection to port 443 with no HTTP requests or errors, which is typical of benign activity. The model's prediction is uncertain, and the explanations do not strongly support a 'dos' attack. The knowledge retrieved suggests that slowloris attacks could be a plausible explanation, but the current traffic does not match this pattern closely.",
+  "key_findings": [
+   {
+    "claim": "Single connection to port 443 with no HTTP requests or errors.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Model predicts 'dos' with low confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanations support 'dos' due to destination port 443, lack of file transfers, and packet rate.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "dst_port",
+    "value": 443.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Knowledge suggests slowloris attacks could be a plausible explanation.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1190-1",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign activity: Single connection to a common port with no HTTP requests.",
+   "Slowloris attack: Long-lived HTTP connections with very few bytes."
+  ],
+  "limitations": [
+   "Weak evidence from the model",
+   "Traffic does not strongly match known attack patterns"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 64.418,
+  "cpu_seconds_harness_plus_ollama": 156.166,
+  "peak_rss_harness_mb": 171.9,
+  "peak_rss_ollama_mb": 4972.4,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 780.83,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

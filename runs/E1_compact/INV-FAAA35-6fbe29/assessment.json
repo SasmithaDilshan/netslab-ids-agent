@@ -1,0 +1,118 @@
+{
+ "investigation_id": "INV-FAAA35-6fbe29",
+ "case_id": "CASE-FAAA35",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15646,
+  "completion_tokens": 1390,
+  "llm_wall_s": 62.794610542128794,
+  "tool_wall_s": 0.17033508198801428,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.888307999999999,
+  "eval_s": 55.691608,
+  "wall_s": 63.004
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows characteristics of a Slowloris DDoS attack, but the model's weak margin and the possibility of benign activity make the decision uncertain.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a rare history: ShADTadtfFR, with many retransmissions and a FIN packet.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-4"
+    ]
+   },
+   {
+    "claim": "The model predicts 'bruteforce' with a high score, but the margin to the second class is only 0.13.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'bruteforce' class with features like high byte count per packet and retransmission.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "src_bytes_per_pkt",
+    "value": 78.153847,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be benign activity, as the model's margin is weak.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-4",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP activity with a rare history.",
+   "A Slowloris DDoS attack with a weak model prediction."
+  ],
+  "limitations": [
+   "The model's weak margin indicates uncertainty.",
+   "The traffic could be benign activity."
+  ],
+  "recommended_response": "Monitor the traffic and consider human review.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 63.132,
+  "cpu_seconds_harness_plus_ollama": 151.338,
+  "peak_rss_harness_mb": 152.9,
+  "peak_rss_ollama_mb": 4923.8,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 756.69,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

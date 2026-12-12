@@ -1,0 +1,58 @@
+{
+ "investigation_id": "INV-69C755-d33812",
+ "case_id": "CASE-69C755",
+ "status": "incomplete",
+ "trace_integrity_sha256_ok": true,
+ "required_tools_complete": false,
+ "missing_required_tools": [
+  "retrieve_knowledge"
+ ],
+ "n_tool_calls": 4,
+ "n_failed_tool_calls": 1,
+ "n_cached_tool_calls": 0,
+ "n_findings": 4,
+ "n_unsupported_findings": 1,
+ "unsupported_claim_rate": 0.25,
+ "evidence_refs_cited": 5,
+ "evidence_refs_resolved": 5,
+ "evidence_resolution_rate": 1.0,
+ "finding_type_coverage": [
+  "explanation",
+  "model",
+  "observation"
+ ],
+ "all_finding_types_present": false,
+ "policy": {
+  "weak_detector_evidence": false,
+  "compliant": true
+ },
+ "findings": [
+  {
+   "claim": "Connection state RSTRH is rare in benign traffic.",
+   "type": "observation",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Low byte counts per packet are rare in benign traffic.",
+   "type": "observation",
+   "problems": [
+    "value_mismatch:src_bytes_per_pkt=26.666666"
+   ],
+   "supported": false
+  },
+  {
+   "claim": "The model predicts 'ddos' with high confidence.",
+   "type": "model",
+   "problems": [],
+   "supported": true
+  },
+  {
+   "claim": "Connection state RSTRH and low byte counts per packet support the 'ddos' class.",
+   "type": "explanation",
+   "problems": [],
+   "supported": true
+  }
+ ],
+ "valid": false
+}

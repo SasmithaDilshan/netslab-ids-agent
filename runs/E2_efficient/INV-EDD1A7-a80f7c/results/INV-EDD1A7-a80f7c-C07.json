@@ -1,0 +1,24 @@
+{
+ "query": "network probes and scans, OS fingerprinting, floods, brute-force logins and web attacks (SQL injection, XSS, HTTP flood, directory brute force) are ATTACK classes, never 'benign activity'.",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "OWASP-SQLI-1",
+   "source_title": "OWASP Community: SQL Injection",
+   "url": "https://owasp.org/www-community/attacks/SQL_Injection",
+   "bm25_score": 16.538,
+   "text": "SQL injection inserts attacker-controlled SQL through client input (e.g. HTTP request parameters) into a dynamically built query, enabling data disclosure, authentication bypass, data modification and sometimes OS command execution.",
+   "evidence_id": "E7.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1190-1",
+   "source_title": "MITRE ATT&CK T1190 Exploit Public-Facing Application",
+   "url": "https://attack.mitre.org/techniques/T1190/",
+   "bm25_score": 15.326,
+   "text": "Exploitation of public-facing applications, including web applications and databases, is an initial-access technique; SQL injection is a common method. Detection correlates suspicious requests with spikes of HTTP 4xx/5xx errors or WAF blocks, followed by abnormal process or egress activity.",
+   "evidence_id": "E7.2"
+  }
+ ],
+ "n_hits": 2
+}

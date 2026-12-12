@@ -1,0 +1,112 @@
+{
+ "investigation_id": "INV-FE6947-9f61a8",
+ "case_id": "CASE-FE6947",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 11582,
+  "completion_tokens": 714,
+  "llm_wall_s": 35.874486125889234,
+  "tool_wall_s": 0.15816279198043048,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 6.139114,
+  "eval_s": 28.406283,
+  "wall_s": 36.095
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows typical benign HTTP behavior with normal connection states and high byte counts per packet, supported by the model and knowledge.",
+  "key_findings": [
+   {
+    "claim": "High HTTP transaction depth and byte counts per packet",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.3"
+    ],
+    "feature": "http_trans_depth",
+    "value": 103.0,
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "Model predicts 'benign' with high confidence",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation supports benign classification",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "http_trans_depth",
+    "value": 103.0,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Knowledge confirms benign HTTP behavior",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "T1499.002-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [],
+  "limitations": [],
+  "recommended_response": "No action required",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 36.21,
+  "cpu_seconds_harness_plus_ollama": 67.082,
+  "peak_rss_harness_mb": 153.7,
+  "peak_rss_ollama_mb": 4946.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 335.41,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

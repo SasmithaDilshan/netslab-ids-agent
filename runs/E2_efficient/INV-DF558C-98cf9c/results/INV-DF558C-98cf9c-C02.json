@@ -1,0 +1,26 @@
+{
+ "case_id": "CASE-DF558C",
+ "record_ids": [
+  "Ra5c971629e"
+ ],
+ "evidence": [
+  {
+   "kind": "prediction",
+   "record_id": "Ra5c971629e",
+   "predicted_class": "bruteforce",
+   "class_scores": {
+    "benign": 0.37527,
+    "dos": 0.051894,
+    "ddos": 0.06141,
+    "probe": 0.034803,
+    "web": 0.047599,
+    "bruteforce": 0.429025
+   },
+   "margin_top2": 0.053754,
+   "runner_up": "benign",
+   "score_type": "softmax probability (uncalibrated)",
+   "model_id": "lgbm-oran-idd-v1@a823fdc85a428596",
+   "evidence_id": "E2.1"
+  }
+ ]
+}

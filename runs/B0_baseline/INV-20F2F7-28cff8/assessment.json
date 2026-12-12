@@ -1,0 +1,142 @@
+{
+ "investigation_id": "INV-20F2F7-28cff8",
+ "case_id": "CASE-20F2F7",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22498,
+  "completion_tokens": 1863,
+  "llm_wall_s": 95.36921808298212,
+  "tool_wall_s": 0.22642887488473207,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.361472000000001,
+  "eval_s": 81.584659,
+  "wall_s": 95.659
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": "ddos",
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows characteristics of a Slowloris DDoS attack, but the conflicting features suggest it could also be benign DNS queries. More evidence is needed to confirm the classification.",
+  "key_findings": [
+   {
+    "claim": "The 'files_total_bytes' and 'duration' values are high, consistent with a Slowloris DDoS attack.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "files_total_bytes",
+    "value": 0.0,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "The 'duration' is 7.977945 seconds, which is typical of a Slowloris attack.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "duration",
+    "value": 7.977945,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "The 'conn_state' and 'pkt_ratio_dst_src' features oppose the 'ddos' class, suggesting normal DNS behavior.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2",
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "SF",
+    "direction": "opposes",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The model predicts 'ddos' with a high confidence score of 0.667.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The 'files_total_bytes' and 'duration' features support the 'ddos' class, while 'conn_state' and 'pkt_ratio_dst_src' oppose it.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The Zeek documentation states that 'conn_state SF' denotes normal establishment and termination of a connection, which is consistent with the traffic.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign DNS queries with high 'files_total_bytes' and 'duration' due to network conditions or caching.",
+   "A Slowloris DDoS attack with normal DNS behavior."
+  ],
+  "limitations": [
+   "The single-flow view may not capture the full context of the attack.",
+   "The model's prediction is high confidence but the conflicting features suggest uncertainty."
+  ],
+  "recommended_response": "Monitor the network for additional Slowloris-like activity and consider human review of the case.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 95.877,
+  "cpu_seconds_harness_plus_ollama": 199.109,
+  "peak_rss_harness_mb": 128.7,
+  "peak_rss_ollama_mb": 4953.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 995.55,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

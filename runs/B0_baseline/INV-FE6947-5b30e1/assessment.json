@@ -1,0 +1,120 @@
+{
+ "investigation_id": "INV-FE6947-5b30e1",
+ "case_id": "CASE-FE6947",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22744,
+  "completion_tokens": 1514,
+  "llm_wall_s": 76.79484849993605,
+  "tool_wall_s": 0.08477954205591232,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 14.025956999999998,
+  "eval_s": 62.47674,
+  "wall_s": 76.924
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows typical HTTP behavior with normal connection states and byte counts, and the detector predicts 'benign' with a very high confidence but a weak margin. The slowloris DDoS attack scenario is a plausible alternative explanation, but the evidence is not strong enough to decisively rule out benign behavior.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical HTTP behavior with normal connection states and byte counts.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector predicts 'benign' with a very high confidence but a weak margin.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model supports the 'benign' class strongly, with a large margin of 5.79967.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be part of a slowloris DDoS attack, involving long-lived HTTP connections.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2",
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-2",
+     "T1499.002-1",
+     "CF-SLOWLORIS-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP traffic",
+   "Slowloris DDoS attack"
+  ],
+  "limitations": [
+   "Weak margin from the detector",
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review if it continues or changes.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 77.06,
+  "cpu_seconds_harness_plus_ollama": 173.408,
+  "peak_rss_harness_mb": 151.5,
+  "peak_rss_ollama_mb": 4987.3,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 867.04,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

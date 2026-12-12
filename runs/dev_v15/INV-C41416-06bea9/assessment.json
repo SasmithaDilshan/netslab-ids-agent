@@ -1,0 +1,116 @@
+{
+ "investigation_id": "INV-C41416-06bea9",
+ "case_id": "DEV-C41416",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 22113,
+  "completion_tokens": 1135,
+  "llm_wall_s": 60.84226325014606,
+  "tool_wall_s": 0.26112029200885445,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.427476000000002,
+  "eval_s": 47.028216,
+  "wall_s": 61.239
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows a single SSL connection with a connection state S1, which is rare in benign traffic. However, the model's confidence is low, and the traffic does not clearly indicate an attack.",
+  "key_findings": [
+   {
+    "claim": "The connection state S1 is rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "opposes",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The model predicts 'benign' with low confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection state S1 supports the 'benign' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "S1",
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Network service discovery is a benign activity that can involve establishing connections to various ports.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "T1046-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Network service discovery",
+   "Probing or scanning"
+  ],
+  "limitations": [
+   "Low model confidence",
+   "Single flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Monitor the connection and gather more data.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 61.479,
+  "cpu_seconds_harness_plus_ollama": 125.272,
+  "peak_rss_harness_mb": 127.2,
+  "peak_rss_ollama_mb": 732.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 626.36,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

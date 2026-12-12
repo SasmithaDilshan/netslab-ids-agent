@@ -1,0 +1,24 @@
+{
+ "query": "Probe flows often have specific destination ports, high source bytes per packet, connection state REJ, and a high byte ratio between destination and source. This combination is highly indicative of a probe attack.",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "NMAP-SCAN-1",
+   "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+   "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+   "bm25_score": 17.272,
+   "text": "In a TCP SYN (half-open) scan, a SYN-ACK reply marks a port open, a RST marks it closed and silence marks it filtered; the scanner does not complete the handshake. UDP scans infer closed ports from ICMP port-unreachable replies. Scans therefore leave many short flows with one or two packets and REJ/S0-like states across many destination ports.",
+   "evidence_id": "E6.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1498.001-3",
+   "source_title": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood",
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "bm25_score": 15.249,
+   "text": "Mitigation for direct network floods relies on filtering: diverting traffic upstream to an ISP, CDN or DoS-mitigation provider, or on-premises blocking of attacking source addresses, targeted ports or abused protocols when volume allows. Detection includes unusually high-rate ICMP, UDP or TCP SYN traffic to a single destination.",
+   "evidence_id": "E6.2"
+  }
+ ],
+ "n_hits": 2
+}

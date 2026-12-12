@@ -1,0 +1,46 @@
+{
+ "case_id": "CASE-933CC8",
+ "record_ids": [
+  "Re11303b6e8"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "Re11303b6e8",
+   "explained_class": "bruteforce",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -8.24438,
+   "class_margin": 3.61497,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "dst_port",
+     "value": 6943.0,
+     "contribution": 5.26001,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_ip_bytes",
+     "value": 60.0,
+     "contribution": 1.83539,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes_per_pkt",
+     "value": 30.0,
+     "contribution": 1.49281,
+     "direction": "supports"
+    },
+    {
+     "feature": "pkts_per_sec",
+     "value": 1838.235352,
+     "contribution": 0.65822,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "evidence_id": "E3.1"
+  }
+ ]
+}

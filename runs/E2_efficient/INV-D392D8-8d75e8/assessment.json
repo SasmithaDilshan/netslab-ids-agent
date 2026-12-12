@@ -1,0 +1,114 @@
+{
+ "investigation_id": "INV-D392D8-8d75e8",
+ "case_id": "CASE-D392D8",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 11,
+  "tool_calls": 10,
+  "prompt_tokens": 42233,
+  "completion_tokens": 2070,
+  "llm_wall_s": 28.57863358221948,
+  "tool_wall_s": 0.4533894592896104,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 3.886311,
+  "eval_s": 24.371695000000003,
+  "wall_s": 29.107
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "high",
+  "confidence_in_assessment": "high",
+  "summary": "The case is a ddos attack with a high confidence score, supported by rare connection states and history, and context from MITRE ATT&CK T1595.001 and T1046.001.",
+  "key_findings": [
+   {
+    "claim": "Connection reset with rare connection state and history",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ]
+   },
+   {
+    "claim": "High number of connections with the same destination IP and port",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ]
+   },
+   {
+    "claim": "Run detector predicts ddos attack with high confidence",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ]
+   },
+   {
+    "claim": "Explain prediction supports ddos class with strong contributions",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ]
+   },
+   {
+    "claim": "MITRE ATT&CK T1595.001 and T1046.001 provide context on active scanning and network service discovery",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1",
+     "E4.2"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The case could be a benign network service discovery or a simple ICMP ping scan.",
+   "The peer context suggests a high number of connections with the same destination IP and port, which could indicate a probe or scan.",
+   "The run_detector tool predicts the case as a ddos attack with a high confidence score, but the traffic looks benign-typical on every field."
+  ],
+  "limitations": [
+   "The case is a ddos attack with a high confidence score, but the traffic looks benign-typical on every field.",
+   "The peer context suggests a high number of connections with the same destination IP and port, which could indicate a probe or scan.",
+   "The run_detector tool predicts the case as a ddos attack with a high confidence score, but the traffic looks benign-typical on every field."
+  ],
+  "recommended_response": "The case is a ddos attack, and the run_detector tool predicts it with a high confidence score. The traffic looks benign-typical on every field, but the peer context suggests a high number of connections with the same destination IP and port, which could indicate a probe or scan.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:1.5b-instruct",
+ "resources": {
+  "wall_s": 29.252,
+  "cpu_seconds_harness_plus_ollama": 135.692,
+  "peak_rss_harness_mb": 230.9,
+  "peak_rss_ollama_mb": 1472.0,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:1.5b-instruct",
+    "size_mb": 1231.2,
+    "size_vram_mb": 1231.2
+   },
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 678.46,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

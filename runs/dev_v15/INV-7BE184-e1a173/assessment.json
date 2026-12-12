@@ -1,0 +1,119 @@
+{
+ "investigation_id": "INV-7BE184-e1a173",
+ "case_id": "DEV-7BE184",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21699,
+  "completion_tokens": 1214,
+  "llm_wall_s": 63.96514675114304,
+  "tool_wall_s": 0.13477158383466303,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.290472999999999,
+  "eval_s": 50.251588999999996,
+  "wall_s": 64.233
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "dos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a Slowloris DoS attack, with minimal packet exchange and targeting port 443. The model is highly confident, and the knowledge supports this interpretation.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows a connection attempt with minimal packet exchange and short duration, targeting port 443.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The model is highly confident that this is a 'dos' attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The connection attempt supports the Slowloris DDoS attack description.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1",
+     "CF-SLOWLORIS-1",
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "The traffic aligns with the description of a TCP SYN (half-open) scan, which is a technique used in Slowloris attacks.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Port scanning",
+   "Normal network activity"
+  ],
+  "limitations": [
+   "Single-flow view",
+   "No timestamps"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate the attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 64.496,
+  "cpu_seconds_harness_plus_ollama": 134.107,
+  "peak_rss_harness_mb": 128.6,
+  "peak_rss_ollama_mb": 686.6,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 670.53,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

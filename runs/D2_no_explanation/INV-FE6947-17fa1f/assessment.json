@@ -1,0 +1,105 @@
+{
+ "investigation_id": "INV-FE6947-17fa1f",
+ "case_id": "CASE-FE6947",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 21385,
+  "completion_tokens": 1099,
+  "llm_wall_s": 59.78213745797984,
+  "tool_wall_s": 0.09640687389764935,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 13.364598,
+  "eval_s": 44.583461,
+  "wall_s": 59.958
+ },
+ "assessment": {
+  "decision": "benign",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows typical benign HTTP behavior, and the detector is highly confident in the 'benign' class.",
+  "key_findings": [
+   {
+    "claim": "The traffic shows typical benign HTTP behavior.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector is highly confident in the 'benign' class.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Flow-only detectors can confuse benign traffic with DoS traffic.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "CROSSLAYER-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "The traffic could be a false positive due to the weak evidence.",
+   "The detector might be confused by benign traffic patterns."
+  ],
+  "limitations": [
+   "The detector's confidence is weak, with a margin close to 1.",
+   "The knowledge passages suggest that flow-only detectors can confuse DoS with benign traffic."
+  ],
+  "recommended_response": "Review the traffic manually to confirm the benign nature.",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 60.201,
+  "cpu_seconds_harness_plus_ollama": 127.646,
+  "peak_rss_harness_mb": 150.4,
+  "peak_rss_ollama_mb": 4975.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 638.23,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

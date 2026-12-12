@@ -1,0 +1,130 @@
+{
+ "investigation_id": "INV-4F5A3D-c6cd91",
+ "case_id": "DEV-4F5A3D",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 29656,
+  "completion_tokens": 1432,
+  "llm_wall_s": 90.30975041526835,
+  "tool_wall_s": 0.578293333761394,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 24.340021998999998,
+  "eval_s": 65.362296,
+  "wall_s": 91.041
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "medium",
+  "confidence_in_assessment": "high",
+  "summary": "The traffic shows characteristics of a Slowloris DDoS attack, with low byte counts, high byte ratio, and connection state 'S0'. The model and knowledge support this classification.",
+  "key_findings": [
+   {
+    "claim": "Low byte counts and high byte ratio",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2",
+     "E4.2"
+    ],
+    "feature": "files_total_bytes",
+    "value": 0.0,
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "Connection state 'S0'",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E4.1"
+    ],
+    "feature": "conn_state",
+    "value": "S0",
+    "direction": "supports",
+    "passage_ids": [
+     "ZEEK-CONN-2"
+    ]
+   },
+   {
+    "claim": "Model prediction of 'ddos'",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation of 'ddos' class",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "NMAP-SCAN-1 passage on connection state 'S0'",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E4.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "probe",
+   "bruteforce"
+  ],
+  "limitations": [
+   "single-flow view",
+   "no timestamps"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate the DDoS attack.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 91.23,
+  "cpu_seconds_harness_plus_ollama": 159.877,
+  "peak_rss_harness_mb": 126.8,
+  "peak_rss_ollama_mb": 682.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 799.39,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

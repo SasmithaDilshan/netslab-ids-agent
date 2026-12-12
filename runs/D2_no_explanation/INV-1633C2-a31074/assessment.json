@@ -1,0 +1,116 @@
+{
+ "investigation_id": "INV-1633C2-a31074",
+ "case_id": "CASE-1633C2",
+ "run_label": "diagnostic:explain_prediction",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "explain_prediction"
+ ],
+ "usage": {
+  "llm_calls": 7,
+  "tool_calls": 5,
+  "prompt_tokens": 24429,
+  "completion_tokens": 1331,
+  "llm_wall_s": 67.83241599984467,
+  "tool_wall_s": 0.06320754205808043,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 12.217934999999999,
+  "eval_s": 54.449055,
+  "wall_s": 67.978
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "low",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows unusual fields like `icmp` protocol and `OTH` connection state, which are rare in benign flows. However, the detector's prediction is uncertain, and the traffic could be part of a benign probe or scan.",
+  "key_findings": [
+   {
+    "claim": "The `dst_port` value of 3 is rare in benign flows.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "dst_port",
+    "value": 3,
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "The `conn_state` value of `OTH` indicates midstream traffic without a SYN, which is uncommon.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "OTH",
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "The detector's prediction of 'probe' has a low margin to the second highest class 'benign'.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "The traffic could be part of a half-open scan or a benign probe, as supported by the Zeek documentation and Nmap reference guide.",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E5.1",
+     "E5.2"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-1",
+     "NMAP-SCAN-1"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign probe or scan",
+   "False positive by the detector"
+  ],
+  "limitations": [
+   "Explain_prediction tool unavailable",
+   "Low confidence in detector's prediction"
+  ],
+  "recommended_response": "Monitor the traffic and consider human review",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 68.243,
+  "cpu_seconds_harness_plus_ollama": 136.015,
+  "peak_rss_harness_mb": 986.8,
+  "peak_rss_ollama_mb": 4982.9,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 680.07,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "case_id": "DEV-C41416",
+ "record_ids": [
+  "R603ae2df81"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "R603ae2df81",
+   "explained_class": "benign",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -5.25559,
+   "class_margin": -1.04117,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "service",
+     "value": "ssl",
+     "contribution": 1.57055,
+     "direction": "supports"
+    },
+    {
+     "feature": "dst_port",
+     "value": 443.0,
+     "contribution": 0.58045,
+     "direction": "supports"
+    },
+    {
+     "feature": "conn_state",
+     "value": "S1",
+     "contribution": 0.53134,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_bytes",
+     "value": 3616.0,
+     "contribution": 0.47828,
+     "direction": "supports"
+    },
+    {
+     "feature": "http_status_error",
+     "value": 0.0,
+     "contribution": 0.43315,
+     "direction": "supports"
+    },
+    {
+     "feature": "http_trans_depth",
+     "value": 0.0,
+     "contribution": -0.40914,
+     "direction": "opposes"
+    },
+    {
+     "feature": "src_bytes_per_pkt",
+     "value": 292.806458,
+     "contribution": 0.40221,
+     "direction": "supports"
+    },
+    {
+     "feature": "src_ip_bytes",
+     "value": 9077.0,
+     "contribution": 0.2364,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "sum_supporting": 5.14822,
+   "sum_opposing": -0.9338,
+   "evidence_id": "E3.1"
+  }
+ ]
+}

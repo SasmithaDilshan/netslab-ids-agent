@@ -1,0 +1,24 @@
+{
+ "query": "web traffic is common and benign, but high http status errors and unusual connection states can indicate a potential attack.",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "T1190-1",
+   "source_title": "MITRE ATT&CK T1190 Exploit Public-Facing Application",
+   "url": "https://attack.mitre.org/techniques/T1190/",
+   "bm25_score": 13.077,
+   "text": "Exploitation of public-facing applications, including web applications and databases, is an initial-access technique; SQL injection is a common method. Detection correlates suspicious requests with spikes of HTTP 4xx/5xx errors or WAF blocks, followed by abnormal process or egress activity.",
+   "evidence_id": "E4.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "T1498.001-1",
+   "source_title": "MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood",
+   "url": "https://attack.mitre.org/techniques/T1498/001/",
+   "bm25_score": 9.539,
+   "text": "Direct network flooding is a volumetric denial-of-service technique: one or more systems send a high volume of packets directly at a target network or service to exhaust its capacity, rather than exploiting a vulnerability. Stateless UDP and ICMP are common carriers, but TCP can also be used.",
+   "evidence_id": "E4.2"
+  }
+ ],
+ "n_hits": 2
+}

@@ -1,0 +1,24 @@
+{
+ "query": "This flow is a probe attack. The destination port is 30789, which is outside the benign median and p05-p95 range, and the connection state is REJ, indicating a connection attempt that was not accepted. The high margin and positive contributions to the dst_port feature suggest this is a probe attack.",
+ "evidence": [
+  {
+   "kind": "passage",
+   "passage_id": "CF-ACK-1",
+   "source_title": "Cloudflare Learning Center: What is an ACK flood DDoS attack?",
+   "url": "https://www.cloudflare.com/learning/ddos/what-is-an-ack-flood/",
+   "bm25_score": 22.736,
+   "text": "A TCP ACK flood sends large volumes of TCP packets with only the ACK flag set and no payload; each must be processed by stateful devices such as firewalls and servers. Because forged ACKs look like legitimate ones, filtering is needed. It is a layer-4 attack distinct from a SYN flood, which abuses connection-opening SYNs.",
+   "evidence_id": "E10.1"
+  },
+  {
+   "kind": "passage",
+   "passage_id": "NMAP-SCAN-1",
+   "source_title": "Nmap Reference Guide: Port Scanning Techniques",
+   "url": "https://nmap.org/book/man-port-scanning-techniques.html",
+   "bm25_score": 22.07,
+   "text": "In a TCP SYN (half-open) scan, a SYN-ACK reply marks a port open, a RST marks it closed and silence marks it filtered; the scanner does not complete the handshake. UDP scans infer closed ports from ICMP port-unreachable replies. Scans therefore leave many short flows with one or two packets and REJ/S0-like states across many destination ports.",
+   "evidence_id": "E10.2"
+  }
+ ],
+ "n_hits": 2
+}

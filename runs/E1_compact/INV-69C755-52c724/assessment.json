@@ -1,0 +1,132 @@
+{
+ "investigation_id": "INV-69C755-52c724",
+ "case_id": "CASE-69C755",
+ "run_label": "standard",
+ "status": "complete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "retrieve_knowledge",
+  "run_detector"
+ ],
+ "tools_unavailable": [],
+ "usage": {
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "prompt_tokens": 15882,
+  "completion_tokens": 1545,
+  "llm_wall_s": 69.12799570802599,
+  "tool_wall_s": 0.1345512910047546,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 1,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 7.060789999999999,
+  "eval_s": 61.775422999999996,
+  "wall_s": 69.332
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "ddos",
+  "severity": "medium",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows rare connection states and low byte counts per packet, which align with a Slowloris DDoS attack. The model is confident in the 'ddos' class, but the peer context suggests mixed behavior.",
+  "key_findings": [
+   {
+    "claim": "Rare connection state RSTRH and history Ar",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "Low byte count per packet",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1"
+    ],
+    "feature": "src_bytes_per_pkt",
+    "value": "26.666666",
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "Model predicts 'ddos' with high confidence",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state 'RSTRH' supports 'ddos'",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": "conn_state",
+    "value": "RSTRH",
+    "direction": "supports",
+    "passage_ids": [
+     "CF-SLOWLORIS-1"
+    ]
+   },
+   {
+    "claim": "Peer context shows mixed connection states",
+    "type": "knowledge",
+    "evidence_ids": [
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": [
+     "ZEEK-CONN-4"
+    ]
+   }
+  ],
+  "alternative_explanations": [
+   "Benign activity with mixed connection states",
+   "Other DDoS variants with similar traffic patterns"
+  ],
+  "limitations": [
+   "Peer context shows mixed connection states, which could indicate benign activity",
+   "Single-flow view may miss context",
+   "No timestamps in dataset"
+  ],
+  "recommended_response": "Implement per-IP connection limits and timeouts to mitigate potential DDoS attacks.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 69.448,
+  "cpu_seconds_harness_plus_ollama": 172.901,
+  "peak_rss_harness_mb": 216.4,
+  "peak_rss_ollama_mb": 4811.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4763.1,
+    "size_vram_mb": 4763.1
+   }
+  ],
+  "energy_modelled_j": 864.51,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

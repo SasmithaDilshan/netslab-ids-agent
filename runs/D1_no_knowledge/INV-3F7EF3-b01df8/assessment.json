@@ -1,0 +1,112 @@
+{
+ "investigation_id": "INV-3F7EF3-b01df8",
+ "case_id": "CASE-3F7EF3",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16527,
+  "completion_tokens": 782,
+  "llm_wall_s": 43.082056418061256,
+  "tool_wall_s": 0.19673974998295307,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 11.042396,
+  "eval_s": 31.698021,
+  "wall_s": 43.374
+ },
+ "assessment": {
+  "decision": "attack",
+  "suspected_class": "web",
+  "severity": "low",
+  "confidence_in_assessment": "medium",
+  "summary": "The traffic shows typical web attack patterns, with significant contributions from HTTP status errors and unusual connection states. However, the traffic also shows some benign-typical characteristics.",
+  "key_findings": [
+   {
+    "claim": "HTTP status error 1 is rare in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "http_status_error",
+    "value": 1,
+    "direction": "supports",
+    "passage_ids": []
+   },
+   {
+    "claim": "Connection state SF is common in benign traffic.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.2"
+    ],
+    "feature": "conn_state",
+    "value": "SF",
+    "direction": "opposes",
+    "passage_ids": []
+   },
+   {
+    "claim": "The model is very confident that this is a 'web' attack.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "HTTP status errors and connection states support the 'web' class.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": "supports",
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "Benign HTTP request with an error status code.",
+   "A benign test or scan that triggered an error response."
+  ],
+  "limitations": [
+   "Knowledge retrieval tool unavailable.",
+   "Single flow view, no timestamps."
+  ],
+  "recommended_response": "Monitor the source IP and investigate further if similar patterns are observed.",
+  "human_review": false
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 43.608,
+  "cpu_seconds_harness_plus_ollama": 87.709,
+  "peak_rss_harness_mb": 153.1,
+  "peak_rss_ollama_mb": 4916.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 438.54,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

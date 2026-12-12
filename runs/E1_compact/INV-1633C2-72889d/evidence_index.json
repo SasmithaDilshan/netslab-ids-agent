@@ -1,0 +1,30 @@
+{
+ "E1.1": {
+  "call_id": "INV-1633C2-72889d-C01",
+  "tool": "inspect_traffic"
+ },
+ "E1.2": {
+  "call_id": "INV-1633C2-72889d-C01",
+  "tool": "inspect_traffic"
+ },
+ "E1.3": {
+  "call_id": "INV-1633C2-72889d-C01",
+  "tool": "inspect_traffic"
+ },
+ "E2.1": {
+  "call_id": "INV-1633C2-72889d-C02",
+  "tool": "run_detector"
+ },
+ "E3.1": {
+  "call_id": "INV-1633C2-72889d-C03",
+  "tool": "explain_prediction"
+ },
+ "E4.1": {
+  "call_id": "INV-1633C2-72889d-C04",
+  "tool": "retrieve_knowledge"
+ },
+ "E4.2": {
+  "call_id": "INV-1633C2-72889d-C04",
+  "tool": "retrieve_knowledge"
+ }
+}

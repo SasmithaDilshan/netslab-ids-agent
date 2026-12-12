@@ -1,0 +1,46 @@
+{
+ "case_id": "CASE-20F2F7",
+ "record_ids": [
+  "R9592105ff8"
+ ],
+ "evidence": [
+  {
+   "kind": "explanation",
+   "record_id": "R9592105ff8",
+   "explained_class": "probe",
+   "method": "TreeSHAP (exact, LightGBM pred_contrib)",
+   "output_scale": "raw multiclass margin (log-odds before softmax)",
+   "base_value": -5.17871,
+   "class_margin": -6.52017,
+   "additivity_check": "base_value + sum(all contributions) == class_margin",
+   "top_contributions": [
+    {
+     "feature": "byte_ratio_dst_src",
+     "value": 5.508076,
+     "contribution": -0.57758,
+     "direction": "opposes"
+    },
+    {
+     "feature": "duration",
+     "value": 7.977945,
+     "contribution": -0.5635,
+     "direction": "opposes"
+    },
+    {
+     "feature": "src_pkts",
+     "value": 10.0,
+     "contribution": -0.43404,
+     "direction": "opposes"
+    },
+    {
+     "feature": "dst_bytes",
+     "value": 3470.0,
+     "contribution": 0.3335,
+     "direction": "supports"
+    }
+   ],
+   "caveat": "Attributions describe model behaviour, not the real-world cause of the traffic.",
+   "evidence_id": "E7.1"
+  }
+ ]
+}

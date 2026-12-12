@@ -1,0 +1,104 @@
+{
+ "investigation_id": "INV-45E581-db23cc",
+ "case_id": "CASE-45E581",
+ "run_label": "diagnostic:retrieve_knowledge",
+ "status": "incomplete",
+ "stop_reason": null,
+ "assessment_generated_by": "agent",
+ "tools_succeeded": [
+  "explain_prediction",
+  "inspect_traffic",
+  "run_detector"
+ ],
+ "tools_unavailable": [
+  "retrieve_knowledge"
+ ],
+ "usage": {
+  "llm_calls": 5,
+  "tool_calls": 4,
+  "prompt_tokens": 16201,
+  "completion_tokens": 650,
+  "llm_wall_s": 37.0480876249494,
+  "tool_wall_s": 0.110216207918711,
+  "invalid_llm_outputs": 0,
+  "assessment_repairs": 0,
+  "truncated_outputs": 0,
+  "context_masks": 0,
+  "prompt_eval_s": 10.617559000000002,
+  "eval_s": 26.211171,
+  "wall_s": 37.191
+ },
+ "assessment": {
+  "decision": "insufficient_evidence",
+  "suspected_class": null,
+  "severity": "none",
+  "confidence_in_assessment": "low",
+  "summary": "The traffic shows a rare connection state and low packet count, but the detector's confidence is low, and the explanation does not strongly support any class.",
+  "key_findings": [
+   {
+    "claim": "Connection attempt with rare connection state 'S0' and low number of packets.",
+    "type": "observation",
+    "evidence_ids": [
+     "E1.1",
+     "E1.2",
+     "E1.3"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Detector predicts 'benign' with low confidence.",
+    "type": "model",
+    "evidence_ids": [
+     "E2.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   },
+   {
+    "claim": "Explanation supports 'bruteforce' class but margin is small.",
+    "type": "explanation",
+    "evidence_ids": [
+     "E3.1"
+    ],
+    "feature": null,
+    "value": null,
+    "direction": null,
+    "passage_ids": []
+   }
+  ],
+  "alternative_explanations": [
+   "benign activity",
+   "probing activity"
+  ],
+  "limitations": [
+   "knowledge retrieval tool unavailable",
+   "single-flow view",
+   "low confidence in detector"
+  ],
+  "recommended_response": "Human review recommended",
+  "human_review": true
+ },
+ "llm_model": "qwen2.5:7b-instruct",
+ "resources": {
+  "wall_s": 37.323,
+  "cpu_seconds_harness_plus_ollama": 73.585,
+  "peak_rss_harness_mb": 183.0,
+  "peak_rss_ollama_mb": 4900.7,
+  "ollama_loaded_models": [
+   {
+    "model": "qwen2.5:7b-instruct",
+    "size_mb": 4910.1,
+    "size_vram_mb": 4910.1
+   }
+  ],
+  "energy_modelled_j": 367.92,
+  "energy_model": "cpu_seconds x 5.0 W/core (modelled, IDS_CORE_WATTS)",
+  "codecarbon": null,
+  "codecarbon_status": "disabled"
+ }
+}

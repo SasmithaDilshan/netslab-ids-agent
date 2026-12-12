@@ -1,0 +1,116 @@
+{
+ "case_id": "CASE-A0FAB7",
+ "record_ids": [
+  "Re75b8b88f9"
+ ],
+ "evidence": [
+  {
+   "kind": "observation",
+   "record_id": "Re75b8b88f9",
+   "values": {
+    "proto": "udp",
+    "service": "-",
+    "conn_state": "S0",
+    "duration": 53.03514,
+    "src_pkts": 40,
+    "dst_pkts": 0,
+    "src_ip_bytes": 1120,
+    "dst_port": 80
+   },
+   "conn_state_meaning": "connection attempt seen, no reply",
+   "semantics_source": "Zeek Conn::Info documentation",
+   "evidence_id": "E5.1"
+  },
+  {
+   "kind": "benign_comparison",
+   "record_id": "Re75b8b88f9",
+   "reference": "train-split benign flows (n=119924)",
+   "comparisons": [
+    {
+     "field": "proto",
+     "value": "udp",
+     "benign_frequency": 0.1902,
+     "rare_in_benign": false
+    },
+    {
+     "field": "service",
+     "value": "-",
+     "benign_frequency": 0.11451,
+     "rare_in_benign": false
+    },
+    {
+     "field": "conn_state",
+     "value": "S0",
+     "benign_frequency": 0.04933,
+     "rare_in_benign": false
+    },
+    {
+     "field": "duration",
+     "value": 53.03514,
+     "benign_median": 16.5173,
+     "benign_p05_p95": [
+      0.0003,
+      123.883
+     ],
+     "position": "p75-p95",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 30.9049,
+     "benign_std": 101.2646
+    },
+    {
+     "field": "src_pkts",
+     "value": 40,
+     "benign_median": 410.0,
+     "benign_p05_p95": [
+      1.0,
+      820.0
+     ],
+     "position": "p25-p50",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 1829.0661,
+     "benign_std": 12983.4615
+    },
+    {
+     "field": "dst_pkts",
+     "value": 0,
+     "benign_median": 851.0,
+     "benign_p05_p95": [
+      0.0,
+      2582.0
+     ],
+     "position": "p01-p05",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 3590.1125,
+     "benign_std": 20146.0375
+    },
+    {
+     "field": "src_ip_bytes",
+     "value": 1120,
+     "benign_median": 61484.0,
+     "benign_p05_p95": [
+      83.0,
+      122968.0
+     ],
+     "position": "p05-p25",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 210318.0561,
+     "benign_std": 8316850.5687
+    },
+    {
+     "field": "dst_port",
+     "value": 80,
+     "benign_median": 80.0,
+     "benign_p05_p95": [
+      53.0,
+      5353.0
+     ],
+     "position": "p05-p25",
+     "outside_benign_p01_p99": false,
+     "benign_mean": 920.6727,
+     "benign_std": 3124.782
+    }
+   ],
+   "evidence_id": "E5.2"
+  }
+ ]
+}
