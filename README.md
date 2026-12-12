@@ -61,6 +61,23 @@ Measured energy on Apple Silicon: run the eval with `sudo -E` so CodeCarbon can 
 otherwise CodeCarbon falls back to a modelled estimate (the mode is logged). `IDS_CORE_WATTS` sets the
 per-core wattage of the CPU-seconds model.
 
+## Demo UI (Part 5)
+
+```bash
+pip install -r requirements.txt     # includes streamlit
+ollama serve &                      # if not already running
+streamlit run app/demo_app.py       # opens http://localhost:8501
+```
+
+Sidebar: open model identifier, Ollama digest and quantisation, machine, prompt version; choose a held-out
+case; **Submit investigation request**. The timeline shows each LLM step and tool call (call ID, evidence IDs,
+SHA-256) live, read from the investigation's `trace.jsonl` as it is written. Tabs then show the detector
+prediction, TreeSHAP explanation, traffic observations vs the benign reference, retrieved passages, the final
+assessment with citations and per-claim validation, the validation result, and the B0/E1/E2 comparison.
+"Replay a finished one" opens any existing investigation (useful as a fallback while recording). Ground
+truth appears only with the evaluator toggle and is never given to the agent. Usage statistics are off
+(`.streamlit/config.toml`).
+
 ## Repository map
 
 | Path | Purpose |

@@ -13,3 +13,4 @@ codecarbon==3.3.3
 matplotlib==3.11.2
 tabulate==0.10.0
 pytest==9.1.1
+streamlit==1.68.0      # demo UI (app/demo_app.py)
