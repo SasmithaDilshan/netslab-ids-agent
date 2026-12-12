@@ -42,6 +42,7 @@ agent:
   num_ctx: 8192
   seed: 42
   tool_output: verbose                   # verbose | compact
+  suggest_tool_order: true   # v1.5 prompt suggests an order; false = A1 ablation (agent chooses, tools listed alphabetically)
   budgets:
     max_tool_calls: 10
     max_llm_calls: 14

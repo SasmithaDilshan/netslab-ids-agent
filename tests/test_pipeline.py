@@ -208,3 +208,14 @@ def test_confident_benign_needs_flagged_field_to_doubt(ctx, tmp_path):
     assert any("confident the flow is benign" in p for p in inv._precheck(asm))
     inv.trace.evidence["E1.1"]["item"]["comparisons"][0]["outside_benign_p01_p99"] = True
     assert not any("confident the flow is benign" in p for p in inv._precheck(asm))
+
+
+def test_order_hint_switch(ctx, tmp_path):
+    """Default prompt keeps the v1.5 order hint; suggest_tool_order=false removes it and lists tools alphabetically."""
+    c = copy.deepcopy(cfg)
+    c["agent"]["suggest_tool_order"] = False
+    r = Investigation(c, ctx, MockLLM(c), tmp_path, sorted(ctx.cases)[0]).run()
+    start = _events(tmp_path, r)[0]
+    assert start["prompt_variant"] == "no_order_hint" and r["status"] == "complete"
+    r0 = Investigation(cfg, ctx, MockLLM(cfg), tmp_path, sorted(ctx.cases)[0]).run()
+    assert _events(tmp_path, r0)[0]["prompt_variant"] == "order_hint"

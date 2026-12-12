@@ -262,15 +262,20 @@ class Investigation:
     def run(self) -> dict:
         t0 = time.perf_counter()
         a = self.cfg["agent"]
-        system = prompts.SYSTEM.format(tools=describe(), low_conf=a["low_confidence"], low_margin=a["low_margin"],
-                                       classes=self.classes)
+        suggest = a.get("suggest_tool_order", True)
+        self._tool_names = list(TOOLS) if suggest else sorted(TOOLS)
+        system = prompts.SYSTEM.format(tools=describe(self._tool_names), low_conf=a["low_confidence"],
+                                       low_margin=a["low_margin"], classes=self.classes,
+                                       order_hint=prompts.ORDER_HINT if suggest else prompts.NO_ORDER_HINT,
+                                       required_list=(prompts.REQUIRED_LIST_V15 if suggest else ", ".join(sorted(TOOLS))))
         payload = {"case_id": self.case_id, "objective": "investigate network intrusion alert for this case"}
         msgs = [{"role": "system", "content": system},
                 {"role": "user", "content": prompts.USER.format(payload=json.dumps(payload))}]
         self.trace.log("investigation_start", case_id=self.case_id, run_label=self.run_label,
                        prompt_version=prompts.PROMPT_VERSION, llm=self.llm.info(),
                        budgets=self.b, required_tools=self.required, disabled_tools=sorted(self.disabled),
-                       tool_output=a.get("tool_output"), config_model=a["model"])
+                       tool_output=a.get("tool_output"), config_model=a["model"],
+                       prompt_variant="order_hint" if suggest else "no_order_hint")
         assessment, status, stop_reason = None, "running", None
         while True:
             st = self._budget_state(t0)
@@ -284,7 +289,7 @@ class Investigation:
                 msgs.append({"role": "user", "content": prompts.FINISH_NOW.format(left=st["llm_calls_left"])})
                 self.trace.log("budget_notice", **st)
             self._guard_context(msgs)
-            schema = prompts.step_schema(self.classes, list(TOOLS), self._evidence_ids(), self._passage_ids())
+            schema = prompts.step_schema(self.classes, self._tool_names, self._evidence_ids(), self._passage_ids())
             try:
                 out = self.llm.chat(msgs, schema=schema, max_tokens=1400)
             except LLMError as e:

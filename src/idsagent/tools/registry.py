@@ -11,9 +11,11 @@ TOOLS = {
 }
 
 
-def describe() -> str:
+def describe(names=None) -> str:
+    """Tool list for the system prompt; `names` sets the listing order (default: registry order)."""
     lines = []
-    for name, (schema, _) in TOOLS.items():
+    for name in (names or list(TOOLS)):
+        schema = TOOLS[name][0]
         args = ", ".join(f"{k}: {v}" for k, v in schema["args"].items())
         lines.append(f"- {name}({args})\n  {schema['description']}")
     return "\n".join(lines)

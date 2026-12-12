@@ -20,9 +20,7 @@ passage_ids are the corpus passage_id values inside retrieved passages (e.g. "ZE
 Never invent numbers: copy values exactly from the evidence. Keep each claim under 30 words.
 
 INVESTIGATION POLICY:
-1. A complete investigation needs at least one successful call to each tool: inspect_traffic, run_detector,
-   explain_prediction, retrieve_knowledge. A good order: inspect_traffic -> run_detector ->
-   explain_prediction -> retrieve_knowledge. Build queries from what you OBSERVED (the codes and their decoded
+1. A complete investigation needs at least one successful call to each tool: {required_list}.{order_hint} Build queries from what you OBSERVED (the codes and their decoded
    meanings, service, packet pattern), not from the predicted label. Do not repeat a call you already made.
 2. Conflicting or weak evidence: if the top class score < {low_conf} or margin_top2 < {low_margin}, call
    explain_prediction again with target_class = runner_up to compare, and consider "insufficient_evidence"
@@ -82,6 +80,12 @@ ASSESSMENT_REJECTED = ("REJECTED: the assessment cannot be accepted yet. Fix the
 MISSING_TOOLS = ("REJECTED: the investigation is not complete. Required tools with no successful call yet: {missing}. "
                  "Call them before finishing (or, if a tool is unavailable, finish with insufficient_evidence "
                  "and state the limitation).")
+
+# The brief asks the agent to choose tool order. v1.5 (reported B0/E1/E2) suggested one; the A1 ablation removes the
+# suggestion and lists the tools alphabetically, so neither the wording nor the listing implies a sequence.
+ORDER_HINT = (" A good order: inspect_traffic -> run_detector ->\n   explain_prediction -> retrieve_knowledge.")
+REQUIRED_LIST_V15 = "inspect_traffic, run_detector,\n   explain_prediction, retrieve_knowledge"
+NO_ORDER_HINT = (" Choose the order and any follow-up calls yourself, based on what each result shows.")
 
 EVIDENCE_MAP = ("EVIDENCE MAP (harness note): all required tools have returned. When you finish, include at least one "
                 "finding of EACH type below, citing only IDs from that type's line:\n{lines}")
