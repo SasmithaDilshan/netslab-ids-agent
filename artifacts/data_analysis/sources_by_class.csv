@@ -1,0 +1,7 @@
+attack_category,distinct_src_ip,distinct_dst_ip,distinct_dst_port,distinct_src_port,top_src_ip_share
+benign,116,917,65,17769,0.286
+bruteforce,76,255,34,9416,0.238
+ddos,95,337,104,63186,0.332
+dos,188,348,71,62168,0.365
+probe,55,428,48214,11085,0.349
+web,59,183,33,15998,0.331

@@ -1,0 +1,3 @@
+| run | label | model | tool_output | n | acc_strict | macroF1_strict | coverage | FPR | incomplete | tools_complete | refs_resolved | unsupported | policy_ok | latency_s | latency_sd | tokens_in | tokens_out | llm_calls | tool_calls | peak_ollama_mb | ollama_model_mb | peak_harness_mb | energy_modelled_j | energy_codecarbon_j | codecarbon_mode |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| smoke_eval3 | standard | qwen2.5:7b-instruct | verbose | 2 | 0.000 | 0.000 | 1.000 | 1.000 | 0.000 | 1.000 | 1.000 | 0.500 | 1.000 | 0.247 | 0.032 | 14220 | 452 | 6 | 4 | 3.500 | None | 1662.200 | 0.675 | None | None |

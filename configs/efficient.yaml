@@ -1,0 +1,9 @@
+# Efficiency configuration: overrides on top of default.yaml.
+# Two changes, evaluated as a 3-arm ablation so each effect can be isolated:
+#   B0  baseline     : qwen2.5:7b-instruct + verbose tool outputs  (default.yaml)
+#   E1  compact      : qwen2.5:7b-instruct + compact tool outputs  (--set agent.tool_output=compact)
+#   E2  efficient    : qwen2.5:1.5b-instruct + compact tool outputs (this file)
+agent:
+  model: qwen2.5:1.5b-instruct
+  tool_output: compact
+  num_ctx: 8192          # was 4096: 38% of dev_v13 prompts exceeded it (Ollama would silently drop old messages)

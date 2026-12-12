@@ -1,0 +1,218 @@
+{
+ "CASE-AF27FF": {
+  "record_id": "R466e62412a",
+  "label": "bruteforce",
+  "attack_type": "ftp",
+  "selection": "typical",
+  "detector_pred": "bruteforce",
+  "detector_conf": 0.9999,
+  "detector_margin": 0.9998
+ },
+ "CASE-FE6947": {
+  "record_id": "Rb8708aa49e",
+  "label": "benign",
+  "attack_type": "benign",
+  "selection": "typical",
+  "detector_pred": "benign",
+  "detector_conf": 1.0,
+  "detector_margin": 1.0
+ },
+ "CASE-3F7EF3": {
+  "record_id": "R5e80b419cc",
+  "label": "web",
+  "attack_type": "http_flood",
+  "selection": "typical",
+  "detector_pred": "web",
+  "detector_conf": 1.0,
+  "detector_margin": 1.0
+ },
+ "CASE-D392D8": {
+  "record_id": "R9b3311e674",
+  "label": "ddos",
+  "attack_type": "tcp_ack",
+  "selection": "typical",
+  "detector_pred": "ddos",
+  "detector_conf": 0.9303,
+  "detector_margin": 0.8609
+ },
+ "CASE-2D3C9F": {
+  "record_id": "R06821f6fee",
+  "label": "probe",
+  "attack_type": "portscan_tcp",
+  "selection": "typical",
+  "detector_pred": "probe",
+  "detector_conf": 1.0,
+  "detector_margin": 1.0
+ },
+ "CASE-11B020": {
+  "record_id": "R28814b711e",
+  "label": "dos",
+  "attack_type": "icmp",
+  "selection": "difficult:dos_ddos_confusion",
+  "detector_pred": "ddos",
+  "detector_conf": 0.3889,
+  "detector_margin": 0.0396
+ },
+ "CASE-80E6D6": {
+  "record_id": "R5d2e25a656",
+  "label": "bruteforce",
+  "attack_type": "ftp",
+  "selection": "typical",
+  "detector_pred": "bruteforce",
+  "detector_conf": 0.9999,
+  "detector_margin": 0.9998
+ },
+ "CASE-DF558C": {
+  "record_id": "Ra5c971629e",
+  "label": "benign",
+  "attack_type": "benign",
+  "selection": "difficult:other_misclassification",
+  "detector_pred": "bruteforce",
+  "detector_conf": 0.429,
+  "detector_margin": 0.0538
+ },
+ "CASE-FAC684": {
+  "record_id": "Rd7d8a069d1",
+  "label": "dos",
+  "attack_type": "udp",
+  "selection": "typical",
+  "detector_pred": "dos",
+  "detector_conf": 0.9999,
+  "detector_margin": 0.9998
+ },
+ "CASE-17BD59": {
+  "record_id": "R81a4c94ffc",
+  "label": "dos",
+  "attack_type": "tcp_ack",
+  "selection": "difficult:misclassified_topup",
+  "detector_pred": "ddos",
+  "detector_conf": 0.9195,
+  "detector_margin": 0.8391
+ },
+ "CASE-ECEDD0": {
+  "record_id": "R67ec750ebc",
+  "label": "probe",
+  "attack_type": "os_fingerprinting",
+  "selection": "difficult:other_misclassification",
+  "detector_pred": "benign",
+  "detector_conf": 0.3736,
+  "detector_margin": 0.1175
+ },
+ "CASE-DC3F3C": {
+  "record_id": "R6f0c78b2dc",
+  "label": "dos",
+  "attack_type": "icmp",
+  "selection": "difficult:low_margin_correct",
+  "detector_pred": "dos",
+  "detector_conf": 0.5045,
+  "detector_margin": 0.21
+ },
+ "CASE-A1739C": {
+  "record_id": "Rae436e3031",
+  "label": "probe",
+  "attack_type": "portscan_udp",
+  "selection": "typical",
+  "detector_pred": "probe",
+  "detector_conf": 0.9999,
+  "detector_margin": 0.9999
+ },
+ "CASE-941BE8": {
+  "record_id": "Rfa668f3a24",
+  "label": "ddos",
+  "attack_type": "syn",
+  "selection": "typical",
+  "detector_pred": "ddos",
+  "detector_conf": 0.9999,
+  "detector_margin": 0.9999
+ },
+ "CASE-EDD1A7": {
+  "record_id": "Rd60634f8f0",
+  "label": "benign",
+  "attack_type": "benign",
+  "selection": "typical",
+  "detector_pred": "benign",
+  "detector_conf": 0.9992,
+  "detector_margin": 0.9988
+ },
+ "CASE-1C5614": {
+  "record_id": "Re77d1ab332",
+  "label": "ddos",
+  "attack_type": "udp",
+  "selection": "difficult:attack_missed_as_benign",
+  "detector_pred": "benign",
+  "detector_conf": 0.3418,
+  "detector_margin": 0.056
+ },
+ "CASE-FAAA35": {
+  "record_id": "R2b85f1cd40",
+  "label": "bruteforce",
+  "attack_type": "ssh",
+  "selection": "difficult:low_margin_correct",
+  "detector_pred": "bruteforce",
+  "detector_conf": 0.399,
+  "detector_margin": 0.1266
+ },
+ "CASE-69753B": {
+  "record_id": "R301a731b06",
+  "label": "benign",
+  "attack_type": "benign",
+  "selection": "difficult:benign_false_positive",
+  "detector_pred": "probe",
+  "detector_conf": 0.3509,
+  "detector_margin": 0.0994
+ },
+ "CASE-C2F106": {
+  "record_id": "R0fdada6c52",
+  "label": "web",
+  "attack_type": "http_flood",
+  "selection": "typical",
+  "detector_pred": "web",
+  "detector_conf": 1.0,
+  "detector_margin": 1.0
+ },
+ "CASE-A0FAB7": {
+  "record_id": "Re75b8b88f9",
+  "label": "dos",
+  "attack_type": "udp",
+  "selection": "typical",
+  "detector_pred": "dos",
+  "detector_conf": 1.0,
+  "detector_margin": 0.9999
+ },
+ "CASE-2828C7": {
+  "record_id": "R7525dc3437",
+  "label": "dos",
+  "attack_type": "tcp_ack",
+  "selection": "difficult:misclassified_topup",
+  "detector_pred": "ddos",
+  "detector_conf": 0.9019,
+  "detector_margin": 0.804
+ },
+ "CASE-1633C2": {
+  "record_id": "R4561f4ba0a",
+  "label": "benign",
+  "attack_type": "benign",
+  "selection": "difficult:benign_false_positive",
+  "detector_pred": "probe",
+  "detector_conf": 0.3836,
+  "detector_margin": 0.0329
+ },
+ "CASE-E2C53F": {
+  "record_id": "R3bda08b524",
+  "label": "dos",
+  "attack_type": "tcp_ack",
+  "selection": "difficult:dos_ddos_confusion",
+  "detector_pred": "ddos",
+  "detector_conf": 0.9184,
+  "detector_margin": 0.8373
+ },
+ "CASE-369BF7": {
+  "record_id": "Rf1436facdd",
+  "label": "bruteforce",
+  "attack_type": "ssh",
+  "selection": "difficult:attack_missed_as_benign",
+  "detector_pred": "benign",
+  "detector_conf": 0.4315,
+  "detector_margin": 0.0576
+ }
+}

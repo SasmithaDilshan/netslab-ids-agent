@@ -1,0 +1,23 @@
+# Data analysis — NetsLab-5GORAN-IDD (Network_Dataset.csv)
+
+Rows: **1,723,817**, columns: **26**. Extra columns vs expected schema: none.
+
+## 1. Class distribution
+
+| attack_category   |   count |   share_pct |
+|:------------------|--------:|------------:|
+| dos               |  632507 |       36.69 |
+| ddos              |  420282 |       24.38 |
+| web               |  288304 |       16.72 |
+| probe             |  183293 |       10.63 |
+| benign            |  170865 |        9.91 |
+| bruteforce        |   28566 |        1.66 |
+
+Imbalance ratio (largest/smallest class): **22.1:1**. Selected classes: ['benign', 'dos', 'ddos', 'probe', 'web', 'bruteforce'].
+
+Attack types inside each category:
+
+
+duplicate rate 0.547, conflict rate 0.2082
+top MI: {'byte_ratio_dst_src': 1.385, 'src_bytes_per_pkt': 1.315, 'src_ip_bytes': 1.279, 'dst_bytes_per_pkt': 1.076, 'dst_ip_bytes': 1.067, '[id] src_port': 1.019, 'src_bytes': 1.013, 'duration': 0.996, 'pkts_per_sec': 0.995, 'dst_bytes': 0.968}
+wrote /home/claude/ids-agent/artifacts/data_analysis

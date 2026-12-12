@@ -1,0 +1,21 @@
+attack_category,attack_type,proto,service,conn,hist,dur_med,srcB_med,srcP_med,dstP_med,n_dport,http_err,n_src
+benign,benign,tcp 80%; udp 19%,http 64%; dns 18%,SF 89%; S0 5%,ShADadtTFf 19%; ShADTadttTtTFf 19%,16.51726,45000.0,410.0,851.0,65,0.00015801948907031866,116
+bruteforce,ftp,tcp 72%; udp 27%,ftp 53%; - 27%,SF 83%; REJ 7%,ShAdtDTaFf 29%; Dd 22%,2.8003220000000004,26.0,7.0,7.0,33,0.0,58
+bruteforce,ssh,tcp 62%; udp 37%,- 31%; ssl 31%,SF 82%; S0 9%,Dd 31%; D 6%,7.7424990000000005,375.0,13.0,18.0,32,0.0,64
+ddos,icmp,tcp 69%; udp 28%,- 69%; ssl 18%,SF 35%; RSTO 27%,ShR 22%; Dd 22%,3.277495,53.0,6.0,4.0,58,0.0,61
+ddos,slowloris,tcp 85%; udp 13%,http 60%; - 27%,RSTR 55%; SF 25%,ShADTadtfr 28%; ShADadfr 14%,33.197517,209.0,10.0,8.0,47,0.48790819883103653,57
+ddos,syn,tcp 99%; udp 1%,- 99%; ssl 1%,S1 50%; REJ 22%,Sh 50%; Sr 22%,0.000102,0.0,2.0,2.0,39,0.0,40
+ddos,tcp_ack,tcp 99%; udp 1%,- 99%; dns 0%,RSTRH 97%; SF 1%,Ar 85%; Arr 12%,0.000105,0.0,2.0,2.0,57,0.0,58
+ddos,udp,udp 81%; tcp 18%,- 94%; dns 4%,S0 75%; S1 12%,D 75%; Sh 11%,36.242389,0.0,28.0,0.0,58,0.0,57
+dos,icmp,tcp 86%; udp 13%,- 93%; dns 7%,S1 52%; S0 32%,Sh 52%; S 27%,7.57937,0.0,3.0,5.0,37,0.0,53
+dos,slowloris,tcp 93%; udp 7%,http 85%; - 9%,RSTR 81%; SF 9%,ShADTar 52%; ShADar 26%,0.0496335,188.0,8.0,8.0,42,0.020383535769563733,89
+dos,syn,tcp 100%; udp 0%,- 100%; dns 0%,REJ 96%; S1 2%,Sr 96%; Sh 2%,0.00012,0.0,2.0,2.0,35,0.0,42
+dos,tcp_ack,tcp 94%; udp 6%,- 96%; dns 4%,RSTRH 45%; S1 27%,Ar 36%; Sh 27%,0.924939,0.0,2.0,2.0,39,0.0,59
+dos,udp,udp 86%; tcp 14%,- 97%; dns 2%,S0 84%; RSTO 6%,D 83%; ShR 6%,124.825447,0.0,63.0,0.0,56,0.0,114
+probe,os_fingerprinting,tcp 95%; udp 5%,- 95%; dns 3%,REJ 88%; SF 7%,Sr 88%; Dd 4%,0.000146,0.0,2.0,2.0,1890,0.008815540765919595,55
+probe,portscan_tcp,tcp 100%; udp 0%,- 100%; dns 0%,REJ 78%; S0 22%,Sr 69%; S 22%,8.9e-05,0.0,2.0,2.0,44467,0.0,16
+probe,portscan_udp,udp 100%; tcp 0%,- 100%; dns 0%,S0 100%; SF 0%,D 100%; Dd 0%,0.0,0.0,2.0,0.0,13096,0.0,10
+web,dir_bruteforce,tcp 100%,http 100%,SF 100%,ShADTadtTtTtfF 27%; ShADadfF 26%,2.842817,6319.0,100.0,98.0,1,0.9987047539032416,4
+web,http_flood,tcp 100%,http 100%,SF 100%; S1 0%,ShADTadtfF 63%; ShADadfF 32%,0.15944,138.0,12.0,10.0,1,0.99987810344692,4
+web,sql_injection,tcp 60%; udp 38%,- 36%; http 35%,SF 78%; S0 13%,Dd 29%; ShADTadtfF 16%,4.092989,290.0,15.0,11.0,31,0.0,50
+web,xss,tcp 52%; udp 47%,- 40%; dns 26%,SF 77%; S0 13%,Dd 38%; ShADadFf 11%,0.150001,232.0,6.0,2.0,33,0.10325047801147227,45

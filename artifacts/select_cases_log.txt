@@ -1,0 +1,34 @@
+24 cases
+selection   difficult  typical
+label                         
+benign              3        2
+bruteforce          2        2
+ddos                1        2
+dos                 5        2
+probe               1        2
+web                 0        2
+                  label detector_pred                          selection
+CASE-AF27FF  bruteforce    bruteforce                            typical
+CASE-FE6947      benign        benign                            typical
+CASE-3F7EF3         web           web                            typical
+CASE-D392D8        ddos          ddos                            typical
+CASE-2D3C9F       probe         probe                            typical
+CASE-11B020         dos          ddos       difficult:dos_ddos_confusion
+CASE-80E6D6  bruteforce    bruteforce                            typical
+CASE-DF558C      benign    bruteforce  difficult:other_misclassification
+CASE-FAC684         dos           dos                            typical
+CASE-17BD59         dos          ddos      difficult:misclassified_topup
+CASE-ECEDD0       probe        benign  difficult:other_misclassification
+CASE-DC3F3C         dos           dos       difficult:low_margin_correct
+CASE-A1739C       probe         probe                            typical
+CASE-941BE8        ddos          ddos                            typical
+CASE-EDD1A7      benign        benign                            typical
+CASE-1C5614        ddos        benign  difficult:attack_missed_as_benign
+CASE-FAAA35  bruteforce    bruteforce       difficult:low_margin_correct
+CASE-69753B      benign         probe    difficult:benign_false_positive
+CASE-C2F106         web           web                            typical
+CASE-A0FAB7         dos           dos                            typical
+CASE-2828C7         dos          ddos      difficult:misclassified_topup
+CASE-1633C2      benign         probe    difficult:benign_false_positive
+CASE-E2C53F         dos          ddos       difficult:dos_ddos_confusion
+CASE-369BF7  bruteforce        benign  difficult:attack_missed_as_benign

@@ -1,0 +1,68 @@
+{
+ "row": {
+  "feasible": true,
+  "test_accuracy": 0.9282158367587294,
+  "test_macro_f1": 0.8902559880998697,
+  "test_benign_fpr": 0.0318043291396421,
+  "f1_per_class": {
+   "benign": 0.8779761904761905,
+   "dos": 0.9290767645378484,
+   "ddos": 0.8981926111821626,
+   "probe": 0.9847941100299679,
+   "web": 0.9930840163934426,
+   "bruteforce": 0.6584122359796067
+  },
+  "test_class_counts": {
+   "benign": 25594,
+   "bruteforce": 4368,
+   "ddos": 63050,
+   "dos": 94610,
+   "probe": 27313,
+   "web": 43186
+  }
+ },
+ "src_ip": {
+  "feasible": true,
+  "test_accuracy": 0.8804529942176363,
+  "test_macro_f1": 0.7707331398557001,
+  "test_benign_fpr": 0.25843083275980727,
+  "f1_per_class": {
+   "benign": 0.354956488319104,
+   "dos": 0.7700816334261417,
+   "ddos": 0.873122261631546,
+   "probe": 0.9852825188503644,
+   "web": 0.9921178961490892,
+   "bruteforce": 0.6488380407579549
+  },
+  "test_class_counts": {
+   "benign": 8718,
+   "bruteforce": 7638,
+   "ddos": 34148,
+   "dos": 64743,
+   "probe": 64260,
+   "web": 95640
+  }
+ },
+ "feature_hash": {
+  "feasible": true,
+  "test_accuracy": 0.9278078947883437,
+  "test_macro_f1": 0.8896090443441241,
+  "test_benign_fpr": 0.03965638973876206,
+  "f1_per_class": {
+   "benign": 0.8714827273212665,
+   "dos": 0.9302774813233725,
+   "ddos": 0.8960428235529542,
+   "probe": 0.9853893101535047,
+   "web": 0.992688071244434,
+   "bruteforce": 0.6617738524692126
+  },
+  "test_class_counts": {
+   "benign": 25494,
+   "bruteforce": 4333,
+   "ddos": 61223,
+   "dos": 94238,
+   "probe": 27285,
+   "web": 42912
+  }
+ }
+}

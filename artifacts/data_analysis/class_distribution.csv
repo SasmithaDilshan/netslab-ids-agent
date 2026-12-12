@@ -1,0 +1,7 @@
+attack_category,count,share_pct
+dos,632507,36.69
+ddos,420282,24.38
+web,288304,16.72
+probe,183293,10.63
+benign,170865,9.91
+bruteforce,28566,1.66

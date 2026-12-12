@@ -1,0 +1,71 @@
+{
+ "balanced": {
+  "val_macro_f1": 0.8662587040952872,
+  "val_accuracy": 0.9213814893918886,
+  "val_benign_fpr": 0.13730498683538334,
+  "val_f1_per_class": {
+   "benign": 0.8875995633364331,
+   "dos": 0.9316642346977959,
+   "ddos": 0.8913350787530008,
+   "probe": 0.9849048990297317,
+   "web": 0.9929621933158058,
+   "bruteforce": 0.5090862554389557
+  },
+  "best_iteration": 776,
+  "train_seconds": 159.76163962200002,
+  "class_weights": {
+   "benign": 0.9984,
+   "dos": 0.7982,
+   "ddos": 0.7982,
+   "probe": 0.9326,
+   "web": 0.7982,
+   "bruteforce": 5.9619
+  }
+ },
+ "sqrt_balanced": {
+  "val_macro_f1": 0.8729916952694601,
+  "val_accuracy": 0.9243148728292004,
+  "val_benign_fpr": 0.10394152552363736,
+  "val_f1_per_class": {
+   "benign": 0.8900599176376447,
+   "dos": 0.931892301469873,
+   "ddos": 0.8920035728894491,
+   "probe": 0.9848359829106845,
+   "web": 0.9929405282551051,
+   "bruteforce": 0.5462178684540031
+  },
+  "best_iteration": 776,
+  "train_seconds": 167.1459095869999,
+  "class_weights": {
+   "benign": 0.9992,
+   "dos": 0.8934,
+   "ddos": 0.8934,
+   "probe": 0.9657,
+   "web": 0.8934,
+   "bruteforce": 2.4417
+  }
+ },
+ "none": {
+  "val_macro_f1": 0.8896952432316527,
+  "val_accuracy": 0.9270411939062314,
+  "val_benign_fpr": 0.0345816795693009,
+  "val_f1_per_class": {
+   "benign": 0.865477092177344,
+   "dos": 0.9316955831925892,
+   "ddos": 0.8908671886049936,
+   "probe": 0.984066517709974,
+   "web": 0.9927344099721084,
+   "bruteforce": 0.6733306677329068
+  },
+  "best_iteration": 551,
+  "train_seconds": 108.49174146900009,
+  "class_weights": {
+   "benign": 1.0,
+   "dos": 1.0,
+   "ddos": 1.0,
+   "probe": 1.0,
+   "web": 1.0,
+   "bruteforce": 1.0
+  }
+ }
+}

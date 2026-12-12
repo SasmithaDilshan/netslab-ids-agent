@@ -1,0 +1,65 @@
+# Central configuration. Every script reads this file; CLI flags override.
+seed: 42
+
+data:
+  raw_csv: data/raw/Network_Dataset.csv      # Kaggle NetsLab-5GORAN-IDD, upper-layer (Zeek) flows
+  processed_dir: data/processed
+  target: attack_category
+  # benign + >=3 attack classes. All six coarse categories are kept (see docs/DECISIONS.md D3).
+  classes: [benign, dos, ddos, probe, web, bruteforce]
+  # Columns the detector and the agent must never see (labels / label-derived).
+  label_cols: [attack_category, attack_type, traffic_type]
+  # Identifier / shortcut columns: kept for traffic inspection, excluded from model features.
+  id_cols: [uid, src_ip, dst_ip, src_port]
+  split:
+    mode: feature_hash          # feature_hash (dedup-group, default) | src_ip (stress test) | row (leaky reference)
+    fractions: [0.70, 0.15, 0.15]
+  # Per-class cap on TRAINING rows after the split (documented sampling for CPU budget).
+  # Validation/test are not subsampled for metrics.
+  train_cap_per_class: 150000
+
+detector:
+  model_id: lgbm-oran-idd-v1
+  params:
+    n_estimators: 1500
+    learning_rate: 0.08
+    num_leaves: 31
+    max_depth: -1
+    min_child_samples: 50
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 1.0
+    class_weight: none           # chosen on VALIDATION macro-F1 (scripts/select_detector.py); training cap already rebalances
+  early_stopping_rounds: 30
+
+agent:
+  backend: ollama
+  ollama_url: http://localhost:11434
+  model: qwen2.5:7b-instruct            # baseline, Apache-2.0 (see configs/efficient.yaml)
+  temperature: 0.0
+  top_p: 1.0
+  num_ctx: 8192
+  seed: 42
+  tool_output: verbose                   # verbose | compact
+  budgets:
+    max_tool_calls: 10
+    max_llm_calls: 14
+    max_total_tokens: 40000
+    max_wall_seconds: 300
+    max_retries_per_tool: 1
+    max_assessment_repairs: 1      # one structural repair round after the pre-finish check
+  required_tools: [inspect_traffic, run_detector, explain_prediction, retrieve_knowledge]
+  # Decision policy thresholds communicated to the agent and checked by the validator.
+  low_confidence: 0.60
+  low_margin: 0.20
+
+knowledge:
+  corpus: knowledge/corpus.jsonl
+  top_k: 3
+
+eval:
+  n_per_class_typical: 2
+  n_difficult: 12
+  cases_file: artifacts/eval_cases.json
+  labels_file: artifacts/eval_labels.json   # evaluator-only; never passed to the agent

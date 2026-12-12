@@ -1,0 +1,110 @@
+{
+ "DEV-C096A0": {
+  "record_id": "R949180a18e",
+  "label": "web",
+  "attack_type": "http_flood",
+  "selection": "typical",
+  "detector_pred": "web",
+  "detector_conf": 1.0,
+  "detector_margin": 1.0
+ },
+ "DEV-8E6B22": {
+  "record_id": "R00812d8823",
+  "label": "dos",
+  "attack_type": "udp",
+  "selection": "difficult:low_margin_correct",
+  "detector_pred": "dos",
+  "detector_conf": 0.3001,
+  "detector_margin": 0.0138
+ },
+ "DEV-D998C4": {
+  "record_id": "Rf06e6f977c",
+  "label": "ddos",
+  "attack_type": "syn",
+  "selection": "typical",
+  "detector_pred": "ddos",
+  "detector_conf": 0.9999,
+  "detector_margin": 0.9999
+ },
+ "DEV-475AB3": {
+  "record_id": "Rb1d3748d20",
+  "label": "ddos",
+  "attack_type": "udp",
+  "selection": "difficult:dos_ddos_confusion",
+  "detector_pred": "dos",
+  "detector_conf": 0.5215,
+  "detector_margin": 0.2098
+ },
+ "DEV-2D3194": {
+  "record_id": "R2a2973be42",
+  "label": "bruteforce",
+  "attack_type": "ssh",
+  "selection": "typical",
+  "detector_pred": "bruteforce",
+  "detector_conf": 0.9998,
+  "detector_margin": 0.9998
+ },
+ "DEV-C41416": {
+  "record_id": "R603ae2df81",
+  "label": "web",
+  "attack_type": "xss",
+  "selection": "difficult:misclassified_topup",
+  "detector_pred": "benign",
+  "detector_conf": 0.5343,
+  "detector_margin": 0.2743
+ },
+ "DEV-1C1280": {
+  "record_id": "R224436c872",
+  "label": "dos",
+  "attack_type": "icmp",
+  "selection": "difficult:attack_missed_as_benign",
+  "detector_pred": "benign",
+  "detector_conf": 0.352,
+  "detector_margin": 0.0257
+ },
+ "DEV-7BE184": {
+  "record_id": "R81f5e58150",
+  "label": "benign",
+  "attack_type": "benign",
+  "selection": "difficult:benign_false_positive",
+  "detector_pred": "dos",
+  "detector_conf": 0.9007,
+  "detector_margin": 0.8528
+ },
+ "DEV-4F5A3D": {
+  "record_id": "R43fa03edff",
+  "label": "bruteforce",
+  "attack_type": "ftp",
+  "selection": "difficult:other_misclassification",
+  "detector_pred": "ddos",
+  "detector_conf": 0.2965,
+  "detector_margin": 0.0264
+ },
+ "DEV-F6D188": {
+  "record_id": "Rc44b5c0307",
+  "label": "probe",
+  "attack_type": "portscan_tcp",
+  "selection": "typical",
+  "detector_pred": "probe",
+  "detector_conf": 1.0,
+  "detector_margin": 1.0
+ },
+ "DEV-32F272": {
+  "record_id": "Rd4bb27cadd",
+  "label": "benign",
+  "attack_type": "benign",
+  "selection": "typical",
+  "detector_pred": "benign",
+  "detector_conf": 0.9585,
+  "detector_margin": 0.9388
+ },
+ "DEV-909646": {
+  "record_id": "Rb69504d1bb",
+  "label": "dos",
+  "attack_type": "syn",
+  "selection": "typical",
+  "detector_pred": "dos",
+  "detector_conf": 0.9996,
+  "detector_margin": 0.9993
+ }
+}

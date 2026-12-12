@@ -1,0 +1,42 @@
+{
+ "note": "agent-facing; no labels",
+ "split": "val",
+ "cases": {
+  "DEV-C096A0": {
+   "record_id": "R949180a18e"
+  },
+  "DEV-8E6B22": {
+   "record_id": "R00812d8823"
+  },
+  "DEV-D998C4": {
+   "record_id": "Rf06e6f977c"
+  },
+  "DEV-475AB3": {
+   "record_id": "Rb1d3748d20"
+  },
+  "DEV-2D3194": {
+   "record_id": "R2a2973be42"
+  },
+  "DEV-C41416": {
+   "record_id": "R603ae2df81"
+  },
+  "DEV-1C1280": {
+   "record_id": "R224436c872"
+  },
+  "DEV-7BE184": {
+   "record_id": "R81f5e58150"
+  },
+  "DEV-4F5A3D": {
+   "record_id": "R43fa03edff"
+  },
+  "DEV-F6D188": {
+   "record_id": "Rc44b5c0307"
+  },
+  "DEV-32F272": {
+   "record_id": "Rd4bb27cadd"
+  },
+  "DEV-909646": {
+   "record_id": "Rb69504d1bb"
+  }
+ }
+}

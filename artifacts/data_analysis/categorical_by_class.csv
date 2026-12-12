@@ -1,0 +1,25 @@
+feature,class,top3
+proto,benign,tcp 80%; udp 19%; icmp 0%
+proto,bruteforce,tcp 67%; udp 32%; icmp 1%
+proto,ddos,tcp 86%; udp 14%; icmp 0%
+proto,dos,tcp 76%; udp 24%; icmp 0%
+proto,probe,tcp 87%; udp 13%; icmp 0%
+proto,web,tcp 99%; udp 1%; icmp 0%
+service,benign,http 64%; dns 18%; - 11%
+service,bruteforce,- 29%; ftp 25%; dns 20%
+service,ddos,- 94%; http 3%; ssl 1%
+service,dos,- 88%; http 10%; dns 2%
+service,probe,- 98%; dns 1%; ssl 0%
+service,web,http 99%; - 1%; dns 0%
+conn_state,benign,SF 89%; S0 5%; S1 3%
+conn_state,bruteforce,SF 83%; S0 8%; REJ 4%
+conn_state,ddos,RSTRH 36%; S1 23%; S0 12%
+conn_state,dos,REJ 51%; S0 25%; RSTR 10%
+conn_state,probe,REJ 72%; S0 24%; SF 2%
+conn_state,web,SF 100%; S0 0%; OTH 0%
+history,benign,ShADadtTFf 19%; ShADTadttTtTFf 19%; ShADTadttTtTtFf 19%
+history,bruteforce,Dd 27%; ShAdtDTaFf 14%; ShAdDaFf 7%
+history,ddos,Ar 31%; Sh 22%; D 11%
+history,dos,Sr 51%; D 22%; ShADTar 6%
+history,probe,Sr 68%; S 12%; D 11%
+history,web,ShADTadtfF 58%; ShADadfF 31%; ShADTadtTtTtfF 3%

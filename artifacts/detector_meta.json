@@ -1,0 +1,29 @@
+{
+ "model_id": "lgbm-oran-idd-v1",
+ "sha256_16": "a823fdc85a428596",
+ "train_seconds": 119.95803866799974,
+ "best_iteration": 551,
+ "n_train": 718396,
+ "n_val": 260791,
+ "size_bytes": 11595883,
+ "params": {
+  "n_estimators": 1500,
+  "learning_rate": 0.08,
+  "num_leaves": 31,
+  "max_depth": -1,
+  "min_child_samples": 50,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 1.0,
+  "class_weight": "none"
+ },
+ "class_weights": {
+  "benign": 1.0,
+  "dos": 1.0,
+  "ddos": 1.0,
+  "probe": 1.0,
+  "web": 1.0,
+  "bruteforce": 1.0
+ }
+}

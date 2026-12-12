@@ -1,0 +1,78 @@
+{
+ "note": "agent-facing; no labels",
+ "split": "test",
+ "cases": {
+  "CASE-AF27FF": {
+   "record_id": "R466e62412a"
+  },
+  "CASE-FE6947": {
+   "record_id": "Rb8708aa49e"
+  },
+  "CASE-3F7EF3": {
+   "record_id": "R5e80b419cc"
+  },
+  "CASE-D392D8": {
+   "record_id": "R9b3311e674"
+  },
+  "CASE-2D3C9F": {
+   "record_id": "R06821f6fee"
+  },
+  "CASE-20F2F7": {
+   "record_id": "R9592105ff8"
+  },
+  "CASE-80E6D6": {
+   "record_id": "R5d2e25a656"
+  },
+  "CASE-DF558C": {
+   "record_id": "Ra5c971629e"
+  },
+  "CASE-FAC684": {
+   "record_id": "Rd7d8a069d1"
+  },
+  "CASE-17BD59": {
+   "record_id": "R81a4c94ffc"
+  },
+  "CASE-933CC8": {
+   "record_id": "Re11303b6e8"
+  },
+  "CASE-DC3F3C": {
+   "record_id": "R6f0c78b2dc"
+  },
+  "CASE-A1739C": {
+   "record_id": "Rae436e3031"
+  },
+  "CASE-4C109E": {
+   "record_id": "R31a23f62c1"
+  },
+  "CASE-EDD1A7": {
+   "record_id": "Rd60634f8f0"
+  },
+  "CASE-45E581": {
+   "record_id": "Rf0626c765a"
+  },
+  "CASE-FAAA35": {
+   "record_id": "R2b85f1cd40"
+  },
+  "CASE-E590B8": {
+   "record_id": "R3e765b9c5d"
+  },
+  "CASE-C2F106": {
+   "record_id": "R0fdada6c52"
+  },
+  "CASE-A0FAB7": {
+   "record_id": "Re75b8b88f9"
+  },
+  "CASE-B8ED6D": {
+   "record_id": "R37592d53c3"
+  },
+  "CASE-1633C2": {
+   "record_id": "R4561f4ba0a"
+  },
+  "CASE-69C755": {
+   "record_id": "R8350496e0d"
+  },
+  "CASE-369BF7": {
+   "record_id": "Rf1436facdd"
+  }
+ }
+}

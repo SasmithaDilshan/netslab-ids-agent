@@ -1,0 +1,66 @@
+{
+ "schema": {
+  "n_rows": 1723817,
+  "n_cols": 26,
+  "extra_columns": []
+ },
+ "class_counts_raw": {
+  "dos": 632507,
+  "ddos": 420282,
+  "web": 288304,
+  "probe": 183293,
+  "benign": 170865,
+  "bruteforce": 28566
+ },
+ "selected_classes": [
+  "benign",
+  "dos",
+  "ddos",
+  "probe",
+  "web",
+  "bruteforce"
+ ],
+ "n_rows_selected": 1723817,
+ "split_mode": "feature_hash",
+ "n_groups": 781744,
+ "duplicate_rate": 0.546504066266895,
+ "label_conflict_groups": 11359,
+ "label_conflict_rows": 358909,
+ "split_class_distribution": {
+  "test": {
+   "benign": 25494,
+   "bruteforce": 4333,
+   "ddos": 61223,
+   "dos": 94238,
+   "probe": 27285,
+   "web": 42912
+  },
+  "train": {
+   "benign": 119924,
+   "bruteforce": 20083,
+   "ddos": 150000,
+   "dos": 150000,
+   "probe": 128389,
+   "web": 150000
+  },
+  "train_unused": {
+   "benign": 0,
+   "bruteforce": 0,
+   "ddos": 147239,
+   "dos": 290320,
+   "probe": 0,
+   "web": 51586
+  },
+  "val": {
+   "benign": 25447,
+   "bruteforce": 4150,
+   "ddos": 61820,
+   "dos": 97949,
+   "probe": 27619,
+   "web": 43806
+  }
+ },
+ "n_features": 48,
+ "missing_frac": {},
+ "prepare_seconds": 28.855659107000008
+}

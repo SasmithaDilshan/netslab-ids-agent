@@ -1,0 +1,30 @@
+[
+ {
+  "run": "smoke_eval3",
+  "label": "standard",
+  "model": "qwen2.5:7b-instruct",
+  "tool_output": "verbose",
+  "n": 2,
+  "acc_strict": 0.0,
+  "macroF1_strict": 0.0,
+  "coverage": 1.0,
+  "FPR": 1.0,
+  "incomplete": 0.0,
+  "tools_complete": 1.0,
+  "refs_resolved": 1.0,
+  "unsupported": 0.5,
+  "policy_ok": 1.0,
+  "latency_s": 0.247,
+  "latency_sd": 0.032,
+  "tokens_in": 14220,
+  "tokens_out": 452,
+  "llm_calls": 6,
+  "tool_calls": 4,
+  "peak_ollama_mb": 3.5,
+  "ollama_model_mb": null,
+  "peak_harness_mb": 1662.2,
+  "energy_modelled_j": 0.675,
+  "energy_codecarbon_j": null,
+  "codecarbon_mode": null
+ }
+]

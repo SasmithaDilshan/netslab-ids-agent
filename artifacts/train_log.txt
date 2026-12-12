@@ -1,0 +1,29 @@
+/usr/local/lib/python3.13/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+trained: {
+ "model_id": "lgbm-oran-idd-v1",
+ "sha256_16": "f83204b3b2ec8330",
+ "train_seconds": 121.39534064000003,
+ "best_iteration": 400,
+ "n_train": 718396,
+ "n_val": 260791,
+ "size_bytes": 8406635,
+ "params": {
+  "n_estimators": 400,
+  "learning_rate": 0.08,
+  "num_leaves": 31,
+  "max_depth": -1,
+  "min_child_samples": 50,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 1.0,
+  "class_weight": "balanced"
+ }
+}
+[val] n=260791 acc=0.9202 macroF1=0.8643 P=0.8515 R=0.9282 benignFPR=0.1431
+   per-class F1: {'benign': 0.885, 'dos': 0.931, 'ddos': 0.89, 'probe': 0.985, 'web': 0.993, 'bruteforce': 0.501}
+[test] n=255485 acc=0.9209 macroF1=0.8673 P=0.8559 R=0.9294 benignFPR=0.1468
+   per-class F1: {'benign': 0.895, 'dos': 0.93, 'ddos': 0.894, 'probe': 0.986, 'web': 0.993, 'bruteforce': 0.506}
+confusion (test, rows=true): {'labels': ['benign', 'dos', 'ddos', 'probe', 'web', 'bruteforce'], 'matrix': [[21752, 446, 167, 12, 8, 3109], [522, 87138, 4408, 14, 4, 2152], [508, 5613, 53260, 19, 5, 1818], [96, 7, 25, 26598, 3, 556], [126, 17, 18, 5, 42339, 407], [117, 4, 10, 10, 2, 4190]]}
+DONE

@@ -1,0 +1,7 @@
+attack_category,duration,src_bytes,dst_bytes
+benign,0.0,0.0,0.0
+bruteforce,0.0,0.0,0.0
+ddos,0.0,0.0,0.0
+dos,0.0,0.0,0.0
+probe,0.0,0.0,0.0
+web,0.0,0.0,0.0
