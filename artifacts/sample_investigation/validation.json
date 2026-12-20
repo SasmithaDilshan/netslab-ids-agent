@@ -1,6 +1,6 @@
 {
- "investigation_id": "INV-369BF7-3dfa4a",
- "case_id": "CASE-369BF7",
+ "investigation_id": "INV-2D3C9F-27acab",
+ "case_id": "CASE-2D3C9F",
  "status": "complete",
  "trace_integrity_sha256_ok": true,
  "required_tools_complete": true,
@@ -11,8 +11,8 @@
  "n_findings": 4,
  "n_unsupported_findings": 0,
  "unsupported_claim_rate": 0.0,
- "evidence_refs_cited": 8,
- "evidence_refs_resolved": 8,
+ "evidence_refs_cited": 7,
+ "evidence_refs_resolved": 7,
  "evidence_resolution_rate": 1.0,
  "finding_type_coverage": [
   "explanation",
@@ -22,32 +22,30 @@
  ],
  "all_finding_types_present": true,
  "policy": {
-  "weak_detector_evidence": true,
-  "runner_up_explained": false,
-  "cautious_outcome": true,
+  "weak_detector_evidence": false,
   "compliant": true
  },
  "findings": [
   {
-   "claim": "The traffic shows typical benign behavior.",
+   "claim": "Connection attempt rejected (REJ) with minimal packet exchange.",
    "type": "observation",
    "problems": [],
    "supported": true
   },
   {
-   "claim": "The model supports the benign class with several features.",
+   "claim": "Detector predicts 'probe' with high confidence.",
    "type": "model",
    "problems": [],
    "supported": true
   },
   {
-   "claim": "The explanation includes opposing contributions.",
+   "claim": "Model supports 'probe' class with features like dst_port, src_bytes_per_pkt, conn_state, byte_ratio_dst_src, src_ip_bytes, dst_port_wellknown, pkt_ratio_dst_src, and src_pkts.",
    "type": "explanation",
    "problems": [],
    "supported": true
   },
   {
-   "claim": "The knowledge suggests slowloris attacks.",
+   "claim": "Zeek documentation and Nmap reference guide describe similar patterns in TCP SYN (half-open) scans.",
    "type": "knowledge",
    "problems": [],
    "supported": true

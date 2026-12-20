@@ -1,58 +1,56 @@
-# Incident Report — CASE-369BF7
+# Incident Report — CASE-2D3C9F
 
-*Investigation `INV-369BF7-3dfa4a` · run `standard` · status **complete** · agent `qwen2.5:7b-instruct` (7.6B, Q4_K_M) · prompt v1.5*
+*Investigation `INV-2D3C9F-27acab` · run `standard` · status **complete** · agent `qwen2.5:7b-instruct` (7.6B, Q4_K_M) · prompt v1.5*
 
 | Field | Value |
 |---|---|
-| Decision | **insufficient_evidence** |
-| Suspected class | None |
-| Severity | none |
-| Confidence in assessment | low |
-| Human review recommended | True |
+| Decision | **attack** |
+| Suspected class | probe |
+| Severity | low |
+| Confidence in assessment | high |
+| Human review recommended | False |
 
 ## Summary
-The traffic shows typical benign behavior, but the model's explanation includes some opposing contributions. The knowledge suggests slowloris attacks, but the detector's prediction is weak.
+The traffic shows characteristics of a TCP SYN (half-open) scan, with a connection attempt rejected and minimal packet exchange, supported by the detector and model predictions.
 
 ## Key findings and evidence
 ### Observed behaviour (vs. benign reference)
-- The traffic shows typical benign behavior. [`E1.1` (inspect_traffic, INV-369BF7-3dfa4a-C01), `E1.2` (inspect_traffic, INV-369BF7-3dfa4a-C01), `E1.3` (inspect_traffic, INV-369BF7-3dfa4a-C01)]
+- Connection attempt rejected (REJ) with minimal packet exchange. [`E1.1` (inspect_traffic, INV-2D3C9F-27acab-C01), `E1.2` (inspect_traffic, INV-2D3C9F-27acab-C01)]
 
 ### Detector evidence
-- The model supports the benign class with several features. [`E2.1` (run_detector, INV-369BF7-3dfa4a-C02)]
+- Detector predicts 'probe' with high confidence. [`E2.1` (run_detector, INV-2D3C9F-27acab-C02)]
 
 ### Model explanation (TreeSHAP, raw log-odds)
-- The explanation includes opposing contributions. [`E3.1` (explain_prediction, INV-369BF7-3dfa4a-C03)]
+- Model supports 'probe' class with features like dst_port, src_bytes_per_pkt, conn_state, byte_ratio_dst_src, src_ip_bytes, dst_port_wellknown, pkt_ratio_dst_src, and src_pkts. [`E3.1` (explain_prediction, INV-2D3C9F-27acab-C03)]
 
 ### Security interpretation
-- The knowledge suggests slowloris attacks. [`E4.1` (retrieve_knowledge, INV-369BF7-3dfa4a-C04), `E4.2` (retrieve_knowledge, INV-369BF7-3dfa4a-C04), `E4.3` (retrieve_knowledge, INV-369BF7-3dfa4a-C04)] — passage `ZEEK-CONN-2`: [Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)](https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html) — passage `CF-SLOWLORIS-1`: [Cloudflare Learning Center: Slowloris DDoS attack](https://www.cloudflare.com/learning/ddos/ddos-attack-tools/slowloris/) — passage `T1498.001-3`: [MITRE ATT&CK T1498.001 Network Denial of Service: Direct Network Flood](https://attack.mitre.org/techniques/T1498/001/)
+- Zeek documentation and Nmap reference guide describe similar patterns in TCP SYN (half-open) scans. [`E4.1` (retrieve_knowledge, INV-2D3C9F-27acab-C04), `E4.2` (retrieve_knowledge, INV-2D3C9F-27acab-C04), `E4.3` (retrieve_knowledge, INV-2D3C9F-27acab-C04)] — passage `ZEEK-CONN-1`: [Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)](https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html) — passage `NMAP-SCAN-1`: [Nmap Reference Guide: Port Scanning Techniques](https://nmap.org/book/man-port-scanning-techniques.html) — passage `ZEEK-CONN-4`: [Zeek documentation: Conn::Info (base/protocols/conn/main.zeek)](https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html)
 
 ## Alternative explanations
-- benign activity
-- slowloris attack
+- Dos or DDoS attacks could also have similar characteristics, but the model and detector are confident in 'probe'.
+- Benign network traffic could also show similar patterns, but the model and detector are confident in 'probe'.
 
 ## Limitations
-- detector weak (top score < 0.6)
-- traffic looks benign-typical
-- insufficient context
+- Single-flow view, no timestamps, no additional context.
 
 ## Recommended response
-Monitor the case and recommend human review.
+Monitor the network for further signs of scanning activity and consider implementing rate limiting or other defensive measures.
 
 ## Execution record
 | Call ID | Tool | Status | ms | Evidence IDs | Cached |
 |---|---|---|---|---|---|
-| INV-369BF7-3dfa4a-C01 | inspect_traffic | ok | 33.223 | E1.1, E1.2, E1.3 |  |
-| INV-369BF7-3dfa4a-C02 | run_detector | ok | 37.104 | E2.1 |  |
-| INV-369BF7-3dfa4a-C03 | explain_prediction | ok | 42.39 | E3.1 |  |
-| INV-369BF7-3dfa4a-C04 | retrieve_knowledge | ok | 0.32 | E4.1, E4.2, E4.3 |  |
+| INV-2D3C9F-27acab-C01 | inspect_traffic | ok | 20.52 | E1.1, E1.2, E1.3 |  |
+| INV-2D3C9F-27acab-C02 | run_detector | ok | 46.652 | E2.1 |  |
+| INV-2D3C9F-27acab-C03 | explain_prediction | ok | 20.511 | E3.1 |  |
+| INV-2D3C9F-27acab-C04 | retrieve_knowledge | ok | 0.391 | E4.1, E4.2, E4.3 |  |
 
-LLM calls: 5 · tokens in/out: 16482/754 · wall: 44.822 s
+LLM calls: 5 · tokens in/out: 16259/855 · wall: 48.808 s
 
 ## Validation
 - Required tools complete: **True** 
-- Evidence references resolved: 8/8
+- Evidence references resolved: 7/7
 - Unsupported findings (automated): 0/4
 - Trace integrity (SHA-256): True
-- Weak-evidence policy: {'weak_detector_evidence': True, 'runner_up_explained': False, 'cautious_outcome': True, 'compliant': True}
+- Weak-evidence policy: {'weak_detector_evidence': False, 'compliant': True}
 
 *Structural validation demonstrates traceability; factual support is reviewed manually (docs/AUDIT.md).*
