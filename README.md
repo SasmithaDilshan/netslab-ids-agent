@@ -78,6 +78,17 @@ assessment with citations and per-claim validation, the validation result, and t
 truth appears only with the evaluator toggle and is never given to the agent. Usage statistics are off
 (`.streamlit/config.toml`).
 
+## Submission items (where to find them)
+
+| Brief requirement | Location |
+|---|---|
+| Sample incident report, final assessment, trace and referenced results | `artifacts/sample_investigation/` (CASE-369BF7; see its README) |
+| Baseline and improved results with raw resource and energy logs | `runs/B0_baseline/`, `runs/E1_compact/`, `runs/E2_efficient/`, `artifacts/comparison/`, `artifacts/MEASUREMENT_NOTES.md` |
+| Evidence-removal diagnostic | `runs/D1_no_knowledge/`, `runs/D2_no_explanation/`, `artifacts/diagnostic_*.json` |
+| Manual justification audit | `artifacts/AUDIT_RESULTS.md` (worksheets: `artifacts/audit_*.md`) |
+| Knowledge-source list | `knowledge/SOURCES.md` |
+| Design decisions | `docs/DECISIONS.md` |
+
 ## Repository map
 
 | Path | Purpose |
