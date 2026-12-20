@@ -30,7 +30,9 @@ ollama pull qwen2.5:7b-instruct                # baseline agent  (Apache-2.0)
 ollama pull qwen2.5:1.5b-instruct              # efficient agent (Apache-2.0)
 
 # 1) dataset: download Network_Dataset.csv from
-#    https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd   (DOI 10.34740/kaggle/ds/7416931)
+#    https://www.kaggle.com/datasets/netslabdemo/netslab-5g-oran-idd   (DOI 10.34740/kaggle/ds/7416931, CC BY 4.0)
+#    Cite: Civciss et al., "Silent Signals, Loud Threats: Using dApps for Radio Signal Intelligence-based
+#    Intrusion Detection in 5G O-RAN", IEEE GLOBECOM 2025.
 mkdir -p data/raw && mv ~/Downloads/Network_Dataset.csv data/raw/
 
 # 2) everything (prep → train → cases → tests → 3 efficiency arms × 3 repeats → diagnostics → comparison)
@@ -113,7 +115,7 @@ truth appears only with the evaluator toggle and is never given to the agent. Us
 | Agent (efficient) | `qwen2.5:1.5b-instruct` (GGUF Q4_K_M) | Apache-2.0 | 1.5B params, ~1 GB |
 | Detector | LightGBM 4.7 (trained here) | MIT (library) | few MB |
 | Retrieval | BM25 (rank-bm25) | Apache-2.0 | no model |
-| Dataset | NetsLab-5GORAN-IDD | see Kaggle page | 1.72M flows |
+| Dataset | NetsLab-5GORAN-IDD, `Network_Dataset.csv` (downloaded 10 Dec 2026) | CC BY 4.0 | 1.72M flows |
 
 The exact Ollama digest, quantisation and parameter count are written into every trace (`investigation_start.llm`).
 No proprietary model is used as the agent, a baseline, a judge or a backend. A coding assistant was used during development.
