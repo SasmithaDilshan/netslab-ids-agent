@@ -1,4 +1,4 @@
-# Tested with Python 3.11-3.13. Pinned to the versions used for the reported results.
+# Reported results produced with Python 3.14.10 (macOS, Apple M1 Pro); also tested with 3.11-3.13. Versions pinned as used.
 numpy==2.5.3
 pandas==3.0.5
 pyarrow==26.0.1
