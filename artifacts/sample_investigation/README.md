@@ -5,7 +5,7 @@ copied here unchanged as the submission's sample.
 
 | File | What it is |
 |---|---|
-| `incident_report.md` | the human-readable incident report |
+| `incident_report.pdf` (and `.md`) | the human-readable incident report |
 | `assessment.json` | the machine-readable final assessment (decision, findings with evidence IDs, alternatives, limitations, response) |
 | `trace.jsonl` | the execution trace written by the harness: every LLM call and tool call, with timestamps, arguments, status and duration |
 | `results/` | the saved result of each tool call (`-C01` traffic, `-C02` detector, `-C03` explanation, `-C04` knowledge); the trace stores each file's SHA-256 |
